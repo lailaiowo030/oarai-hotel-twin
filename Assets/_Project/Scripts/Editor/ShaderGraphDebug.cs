@@ -27,7 +27,10 @@ namespace Oarai.EditorTools
             MethodInfo getText = null;
             if (importer != null)
                 foreach (var m in importer.GetMethods(BindingFlags.Static | BindingFlags.NonPublic | BindingFlags.Public))
-                    if (m.Name == "GetShaderText" && m.GetParameters().Length == 2) { getText = m; break; }
+                {
+                    var ps = m.GetParameters();
+                    if (m.Name == "GetShaderText" && ps.Length == 4 && ps[3].ParameterType.IsByRef) { getText = m; break; }
+                }
             if (getText == null) Debug.LogWarning($"[Oarai] ShaderGraphImporter.GetShaderText not found (type {(importer == null ? "missing" : "found")}).");
 
             foreach (var guid in AssetDatabase.FindAssets("t:Shader", new[] { OaraiPaths.ShaderGraphs }))
@@ -40,7 +43,7 @@ namespace Oarai.EditorTools
                 {
                     try
                     {
-                        var args = new object[] { path, null };
+                        var args = new object[] { path, null, null, null };
                         code = (string)getText.Invoke(null, args);
                         File.WriteAllText(Path.Combine(outDir, name + ".shader"), code);
                     }
