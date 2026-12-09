@@ -1,16 +1,23 @@
 {
   "shots": [
     { "name": "front_desk", "spawn": "lobby", "plan": [55.0, 2.6], "yaw": 0, "pitch": 6, "mode": "FirstPerson", "hour": 13, "weather": "Clear" },
-    { "name": "lobby_hearth", "spawn": "lobby", "plan": [72.9, 19.0], "yaw": 25, "pitch": 2, "mode": "FirstPerson", "hour": 15, "weather": "Clear" },
+    { "name": "front_left_wall", "mode": "Free", "pose": [-6.0, 1.6, -2.0, 270, 6], "hour": 13, "weather": "Clear" },
+    { "name": "lobby_sofas", "mode": "Free", "pose": [10.0, 2.0, 7.2, 15, -4], "hour": 15, "weather": "Clear" },
+    { "name": "lobby_glass_2f", "mode": "Free", "pose": [12.0, 1.6, 8.0, 10, -22], "hour": 15, "weather": "Clear" },
+    { "name": "lobby_stair", "mode": "Free", "pose": [10.5, 1.7, 7.5, 260, 6], "hour": 15, "weather": "Clear" },
     { "name": "lounge_cabinet", "spawn": "lobby", "plan": [51.8, 19.6], "yaw": 270, "pitch": 4, "mode": "FirstPerson", "hour": 19, "weather": "Clear" },
-    { "name": "lounge_bar", "spawn": "lobby", "plan": [53.5, 18.3], "yaw": 75, "pitch": 8, "mode": "FirstPerson", "hour": 13, "weather": "Clear" },
-    { "name": "karaoke_A", "spawn": "lobby", "plan": [42.3, 17.2], "yaw": 0, "pitch": 12, "mode": "FirstPerson", "hour": 20, "weather": "Clear" },
+    { "name": "lounge_L_counter", "mode": "Free", "pose": [-8.0, 1.6, 7.6, 60, 10], "hour": 13, "weather": "Clear" },
+    { "name": "karaoke_A", "mode": "Free", "pose": [-17.3, 1.45, 6.9, 0, 12], "hour": 20, "weather": "Clear" },
     { "name": "karaoke_B", "spawn": "lobby", "plan": [43.9, 16.9], "yaw": 0, "pitch": 18, "mode": "FirstPerson", "hour": 20, "weather": "Clear" },
-    { "name": "east_lifts_sofa", "spawn": "lobby", "plan": [37.0, 20.6], "yaw": 235, "pitch": 6, "mode": "FirstPerson", "hour": 14, "weather": "Clear" },
+    { "name": "east_lifts_sofa", "mode": "Free", "pose": [-24.5, 1.6, 13.2, 209, 4], "hour": 14, "weather": "Clear" },
     { "name": "east_stair_smoking", "spawn": "lobby", "plan": [38.3, 19.6], "yaw": 0, "pitch": -4, "mode": "FirstPerson", "hour": 14, "weather": "Clear" },
     { "name": "pool_kids_first", "spawn": "pool", "plan": [28.4, 28.8], "yaw": 0, "pitch": 12, "mode": "FirstPerson", "hour": 11, "weather": "Clear" },
+    { "name": "terrace_fire_dusk", "mode": "Free", "pose": [7.3, 1.5, 14.2, 0, 14], "hour": 17.2, "weather": "Clear" },
+    { "name": "corridor_4f", "spawn": "floor4", "plan": [20.0, 13.5], "yaw": 90, "pitch": 2, "mode": "FirstPerson", "hour": 21, "weather": "Clear" },
+    { "name": "plaza_snow", "mode": "Free", "pose": [8.0, 6.0, -26.0, 0, 18], "hour": 11, "weather": "Snow", "settle": 8 },
     { "name": "char_back", "spawn": "entrance", "mode": "ThirdPerson", "hour": 10, "weather": "Clear" },
-    { "name": "char_face", "mode": "Free", "pose": [8.2, 1.3, -17.2, 180, 4], "hour": 10, "weather": "Clear" },
-    { "name": "char_side", "mode": "Free", "pose": [10.0, 1.15, -19.0, 270, 3], "hour": 10, "weather": "Clear" }
+    { "name": "char_face", "mode": "Free", "pose": [8.2, 1.45, -16.4, 180, 6], "hour": 10, "weather": "Clear" },
+    { "name": "char_full", "mode": "Free", "pose": [8.2, 1.0, -15.4, 180, 4], "hour": 10, "weather": "Clear" },
+    { "name": "char_side", "mode": "Free", "pose": [10.4, 1.0, -19.0, 270, 3], "hour": 10, "weather": "Clear" }
   ]
 }

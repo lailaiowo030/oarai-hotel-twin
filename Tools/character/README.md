@@ -25,3 +25,12 @@ Unity 端：Pipeline 的 `character` 步驟（`CharacterImporter`）把 FBX 設�
 （`Art/Materials/Character/M_Guest_*.mat`，貼圖在 `Art/Textures/Character`），建立 `Guest.controller`
 （參數 Speed 的 1D 混合：Idle 0、Walk 1.26、Run 2.75；Grounded 為 false 時切到 Fall），輸出 `Prefabs/Character/Guest.prefab`。
 找不到 FBX 時才退回舊的分段人物 `HotelSource/Guest.bin.gz`。
+
+## 第二輪修正（2026-12-09，依實機截圖）
+
+- 站姿：上臂垂在身側並向內轉 70°（掌心朝大腿），前臂改成依上臂的實際方向只微彎 11〜16°，不再沿用綁定姿勢的手肘角度（原本前臂向前抬、掌心朝前）。走路、跑步、跌落也用同樣的前臂算法。
+- 袖子（袂）：袋的方向依上面的 70° 內轉補正，改成垂在前臂後下方、截面較圓，不再像一片板子往後或往外翹。
+- 帶：文庫結改成兩層的羽（靠結處窄、往外張開、尖端圓摺並稍微包向身體）、中間的結、兩片垂下的手先，取代原本 3 顆圓球的樣子。
+- 浴衣下擺降到腳踝（`HEM = GETA_H + 0.032`）；木屐加長加寬、鼻緒加粗、木色加深，遠看也看得出來。
+- 頭髮：前髮際線下移並改成弧形，太陽穴、耳上與後頸都蓋住；髮量加厚、邊緣變薄過渡；兩側各一束後れ毛。
+- 皮膚貼圖：UV 島外的空白用 push-pull 補滿（原本黑底在 mipmap 時滲進接縫，造成頸部灰影和下巴的「鬍渣」）；眉毛加深加粗。

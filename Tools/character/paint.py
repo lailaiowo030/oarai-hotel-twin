@@ -43,6 +43,17 @@ def dilate(img, ok, iters=12):
         new = (~ok) & (cnt > 0); img[new] = acc[new] / cnt[new][:, None]; ok = ok | new
     return img
 
+def fill_all(img, ok):
+    """Push-pull fill: every empty texel takes the average of the nearest filled area (no black between UV islands)."""
+    if ok.all(): return img
+    h, w = ok.shape; small = (max(1, w // 2), max(1, h // 2))
+    wsum = np.asarray(Image.fromarray(ok.astype(np.float32), 'F').resize(small, Image.BOX), np.float32)
+    acc = np.stack([np.asarray(Image.fromarray((img[..., c] * ok).astype(np.float32), 'F').resize(small, Image.BOX), np.float32) for c in range(3)], -1)
+    okS = wsum > 1e-6; low = np.zeros_like(acc); low[okS] = acc[okS] / wsum[okS][:, None]
+    low = fill_all(low, okS)
+    up = np.stack([np.asarray(Image.fromarray(low[..., c], 'F').resize((w, h), Image.BILINEAR), np.float32) for c in range(3)], -1)
+    out = img.copy(); out[~ok] = up[~ok]; return out
+
 # ======================= skin =======================
 def skin():
     m = np.load('/tmp/char/skin_map.npz'); pos, nrm, ok = m['pos'], m['nrm'], m['ok']; S = ok.shape[0]
@@ -97,12 +108,12 @@ def skin():
         # eyebrow: a soft natural arch, feathered, hair-stroke texture
         t = np.clip((ex + 0.0165) / 0.034, 0, 1)                         # 0 inner .. 1 outer
         bz = E[2] + np.interp(t, [0, 0.25, 0.62, 1], [0.0158, 0.0185, 0.0205, 0.0168])
-        half = np.interp(t, [0, 0.3, 0.7, 1], [0.0034, 0.0031, 0.0024, 0.0011])
+        half = np.interp(t, [0, 0.3, 0.7, 1], [0.0042, 0.0039, 0.003, 0.0014])
         inside = (ex > -0.0185) & (ex < 0.0195) & (y < -0.085)
         d = np.abs(z - bz) / half
         strokes = vnoise3(np.stack([(ex * 0.35 + (z - bz)) * 1.0, ex * 0.1, np.zeros_like(ex)], -1), 2200, 11 if s > 0 else 12)
         a = ss(1.25, 0.45, d) * inside * ss(-0.0185, -0.0105, ex) * (0.8 + 0.2 * ss(0.3, 0.7, strokes)) * np.interp(t, [0, 0.45, 1], [0.78, 0.92, 0.8])
-        col = mix(col, hexc('#4A3429'), np.clip(a, 0, 0.95))
+        col = mix(col, hexc('#33241D'), np.clip(a * 1.12, 0, 0.97))
     # a soft shadow of fine hairs just below the hairline (the hair cap meets the skin without a hard edge)
     HC = np.array([0, -0.012, 1.53]); ang = np.degrees(np.arctan2(np.abs(x), -(y - HC[1])))
     hlz = np.interp(ang, [0, 20, 35, 47, 56, 64, 74, 90, 115, 140, 162, 180], [1.598, 1.596, 1.588, 1.57, 1.548, 1.552, 1.548, 1.53, 1.49, 1.455, 1.438, 1.432])
@@ -110,6 +121,7 @@ def skin():
     col = mix(col, hexc('#5A4034'), 0.55 * ss(-0.009, 0.0, z - hlz) * head)
     img = np.zeros((S, S, 3), np.float32); img[idx] = col
     img = dilate(img, ok, 16)
+    img = fill_all(img, ok | np.any(img > 0, -1))
     save(img, 'Guest_Skin.png')
 
 # ======================= eyes =======================
@@ -230,7 +242,7 @@ def wood():
     warp = tile_noise((S, S), (4, 12), 61) * 18
     grain = 0.5 + 0.5 * np.sin((xx + warp) * 2 * math.pi / 22.0)
     fine = tile_noise((S, S), (160, 6), 62)
-    img = mix(np.tile(hexc('#CFAE86'), (S, S, 1)), hexc('#A9825A'), 0.45 * ss(0.65, 0.98, grain) + 0.15 * fine)
+    img = mix(np.tile(hexc('#B98E5E'), (S, S, 1)), hexc('#8A6440'), 0.45 * ss(0.65, 0.98, grain) + 0.15 * fine)
     save(img, 'Guest_Wood.png')
 
 if __name__ == '__main__':

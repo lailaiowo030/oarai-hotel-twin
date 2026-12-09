@@ -232,7 +232,12 @@ void OaraiGlass_float(
     // Windows glow warm at night (rooms with their lights on), varying from window to window.
     float room = OaraiHash21(floor(PositionWS.xz * 0.35) + floor(PositionWS.y / 3.0));
     float lit = step(0.35, room) * saturate(_OaraiNight.x * 1.4 - 0.2);
-    Emission = GlowColor.rgb * NightGlow * lit * (1.0 - fresnel) * lerp(0.6, 1.2, room);
+    // Light falls off from the ceiling fittings towards the sill, and some rooms have their curtains drawn (dimmer, warmer):
+    // lit windows read as rooms, not as uniform white bands.
+    float yf = frac(PositionWS.y / 3.1);
+    float fall = lerp(0.45, 1.0, smoothstep(0.05, 0.85, yf));
+    float curtain = lerp(1.0, 0.45, step(room, 0.6));
+    Emission = GlowColor.rgb * NightGlow * lit * fall * curtain * (1.0 - fresnel) * lerp(0.6, 1.1, room);
 }
 
 // ---- Stylized Sky ---------------------------------------------------------------------------------------------------
@@ -244,7 +249,9 @@ void OaraiSky_float(float3 PositionOS, float SunSize, float CloudScale, float Ex
         top = float3(0.25, 0.45, 0.8); horizon = float3(0.75, 0.82, 0.9); ground = float3(0.4, 0.4, 0.38);
     #endif
     float up = d.y;
-    float3 sky = up >= 0 ? lerp(horizon, top, pow(saturate(up), 0.45)) : lerp(horizon, ground, pow(saturate(-up * 3.0), 0.6));
+    // Below the horizon the sky keeps the horizon (= fog) colour for a wide band, so the edge of the far land and sea,
+    // which the fog has already turned that colour, never shows against it from a high viewpoint.
+    float3 sky = up >= 0 ? lerp(horizon, top, pow(saturate(up), 0.45)) : lerp(horizon, ground, smoothstep(0.12, 0.6, -up));
 
     float3 sunDir = normalize(_OaraiSunDir.xyz + float3(0, 1e-5, 0));
     float sd = saturate(dot(d, sunDir));

@@ -63,7 +63,7 @@ namespace Oarai.EditorTools
             new Def { name = "Chrome", graph = Graph.Surface, pattern = "Metal", color = "#d4d8dc", tiling = 2f, normal = 0.12f, smooth = 0.86f, metal = 1f, variation = 0.03f, porosity = 0f },
             // Glass
             new Def { name = "Glass", graph = Graph.Glass, color = "#c4dde3", opacity = 0.16f, smooth = 0.95f },
-            new Def { name = "GlassWindow", graph = Graph.Glass, color = "#bcd6de", opacity = 0.24f, smooth = 0.96f, nightGlow = 0.55f, exposure = 1f },
+            new Def { name = "GlassWindow", graph = Graph.Glass, color = "#cfe2e6", opacity = 0.13f, smooth = 0.96f, nightGlow = 0.3f, glow = "#ffb874", exposure = 1f },
             // Concrete and walls
             new Def { name = "Concrete", graph = Graph.Surface, pattern = "Concrete", color = "#c9c3b8", tiling = 0.5f, normal = 0.6f, smooth = 0.18f, variation = 0.15f, exposure = 1f, porosity = 0.7f },
             new Def { name = "Plaster", graph = Graph.Surface, pattern = "Plaster", color = "#f1ebe0", tiling = 0.8f, normal = 0.35f, smooth = 0.2f, variation = 0.06f, porosity = 0.4f },

@@ -107,7 +107,7 @@ bind(top, [bw(v) for v in tvs])
 sf = B.faces({'helper-skirt'}); sv = sorted({v for i in sf for v in B.F[i]}); srm = {v: k for k, v in enumerate(sv)}
 SP = P[sv].copy()
 z0, z1 = SP[:, 2].min(), SP[:, 2].max()
-HEM = GETA_H + 0.07
+HEM = GETA_H + 0.032
 t = (z1 - SP[:, 2]) / (z1 - z0)                       # 0 waist .. 1 hem
 SP[:, 2] = z1 - t * (z1 - HEM)
 cx = 0.0; cy = SP[:, 1].mean()
@@ -144,17 +144,17 @@ def sleeve(s):
     verts, rings, wts = [], [], []
     back = np.array([0, 1.0, 0]); up = np.array([0, 0, 1.0])
     # the bag (tamoto) hangs behind the arm when the arm is down at the side: design it in that pose, bring it back to the rig's A-pose
-    sg = 1.0 if s == 'l' else -1.0; BW = arm_hang(J, s).T @ unit((sg * 0.28, 1.0, -0.1))
+    sg = 1.0 if s == 'l' else -1.0; BW = arm_hang(J, s).T @ axis_angle(HANG[s], -sg * math.radians(70)) @ unit((sg * 0.2, 1.0, -0.32))   # the idle/walk poses turn the hanging arm in by 70° (palms to the thighs): design the bag for that
     for r in range(NR):
         tt = r / (NR - 1); d = s0 + (s1 - s0) * tt; c, u = at(d)
         v_up = norm(up - u * np.dot(up, u)); w_ = np.cross(u, v_up)
         bdir = norm(BW - u * np.dot(BW, u))
         rad = 0.078 - 0.022 * float(smoothstep(0.0, 0.5, tt))
-        bag = 0.02 + 0.13 * float(smoothstep(0.05, 0.7, tt))
+        bag = 0.02 + 0.105 * float(smoothstep(0.05, 0.7, tt))
         ring = []
         for a in range(NA):
             al = 2 * math.pi * a / NA; dirv = math.cos(al) * v_up + math.sin(al) * w_
-            k = max(0.0, float(np.dot(dirv, bdir))) ** 2.6
+            k = max(0.0, float(np.dot(dirv, bdir))) ** 1.7
             p = c + dirv * rad + bdir * bag * k
             ring.append(len(verts)); verts.append(p)
             wu = 1 - float(smoothstep(L1 - 0.05, L1 + 0.10, d))
@@ -331,11 +331,39 @@ cv, cf, cu = tube('Cord', cord_pts + [cord_pts[0]], [0.0042] * (NPHI + 1), 8, ca
 cord = mesh_from('ObiCord', np.array(cv), cf, cu)
 # bow at the back
 rb_ = rad[NPHI // 2]; BC = np.array([0, CY + rb_ + 0.02, 1.085])
-parts = [pillow('knot', (0.075, 0.05, 0.09), BC + [0, 0.012, 0])]
+def loft(name, cs, hh, ht, ax_h, ax_t, sides=20, e=0.55):
+    """Lofted cloth panel: centres cs, half height hh[i] along ax_h, half thickness ht[i] along ax_t (super-ellipse sections), closed ends."""
+    verts, faces = [], []
+    for i, c in enumerate(cs):
+        for a in range(sides):
+            al = 2 * math.pi * a / sides; ca, sa = math.cos(al), math.sin(al)
+            verts.append(np.asarray(c) + np.asarray(ax_t[i]) * (math.copysign(abs(ca) ** e, ca) * ht[i]) + np.asarray(ax_h[i]) * (math.copysign(abs(sa) ** e, sa) * hh[i]))
+    n = len(cs)
+    for i in range(n - 1):
+        for a in range(sides): faces.append([i * sides + a, i * sides + (a + 1) % sides, (i + 1) * sides + (a + 1) % sides, (i + 1) * sides + a])
+    for i, c in ((0, cs[0]), (n - 1, cs[-1])):
+        k = len(verts); verts.append(np.asarray(c))
+        for a in range(sides): faces.append([i * sides + (a + 1) % sides, i * sides + a, k] if i == 0 else [i * sides + a, i * sides + (a + 1) % sides, k])
+    ob = mesh_from(name, np.array(verts), faces, [[(0, 0)] * len(f) for f in faces])
+    for p_ in ob.data.polygons: p_.use_smooth = True
+    return ob
+Z_ = np.array([0, 0, 1.0]); Y_ = np.array([0, 1.0, 0]); X_ = np.array([1.0, 0, 0])
+parts = []
 for sg in (-1, 1):
-    parts.append(pillow('wing', (0.16, 0.034, 0.105), BC + [sg * 0.1, 0.004, 0.012], (0, sg * 0.14, 0)))
-for k, sg in enumerate((-1, 1)):
-    parts.append(pillow('tail', (0.11, 0.018, 0.21), BC + [sg * 0.03, 0.018 + 0.008 * k, -0.115], (0.08, sg * -0.05, 0)))
+    for lay, (dz, Lw, H0, H1, dy) in enumerate(((0.024, 0.19, 0.022, 0.05, 0.0), (-0.024, 0.165, 0.02, 0.045, 0.012))):
+        N = 14; cs, hh, ht, ah, at_ = [], [], [], [], []
+        for i in range(N):
+            t = i / (N - 1); x = sg * (0.022 + Lw * t)
+            wrap = 0.05 * t * t                                    # the wing tips curve round the back towards the body
+            cs.append(BC + np.array([x, 0.006 + dy - wrap, dz - 0.012 * t + 0.006 * math.sin(math.pi * t)]))
+            tip = 1 - smoothstep(0.82, 1.0, t) * 0.75               # rounded, folded-over tip
+            hh.append((H0 + (H1 - H0) * smoothstep(0.0, 0.55, t)) * tip); ht.append(0.011 + 0.004 * math.sin(math.pi * t))
+            ah.append(Z_); at_.append(Y_)
+        parts.append(loft('wing', cs, hh, ht, ah, at_))
+parts.append(loft('knot', [BC + np.array([0, 0.018, z]) for z in np.linspace(-0.05, 0.05, 7)], [0.026] * 7, [0.016, 0.02, 0.022, 0.022, 0.022, 0.02, 0.016], [X_] * 7, [Y_] * 7))
+for k, (sx, L_, ww) in enumerate(((-0.024, 0.2, 0.052), (0.02, 0.17, 0.047))):
+    N = 10; cs = [BC + np.array([sx, 0.012 + 0.006 * k + 0.01 * (i / (N - 1)) ** 2, -0.02 - L_ * i / (N - 1)]) for i in range(N)]
+    parts.append(loft('tail', cs, [ww * (1 - 0.12 * smoothstep(0.85, 1.0, i / (N - 1))) for i in range(N)], [0.008] * N, [X_] * N, [Y_] * N))
 bow = join('ObiBow', parts)
 for o in (obi, cord, bow):
     bind(o, [{'spine_01': 0.55, 'pelvis': 0.25, 'spine_02': 0.2}] * len(o.data.vertices))
@@ -346,7 +374,7 @@ for s in ('l', 'r'):
     fv = [v for v in bv if B.dominant(v) in ('foot_' + s, 'ball_' + s) and P[v, 2] < 0.13]
     FP = P[fv]; heel = FP[np.argmax(FP[:, 1])]; toe = FP[np.argmin(FP[:, 1])]
     d = norm([toe[0] - heel[0], toe[1] - heel[1], 0]); side = np.array([-d[1], d[0], 0]) * (1 if s == 'l' else -1)
-    L = np.dot(toe - heel, d) + 0.012; Wd = 0.098; c = (heel + toe) / 2; c[2] = 0
+    L = np.dot(toe - heel, d) + 0.03; Wd = 0.106; c = (heel + toe) / 2; c[2] = 0
     yaw = math.atan2(d[0], -d[1])
     def at(fx, fs, z): return c + d * (fx - 0.5) * L + side * fs + np.array([0, 0, z])
     base = pillow('geta_base_' + s, (Wd, L, 0.019), at(0.5, 0, GETA_H - 0.0095), (0, 0, yaw), level=1)
@@ -355,7 +383,7 @@ for s in ('l', 'r'):
     straps = []
     for sg in (-1, 1):
         pts = spline([post + [0, 0, 0.004], post + d * -0.012 + [0, 0, 0.028], at(0.62, sg * 0.032, GETA_H + 0.038), at(0.47, sg * (Wd / 2 - 0.004), GETA_H + 0.012), at(0.45, sg * (Wd / 2 - 0.002), GETA_H)], 5)
-        rr = [0.0062] * len(pts); tv_, tf_, tu_ = tube('strap', pts, rr, 8); straps.append(mesh_from('hanao', np.array(tv_), tf_, tu_))
+        rr = [0.0078] * len(pts); tv_, tf_, tu_ = tube('strap', pts, rr, 8); straps.append(mesh_from('hanao', np.array(tv_), tf_, tu_))
     g = join('Geta_' + s, [base] + teeth); h = join('Hanao_' + s, straps)
     bind(g, [{'foot_' + s: 1.0}] * len(g.data.vertices)); bind(h, [{'foot_' + s: 1.0}] * len(h.data.vertices))
     geta_parts += [g, h]
@@ -363,7 +391,7 @@ for s in ('l', 'r'):
 # ---------------- hair (updo: cap, bun, face-framing strands, kanzashi) ----------------
 H = J['head']; HC = np.array([0, -0.012, 1.53])
 def hairline(ang):   # ang: 0 front, 180 back (degrees), z of the hairline
-    a_ = [0, 20, 35, 47, 56, 64, 74, 90, 115, 140, 162, 180]; z_ = [1.598, 1.596, 1.588, 1.57, 1.548, 1.552, 1.548, 1.53, 1.49, 1.455, 1.438, 1.432]
+    a_ = [0, 14, 30, 45, 56, 64, 74, 90, 115, 140, 162, 180]; z_ = [1.589, 1.591, 1.584, 1.566, 1.551, 1.548, 1.546, 1.528, 1.483, 1.446, 1.428, 1.421]
     return np.interp(ang, a_, z_)
 hf = []
 for i in bf:
@@ -404,7 +432,7 @@ dist_edge = np.full(len(hv), 9.0); dist_edge[edge] = 0
 for _ in range(12):
     for i, n in enumerate(nb):
         if n: dist_edge[i] = min(dist_edge[i], min(dist_edge[j] for j in n) + 1)
-vol = 0.0022 + 0.012 * smoothstep(0, 5, dist_edge) + 0.007 * smoothstep(1.58, 1.65, HP[:, 2])
+vol = 0.0015 + 0.017 * smoothstep(0, 7, dist_edge) + 0.012 * smoothstep(1.57, 1.65, HP[:, 2])
 nrm = HP - HC; nrm /= np.linalg.norm(nrm, axis=1, keepdims=True)
 HP = HP + nrm * vol[:, None]
 for _ in range(4):
@@ -422,6 +450,15 @@ bun = pillow('bun', (0.095, 0.075, 0.08), BUN, (0.5, 0, 0), level=3)
 twist_pts = [BUN + np.array([math.cos(a) * 0.05, math.sin(a) * 0.012 - 0.012, math.sin(a) * 0.04]) for a in np.linspace(0, 2 * math.pi, 33)]
 tv_, tf_, tu_ = tube('twist', twist_pts, [0.016] * len(twist_pts), 10, cap=False, ulen=0.12); twist = mesh_from('twist', np.array(tv_), tf_, [[(v * 0.3, u) for u, v in f] for f in tu_])
 strands = []
+for sg in (-1, 1):   # 後れ毛：こめかみから耳の前へ、ゆるく垂れる細い毛束（片側 2 本）
+    for k, (a0, z0, L_, r0) in enumerate(((60, 1.551, 0.072, 0.0034),)):
+        a = math.radians(a0); base = HC + np.array([sg * math.sin(a) * 0.088, -math.cos(a) * 0.088, 0]); base[2] = z0
+        loc, nrm_, _, _ = bvh_body.find_nearest(Vector(base)); base = np.array(loc) + np.array(nrm_) * 0.003
+        pts = [base + np.array([sg * (-0.006 * t * t + 0.002 * math.sin(t * 5)), -0.012 * t, -L_ * t]) for t in np.linspace(0, 1, 9)]
+        for i, q in enumerate(pts):   # keep the lock just off the skin
+            loc, nrm_, _, _ = bvh_body.find_nearest(Vector(q)); d_ = np.dot(q - np.array(loc), np.array(nrm_))
+            if d_ < 0.0025: pts[i] = q + np.array(nrm_) * (0.0025 - d_)
+        tv_, tf_, tu_ = tube('lock', pts, list(np.linspace(r0, 0.0008, 9)), 6, cap=True, ulen=0.1); strands.append(mesh_from('lock', np.array(tv_), tf_, [[(v * 0.3, u) for u, v in f] for f in tu_]))
 hair_extra = join('HairBun', [bun, twist] + strands)
 # kanzashi: lacquered pin through the bun with a coral bead
 k0 = BUN + np.array([-0.075, 0.01, 0.03]); k1 = BUN + np.array([0.07, 0.0, -0.025])

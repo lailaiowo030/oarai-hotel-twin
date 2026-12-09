@@ -240,6 +240,7 @@ namespace Oarai.EditorTools
             if (n == "tex_pave") return "Paving";
             if (n == "tex_deck" || n == "deck" || n == "tex_seaPlank") return "WoodDeck";
             if (n == "tex_poolDeck" || n == "base") return "StoneOutdoor";
+            if (n == "forecourt") return "Paving";   // the entrance forecourt is outdoors: wet in rain, white under snow
             if (emissive && m.map == null) return "Lamp";
 
             if (m.map != null)
@@ -250,7 +251,7 @@ namespace Oarai.EditorTools
                 if (l.Contains("marble")) return "Marble";
                 if (l.Contains("wood") || n == "tex_plank" || n == "tex_herring" || n == "tex_rib" || n == "tex_locker" || n == "tex_roomDark") return "Wood";
                 if (l.Contains("tile") || n == "tex_slate" || n == "tex_bathFloor" || n == "tex_checker" || l.Contains("brick") || n == "tex_pebble") return "Tile";
-                if (n == "tex_parasol" || n == "tex_shibori" || n.StartsWith("noren") || n == "tex_rattan") return "Fabric";
+                if (n == "tex_parasol" || n == "tex_shibori" || n.StartsWith("noren") || n.StartsWith("tex_rattan")) return "Fabric";
                 return "Plaster";
             }
 

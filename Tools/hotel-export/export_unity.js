@@ -7,7 +7,7 @@
 import * as THREE from 'three';
 import { LV, ROOMS, LABELS, M, T, BUILD_OPT, buildLevels, buildSite, buildShell, lv, SHAFT } from './model.js';
 import { BEVEL } from './core.js';
-import { buildGrid, buildEnclosure, entranceDoors, LIFTS, STAIRS, SITE, EXIT } from './walkworld.js';
+import { buildGrid, buildEnclosure, entranceDoors, LIFTS, STAIRS, SITE, EXIT, MW } from './walkworld.js';
 import { setStyle } from './style.js';
 
 // 材質に名前をつける（Unity 側で材質の種類を見分けるため）。形を組む前に。
@@ -22,6 +22,8 @@ buildLevels(scene);
 const site = buildSite(scene) || scene.children.find((o) => o.userData && o.userData.sea);
 const shell = buildShell(scene);
 setStyle(true, scene);
+// 天井まで足した壁は、Unity では下の壁と同じ色にする（Web の Stylized は下の壁に上へ明るくなるぼかしがあり、その上端に合わせて 1.07 倍していた。Unity にはそのぼかしがないので、そのままだと腰の高さに明るさの段が出る）
+for (const [u, m] of [[MW.wallUp, M.wall], [MW.extUp, M.ext], [MW.bohUp, M.bohSide]]) u.color.copy(m.color);
 for (const l of LV) { l.g.position.y = l.y; l.g.visible = true; }
 scene.updateMatrixWorld(true);
 

@@ -55,6 +55,10 @@ def solve(pose):
             elif n.startswith('foot'): W[n] = pose['_leg'][s][1]
             else: W[n] = W[p]
             T[n] = Wp @ H[n] + Tp - W[n] @ H[n]
+        elif n.startswith('lowerarm') and 'fore' in pose:
+            s = n[-1]; u = unit(W[p] @ (H[n] - H[p])); fwd = np.array([0, -1.0, 0]); fo = unit(fwd - u * np.dot(u, fwd))
+            b = pose['fore'][s]; f = math.cos(b) * u + math.sin(b) * fo
+            Rl = rot_from_to(H['hand_' + s] - H[n], Wp.T @ f); W[n] = Wp @ Rl; T[n] = Wp @ H[n] + Tp - W[n] @ H[n]
         else:
             Rl = pose['loc'].get(n, np.eye(3)); W[n] = Wp @ Rl; T[n] = Wp @ H[n] + Tp - W[n] @ H[n]
         Rl = W[p].T @ W[n]                                   # rotation in the parent's frame, about this bone's head
@@ -63,7 +67,7 @@ def solve(pose):
     loc = RR['pelvis'].T @ pose['pelvis_t']
     return out, loc
 
-def base_upper(t_breath=0.0, look=0.0, swing=(0.0, 0.0), bend=(0.0, 0.0), lean=0.0, spine_yaw=0.0, pelvis_yaw=0.0, pelvis_roll=0.0, head_pitch=0.0, shrug=0.0):
+def base_upper(t_breath=0.0, look=0.0, swing=(0.0, 0.0), bend=(0.0, 0.0), lean=0.0, spine_yaw=0.0, pelvis_yaw=0.0, pelvis_roll=0.0, head_pitch=0.0, shrug=0.0, twist=0.0):
     L = {}
     L['pelvis'] = Rz(pelvis_yaw) @ Ry(pelvis_roll)
     L['spine_01'] = Rx(-lean * 0.3) @ Rz(-pelvis_yaw * 0.4)
@@ -74,7 +78,7 @@ def base_upper(t_breath=0.0, look=0.0, swing=(0.0, 0.0), bend=(0.0, 0.0), lean=0
     for s, sg in (('l', 1), ('r', -1)):
         L['clavicle_' + s] = Ry(sg * D(4) - sg * shrug)
         sw = swing[0] if s == 'l' else swing[1]
-        L['upperarm_' + s] = Rx(-sw) @ HANG_R[s]
+        L['upperarm_' + s] = Rx(-sw) @ axis_angle(HANG[s], sg * twist) @ HANG_R[s]
         bd = bend[0] if s == 'l' else bend[1]
         hinge = HANG_R[s].T @ np.array([1.0, 0, 0])
         L['lowerarm_' + s] = axis_angle(hinge, -bd)
@@ -122,9 +126,11 @@ def gait(phi, cycle, duty, lift, base_drop, bob, lean, arm_sw, elbow, run=False)
     else: bobv = -bob * math.cos(4 * math.pi * (phi - 0.06))          # lowest just after contact
     pose['pelvis_t'] = np.array([-0.011 * sn, 0.0, -base_drop + bobv])
     pose['loc'] = base_upper(swing=(arm_sw * c, -arm_sw * c), bend=(elbow + (0.1 * c if run else 0), elbow - (0.1 * c if run else 0)), lean=lean,
-                             spine_yaw=-D(4) * c, pelvis_yaw=D(5) * c, pelvis_roll=D(2.5) * sn)
+                             spine_yaw=-D(4) * c, pelvis_yaw=D(5) * c, pelvis_roll=D(2.5) * sn, twist=TWIST * (0.75 if run else 1.0))
+    pose['fore'] = {'l': elbow + (0.1 * c if run else D(16) + D(5) * c), 'r': elbow - (0.1 * c if run else -D(16) + D(5) * c)}
     return pose
 
+TWIST = D(float(__import__('os').environ.get('TWIST', '70')))
 def walk(phi): return gait(phi, cycle=0.84, duty=0.6, lift=0.045, base_drop=0.034, bob=0.011, lean=D(2), arm_sw=D(11), elbow=D(-2))
 def run(phi): return gait(phi, cycle=1.1, duty=0.4, lift=0.085, base_drop=0.052, bob=0.016, lean=D(6), arm_sw=D(18), elbow=D(48), run=True)
 def idle(phi):
@@ -132,11 +138,12 @@ def idle(phi):
     pose = {'pole': np.array([0.08, -1.0, 0.0]), 'feet': {'r': geta_foot(-0.08, -0.035, 0.0, 0.0, D(8)), 'l': geta_foot(0.075, 0.015, 0.0, 0.0, D(-5))}}
     pose['pelvis_t'] = np.array([-0.012 + 0.006 * math.sin(a), 0.006, -0.014 + 0.002 * math.sin(2 * a)])
     pose['loc'] = base_upper(t_breath=math.sin(3 * a), look=D(7) * math.sin(a) + D(2) * math.sin(3 * a + 1), swing=(D(4) + D(1) * math.sin(3 * a), D(3) + D(1) * math.sin(3 * a + 0.5)),
-                             bend=(D(8), D(6)), pelvis_roll=D(-1.5) + D(0.8) * math.sin(a), head_pitch=D(-2) + D(1.5) * math.sin(2 * a))
+                             pelvis_roll=D(-1.5) + D(0.8) * math.sin(a), head_pitch=D(-2) + D(1.5) * math.sin(2 * a), twist=TWIST)
+    pose['fore'] = {'l': D(13) + D(1) * math.sin(3 * a), 'r': D(11) + D(1) * math.sin(3 * a + 0.5)}   # arms hang relaxed, elbows only slightly bent, palms towards the thighs
     return pose
 def fall(phi):
     pose = {'pole': np.array([0.0, -1.0, 0.0]), 'feet': {'r': geta_foot(-0.08, -0.06, 0.14, D(-6)), 'l': geta_foot(0.08, 0.08, 0.2, D(12))}}
-    pose['pelvis_t'] = np.array([0.0, 0.0, -0.05]); pose['loc'] = base_upper(swing=(D(-10), D(-14)), bend=(D(30), D(26)), lean=D(4), shrug=D(-10))
+    pose['pelvis_t'] = np.array([0.0, 0.0, -0.05]); pose['loc'] = base_upper(swing=(D(-10), D(-14)), lean=D(4), shrug=D(-10), twist=TWIST * 0.6); pose['fore'] = {'l': D(34), 'r': D(30)}
     return pose
 
 acts = [make('Idle', 120, idle), make('Walk', 20, walk), make('Run', 12, run), make('Fall', 10, fall)]

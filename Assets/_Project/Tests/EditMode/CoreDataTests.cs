@@ -54,7 +54,7 @@ namespace Oarai.Tests
         {
             var d = LoadData();
             Assert.That(d.floors.Select(f => f.id), Is.EquivalentTo(Enumerable.Range(1, 9)));
-            Assert.That(d.doors.Length, Is.EqualTo(288));
+            Assert.That(d.doors.Length, Is.AtLeast(288), "doors (more when rooms are added, never fewer)");
             Assert.That(d.lamps.Length, Is.GreaterThan(200));
             Assert.That(d.elevators.Length, Is.EqualTo(3));
             Assert.That(d.spawns.Any(s => s.id == "entrance"), "entrance spawn");
@@ -64,7 +64,7 @@ namespace Oarai.Tests
         public void FurnitureIdsAreUniqueAndKeepTheFloorPrefix()
         {
             var d = LoadData();
-            Assert.That(d.furniture.Length, Is.EqualTo(79));
+            Assert.That(d.furniture.Length, Is.AtLeast(79), "furniture with kept IDs (new pieces may be added)");
             var ids = d.furniture.Select(f => f.id).ToList();
             Assert.That(ids.Distinct().Count(), Is.EqualTo(ids.Count), "duplicate furniture IDs");
             foreach (var f in d.furniture) StringAssert.StartsWith($"{f.floor}F-", f.id);

@@ -94,7 +94,7 @@ namespace Oarai.Environment
             var ambEq = hor * amb * 0.9f;
             var ambGround = ground * amb * 0.75f;
             // Moonlit night: a faint blue floor so land, sea and walls keep their shapes instead of going black.
-            var moonFill = new Color(0.05f, 0.065f, 0.11f) * (1f - daylight) * (0.55f + 0.45f * moonIllum) * (1f - 0.5f * w.cloudCover);
+            var moonFill = new Color(0.085f, 0.1f, 0.155f) * (1f - daylight) * (0.6f + 0.4f * moonIllum) * (1f - 0.45f * w.cloudCover);
             ambSky += moonFill; ambEq += moonFill * 0.8f; ambGround += moonFill * 0.4f;
             // Indoors: warm light from the ceiling fittings and walls (smoothly, about a second).
             m_Indoor = Mathf.MoveTowards(m_Indoor, m_IndoorTarget ? 1f : 0f, Time.deltaTime * 1.2f);

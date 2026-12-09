@@ -16,7 +16,7 @@ namespace Oarai.Environment
         [SerializeField] Light m_Sun;
         [SerializeField] Volume m_Volume;
         [SerializeField] float m_SunIntensity = 2.4f;
-        [SerializeField] float m_MoonIntensity = 0.16f;
+        [SerializeField] float m_MoonIntensity = 0.28f;
 
         static readonly List<InteriorLight> s_Lights = new List<InteriorLight>();
         static readonly int s_EmissionColor = Shader.PropertyToID("_EmissionColor");
