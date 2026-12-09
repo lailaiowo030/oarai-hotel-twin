@@ -19,11 +19,20 @@ namespace Oarai.Tests
         public IEnumerator LoadDevTest()
         {
             if (!Application.CanStreamedLevelBeLoaded("DevTest")) Assert.Ignore("DevTest is not in the build settings yet.");
-            USceneManager.LoadScene("DevTest");
+            // Wait for the load to finish, so the previous test's scene (and its character) is gone first.
+            var load = USceneManager.LoadSceneAsync("DevTest");
+            while (!load.isDone) yield return null;
+            yield return null;
             float t = 0f;
-            while (!(Services.TryGet<HotelWorldManager>(out var w) && w.IsReady) && t < 20f) { t += Time.unscaledDeltaTime; yield return null; }
-            Assert.That(Services.TryGet(out m_Avatar), "the character registers itself");
+            HotelWorldManager world = null;
+            while (!(Services.TryGet(out world) && world.IsReady && world.gameObject.scene.name == "DevTest") && t < 20f)
+            {
+                t += Time.unscaledDeltaTime;
+                yield return null;
+            }
+            Assert.That(world != null && world.IsReady, "the DevTest world becomes ready");
             yield return new WaitForSeconds(0.5f);
+            Assert.That(Services.TryGet(out m_Avatar), "the character registers itself");
         }
 
         [UnityTest]

@@ -42,6 +42,12 @@ namespace Oarai.EditorTools
             };
             var report = BuildPipeline.BuildPlayer(options);
             var s = report.summary;
+            if (s.result == BuildResult.Succeeded)
+            {
+                // Burst's debug symbols are for crash analysis only and must not be shipped with the game.
+                var burstDebug = Path.Combine(outDir, Path.GetFileNameWithoutExtension(ExeName) + "_BurstDebugInformation_DoNotShip");
+                if (Directory.Exists(burstDebug)) Directory.Delete(burstDebug, true);
+            }
             Debug.Log($"[Oarai] Build {s.result}: {s.outputPath}, {s.totalSize / (1024f * 1024f):0.0} MB, {s.totalTime.TotalMinutes:0.0} min, {s.totalErrors} errors, {s.totalWarnings} warnings.");
             if (s.result != BuildResult.Succeeded)
             {
