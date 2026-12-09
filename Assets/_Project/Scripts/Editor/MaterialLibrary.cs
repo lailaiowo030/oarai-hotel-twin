@@ -63,7 +63,7 @@ namespace Oarai.EditorTools
             new Def { name = "Chrome", graph = Graph.Surface, pattern = "Metal", color = "#d4d8dc", tiling = 2f, normal = 0.12f, smooth = 0.86f, metal = 1f, variation = 0.03f, porosity = 0f },
             // Glass
             new Def { name = "Glass", graph = Graph.Glass, color = "#c4dde3", opacity = 0.16f, smooth = 0.95f },
-            new Def { name = "GlassWindow", graph = Graph.Glass, color = "#bcd6de", opacity = 0.24f, smooth = 0.96f, nightGlow = 1.2f, exposure = 1f },
+            new Def { name = "GlassWindow", graph = Graph.Glass, color = "#bcd6de", opacity = 0.24f, smooth = 0.96f, nightGlow = 0.55f, exposure = 1f },
             // Concrete and walls
             new Def { name = "Concrete", graph = Graph.Surface, pattern = "Concrete", color = "#c9c3b8", tiling = 0.5f, normal = 0.6f, smooth = 0.18f, variation = 0.15f, exposure = 1f, porosity = 0.7f },
             new Def { name = "Plaster", graph = Graph.Surface, pattern = "Plaster", color = "#f1ebe0", tiling = 0.8f, normal = 0.35f, smooth = 0.2f, variation = 0.06f, porosity = 0.4f },
@@ -81,7 +81,7 @@ namespace Oarai.EditorTools
             new Def { name = "Lamp", graph = Graph.Surface, pattern = "Plaster", color = "#fff4e0", tiling = 2f, normal = 0.2f, smooth = 0.3f, variation = 0.02f, emission = "#ffd9a0", emissionIntensity = 2.2f },
             // Water
             new Def { name = "Water_Sea", graph = Graph.Water, shallow = "#4fa3a599", deep = "#0f3a52f2", depthFade = 6f, waveScale = 0.05f, waveSpeed = 0.5f, waveStrength = 0.5f, smooth = 0.93f, foamAmount = 1.2f },
-            new Def { name = "Water_Pool", graph = Graph.Water, shallow = "#7fd4e059", deep = "#2a8fb0d9", depthFade = 2f, waveScale = 0.3f, waveSpeed = 0.3f, waveStrength = 0.15f, smooth = 0.95f, foamAmount = 0.2f },
+            new Def { name = "Water_Pool", graph = Graph.Water, shallow = "#86dbe633", deep = "#2a8fb09c", depthFade = 3f, waveScale = 0.3f, waveSpeed = 0.3f, waveStrength = 0.15f, smooth = 0.95f, foamAmount = 0.2f },
             new Def { name = "Water_Onsen", graph = Graph.Water, shallow = "#9fd0c459", deep = "#4f8f86cc", depthFade = 1.4f, waveScale = 0.4f, waveSpeed = 0.2f, waveStrength = 0.08f, smooth = 0.95f, foamAmount = 0.1f },
             // Sky and weather
             new Def { name = "Sky", graph = Graph.Sky },
@@ -312,8 +312,9 @@ namespace Oarai.EditorTools
             string path = $"{HotelFolder}/M_Hotel_{Sanitize(key)}.mat";
             var m = AssetDatabase.LoadAssetAtPath<Material>(path);
             bool created = m == null;
+            // Always start from the library material, so changes to the library reach every hotel material.
             if (created) m = new Material(source) { name = $"M_Hotel_{Sanitize(key)}" };
-            else if (m.shader != source.shader) { m.shader = source.shader; m.CopyPropertiesFromMaterial(source); }
+            else { m.shader = source.shader; m.CopyPropertiesFromMaterial(source); m.shaderKeywords = source.shaderKeywords; m.renderQueue = source.renderQueue; }
 
             if (m.HasProperty("_BaseColor"))
             {

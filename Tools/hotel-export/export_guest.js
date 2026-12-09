@@ -5,13 +5,19 @@ import { makeGuest } from './character.js';
 
 function b64(buf) { let s = ''; const u = new Uint8Array(buf); for (let i = 0; i < u.length; i += 0x8000) s += String.fromCharCode.apply(null, u.subarray(i, i + 0x8000)); return btoa(s); }
 
-window.__exportGuest = () => {
+window.__exportGuest = (proportion = 'natural') => {
   const { g } = makeGuest();
-  g.updateMatrixWorld(true);
   const up = g.children[0], feet = g.children.slice(1, 3);
   const skirt = up.children[0];
   const groups = up.children.filter((o) => o.isGroup);
   const head = groups.find((o) => Math.abs(o.position.y - 1.455) < 1e-3);
+  if (proportion === 'natural') {
+    // About 6.8 heads instead of the map's softer, larger head: same design, less doll-like next to real architecture.
+    head.scale.setScalar(0.8); head.position.y = 1.515;
+    const neck = up.children.find((o) => o.isMesh && o.geometry.type === 'CylinderGeometry' && Math.abs(o.position.y - 1.31) < 1e-3);
+    if (neck) { neck.position.y = 1.345; neck.scale.y = 1.55; }
+  }
+  g.updateMatrixWorld(true);
   const arms = groups.filter((o) => Math.abs(o.position.y - 1.215) < 1e-3).sort((a, b) => a.position.x - b.position.x);
   // 名前は Unity 側（キャラクターの右＝ Unity の +X）で付ける：three の x<0 が右。
   const nodes = [

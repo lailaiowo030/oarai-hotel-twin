@@ -95,7 +95,11 @@ namespace Oarai.Environment
                 // A slightly warm day (sunlit Japanese timber and stone), golden around sunrise and sunset, cool at night.
                 m_White.temperature.value = 6f * (1f - night) * (1f - 0.6f * cloud) + golden * 12f - night * 10f - w.rain * 6f;
             }
-            if (m_Bloom != null) m_Bloom.intensity.value = Mathf.Lerp(0.45f, 1.1f, night);
+            if (m_Bloom != null)
+            {
+                m_Bloom.intensity.value = Mathf.Lerp(0.4f, 0.65f, night);
+                m_Bloom.threshold.value = 1.15f;   // only lamps and the sun glow; lit windows stay readable
+            }
             if (m_Vignette != null) m_Vignette.intensity.value = Mathf.Lerp(0.16f, 0.26f, night);
         }
 

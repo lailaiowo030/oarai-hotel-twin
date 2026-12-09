@@ -3,7 +3,7 @@
   { "name": "aerial_morning", "mode": "Free", "pose": [-70, 55, -75, 40, 25], "hour": 10.5, "weather": "Clear", "settle": 4 },
   { "name": "aerial_from_sea", "mode": "Free", "pose": [20, 30, 85, 190, 14], "hour": 15, "weather": "PartlyCloudy", "settle": 4 },
   { "name": "entrance", "spawn": "entrance", "mode": "ThirdPerson", "hour": 9.5, "weather": "Clear" },
-  { "name": "lobby", "spawn": "lobby", "mode": "FirstPerson", "hour": 13, "weather": "Clear" },
+  { "name": "lobby", "spawn": "lobby", "plan": [72.5, 17.5], "mode": "FirstPerson", "hour": 13, "weather": "Clear" },
   { "name": "dining_2F", "spawn": "dining", "mode": "FirstPerson", "hour": 12, "weather": "Clear" },
   { "name": "corridor_3F_night", "spawn": "floor3", "mode": "FirstPerson", "hour": 20, "weather": "Clear" },
   { "name": "bath_9F", "spawn": "bath", "mode": "FirstPerson", "hour": 16, "weather": "Clear" },

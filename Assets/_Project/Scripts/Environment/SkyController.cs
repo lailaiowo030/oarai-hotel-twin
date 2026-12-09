@@ -16,7 +16,12 @@ namespace Oarai.Environment
         [SerializeField] float m_AmbientIntensity = 1f;
         [SerializeField] float m_ProbeRefreshSeconds = 20f;
         [Tooltip("Clear-weather haze: distant land and sea fade into the horizon colour (aerial perspective).")]
-        [SerializeField] float m_BaseFogDensity = 0.0014f;
+        [SerializeField] float m_BaseFogDensity = 0.0016f;
+        [Tooltip("Ambient light inside the building (warm downlights and bounce), blended in while the character is indoors.")]
+        [SerializeField] Color m_IndoorAmbient = new Color(0.4f, 0.35f, 0.28f);
+
+        bool m_IndoorTarget;
+        float m_Indoor;
 
         // sRGB keys by sun elevation (degrees): night, deep twilight, sunrise, golden hour, day, high sun.
         static readonly float[] s_Elev = { -14f, -6f, 0f, 6f, 20f, 60f };
@@ -38,6 +43,9 @@ namespace Oarai.Environment
 
         void Awake() => Services.Register(this);
         void OnDestroy() => Services.Unregister(this);
+        void OnEnable() => EventBus.Subscribe<IndoorStateChanged>(OnIndoor);
+        void OnDisable() => EventBus.Unsubscribe<IndoorStateChanged>(OnIndoor);
+        void OnIndoor(IndoorStateChanged e) => m_IndoorTarget = e.Indoors;
 
         void Start()
         {
@@ -82,14 +90,32 @@ namespace Oarai.Environment
 
             float amb = m_AmbientIntensity * Mathf.Lerp(0.12f, 1f, daylight);
             // Sky light is softened towards the horizon colour so shade is blue-ish but not cold; the ground bounce is warm.
-            RenderSettings.ambientSkyColor = Color.Lerp(top, hor, 0.4f) * amb;
-            RenderSettings.ambientEquatorColor = hor * amb * 0.9f;
-            RenderSettings.ambientGroundColor = ground * amb * 0.75f;
-            RenderSettings.fogColor = Color.Lerp(hor, top, 0.15f) * Mathf.Lerp(0.6f, 1f, daylight);
+            var ambSky = Color.Lerp(top, hor, 0.4f) * amb;
+            var ambEq = hor * amb * 0.9f;
+            var ambGround = ground * amb * 0.75f;
+            // Moonlit night: a faint blue floor so land, sea and walls keep their shapes instead of going black.
+            var moonFill = new Color(0.05f, 0.065f, 0.11f) * (1f - daylight) * (0.55f + 0.45f * moonIllum) * (1f - 0.5f * w.cloudCover);
+            ambSky += moonFill; ambEq += moonFill * 0.8f; ambGround += moonFill * 0.4f;
+            // Indoors: warm light from the ceiling fittings and walls (smoothly, about a second).
+            m_Indoor = Mathf.MoveTowards(m_Indoor, m_IndoorTarget ? 1f : 0f, Time.deltaTime * 1.2f);
+            if (m_Indoor > 0f)
+            {
+                float k = Mathf.SmoothStep(0f, 1f, m_Indoor);
+                ambSky = Color.Lerp(ambSky, Max(ambSky, m_IndoorAmbient), k);
+                ambEq = Color.Lerp(ambEq, Max(ambEq, m_IndoorAmbient * 0.9f), k);
+                ambGround = Color.Lerp(ambGround, Max(ambGround, m_IndoorAmbient * 0.7f), k);
+            }
+            RenderSettings.ambientSkyColor = ambSky;
+            RenderSettings.ambientEquatorColor = ambEq;
+            RenderSettings.ambientGroundColor = ambGround;
+            // Fog takes exactly the horizon colour of the sky, so the far land and sea melt into it without a seam.
+            RenderSettings.fogColor = hor;
             RenderSettings.fogDensity = m_BaseFogDensity + w.fog * 0.018f + w.rain * 0.0025f + w.snow * 0.004f;
 
             RefreshReflection(sunElev, w.cloudCover);
         }
+
+        static Color Max(Color a, Color b) => new Color(Mathf.Max(a.r, b.r), Mathf.Max(a.g, b.g), Mathf.Max(a.b, b.b), 1f);
 
         void RefreshReflection(float sunElev, float cloud)
         {

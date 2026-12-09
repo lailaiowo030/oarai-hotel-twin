@@ -20,6 +20,8 @@ namespace Oarai.Automation
         public string mode = "ThirdPerson";
         /// <summary>Free camera: world x, y, z, yaw, pitch.</summary>
         public float[] pose;
+        /// <summary>Optional plan position (x, z) on the spawn's floor, to stand a little away from the spawn point.</summary>
+        public float[] plan;
         public float yaw = float.NaN;
         public float pitch = 8f;
         public float hour = -1f;
@@ -157,9 +159,10 @@ namespace Oarai.Automation
             if (Services.TryGet<HotelWorldManager>(out var world))
             {
                 var spawn = world.FindSpawn(shot.spawn);
-                world.PlaceAvatar(spawn);
-                cams.SetMode(mode, true);
                 float yaw = float.IsNaN(shot.yaw) ? (spawn != null ? spawn.yaw : 0f) : shot.yaw;
+                if (shot.plan != null && shot.plan.Length >= 2 && spawn != null) world.TeleportToPlan(spawn.floor, shot.plan[0], shot.plan[1], yaw);
+                else world.PlaceAvatar(spawn);
+                cams.SetMode(mode, true);
                 cams.SetView(yaw, shot.pitch);
             }
         }

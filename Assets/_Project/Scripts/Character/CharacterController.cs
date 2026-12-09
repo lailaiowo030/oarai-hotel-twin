@@ -52,7 +52,7 @@ namespace Oarai.Character
             var rb = GetComponent<Rigidbody>();
             if (rb == null) rb = gameObject.AddComponent<Rigidbody>();
             rb.isKinematic = true; rb.useGravity = false;
-            if (m_EyeTarget == null) m_EyeTarget = MakeTarget("EyeTarget", 1.58f, transform);
+            if (m_EyeTarget == null) m_EyeTarget = MakeTarget("EyeTarget", 1.52f, transform);
             if (m_CameraTarget == null) m_CameraTarget = MakeTarget("CameraTarget", 1.45f, transform);
             Services.Register<IPlayerAvatar>(this);
         }

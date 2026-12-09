@@ -257,9 +257,14 @@ void OaraiSky_float(float3 PositionOS, float SunSize, float CloudScale, float Ex
 
     // Stars and moon at night.
     float night = saturate(_OaraiNight.x);
+    // One possible star per cell of a 220³ grid, drawn as a small round point around the cell centre's direction
+    // (the whole cell would give blocky shapes of random size where the sphere cuts it).
     float3 cell = floor(d * 220.0);
-    float star = step(0.9975, OaraiHash31(cell)) * saturate(up * 4.0) * _OaraiNight.y;
-    sky += star * float3(0.9, 0.92, 1.0) * (0.6 + 0.4 * sin(OaraiTime() * 3.0 + OaraiHash31(cell) * 50.0));
+    float sh = OaraiHash31(cell);
+    float sdist = length(d - normalize(cell + 0.5)) * 220.0;            // in cell widths
+    float ssize = lerp(0.22, 0.42, frac(sh * 91.7));
+    float star = step(0.9965, sh) * smoothstep(ssize, ssize * 0.3, sdist) * saturate(up * 4.0) * _OaraiNight.y;
+    sky += star * float3(0.9, 0.92, 1.0) * (0.7 + 0.3 * sin(OaraiTime() * 2.0 + sh * 50.0)) * lerp(0.6, 1.4, frac(sh * 13.3));
     float3 moonDir = normalize(_OaraiMoonDir.xyz + float3(0, 1e-5, 0));
     float md = saturate(dot(d, moonDir));
     sky += float3(0.85, 0.88, 0.95) * (smoothstep(0.99955, 0.9997, md) * (0.4 + _OaraiMoonDir.w) + pow(md, 300.0) * 0.08) * night;

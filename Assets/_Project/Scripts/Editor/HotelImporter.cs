@@ -297,6 +297,14 @@ namespace Oarai.EditorTools
                 mat.SetColor("_BaseColor", tint);
                 if (mat.HasProperty("_Opacity")) mat.SetFloat("_Opacity", Mathf.Clamp(m.name == "frosted" ? 0.6f : m.opacity, 0.1f, 0.85f));
             }
+            if (m.name == "far_ground")
+            {
+                // Field- and wood-sized patches (tens of metres) instead of lawn blades that average out to one colour.
+                if (mat.HasProperty("_Tiling")) mat.SetFloat("_Tiling", 0.035f);
+                if (mat.HasProperty("_Variation")) mat.SetFloat("_Variation", 0.45f);
+                if (mat.HasProperty("_NormalStrength")) mat.SetFloat("_NormalStrength", 0.35f);
+                if (mat.HasProperty("_PuddleAmount")) mat.SetFloat("_PuddleAmount", 0f);
+            }
             EditorUtility.SetDirty(mat);
             return mat;
         }
