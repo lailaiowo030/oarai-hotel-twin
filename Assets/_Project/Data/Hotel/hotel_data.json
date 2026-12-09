@@ -423,12 +423,12 @@
    "id": "smokeE",
    "floor": 1,
    "rect": {
-    "x0": 33.2,
-    "x1": 35.8,
-    "z0": 28.6,
-    "z1": 30.8
+    "x0": 35.55,
+    "x1": 37.65,
+    "z0": 22.95,
+    "z1": 25.9
    },
-   "outdoor": true,
+   "outdoor": false,
    "open": true,
    "category": "service",
    "icon": "smoke",
@@ -438,8 +438,8 @@
     "en": "Smoking Area",
     "ko": "흡연 구역"
    },
-   "labelX": 34.5,
-   "labelZ": 29.700000000000003
+   "labelX": 36.599999999999994,
+   "labelZ": 24.424999999999997
   },
   {
    "id": "vendW",
@@ -962,8 +962,8 @@
    "roomId": "smokeE",
    "category": "service",
    "floor": 1,
-   "x": 34.5,
-   "z": 29.700000000000003,
+   "x": 36.599999999999994,
+   "z": 24.424999999999997,
    "name": {
     "zh": "吸菸區",
     "ja": "喫煙所",
@@ -1248,15 +1248,15 @@
    "id": "lobby",
    "fromFloor": 1,
    "toFloor": 2,
-   "x": 65.42500000000001,
-   "z": 20.025
+   "x": 65.075,
+   "z": 18.775
   },
   {
    "id": "dining",
    "fromFloor": 1,
    "toFloor": 2,
    "x": 37.400000000000006,
-   "z": 24.425
+   "z": 24.2
   },
   {
    "id": "west",
@@ -1312,9 +1312,9 @@
   {
    "id": "pool",
    "floor": 1,
-   "x": 30,
+   "x": 28.4,
    "y": 0,
-   "z": 33,
+   "z": 31.6,
    "yaw": 0,
    "name": {
     "zh": "泳池",
@@ -1476,76 +1476,40 @@
    "sz": 1
   },
   {
-   "id": "1F-karaoke-sofa-01",
+   "id": "1F-east-sofa-01",
    "kind": "sofa",
    "floor": 1,
-   "roomId": "karaoke",
-   "x": 41.03000068664551,
-   "y": 0.450000012293458,
-   "z": 19.799999952316284,
-   "sx": 0.5800018310546875,
-   "sy": 0.8000000230967999,
-   "sz": 4.1999993324279785
+   "roomId": "east",
+   "x": 34.20000076293945,
+   "y": 0.5149999782443047,
+   "z": 20.800000190734863,
+   "sx": 2.0999984741210938,
+   "sy": 0.9299999624490738,
+   "sz": 2.1000003814697266
   },
   {
-   "id": "1F-karaoke-sofa-02",
-   "kind": "sofa",
+   "id": "1F-west-table-01",
+   "kind": "table",
    "floor": 1,
-   "roomId": "karaoke",
-   "x": 42.36999988555908,
-   "y": 0.450000012293458,
-   "z": 19.799999952316284,
-   "sx": 0.5799999237060547,
-   "sy": 0.8000000230967999,
-   "sz": 4.1999993324279785
+   "roomId": "west",
+   "x": 84.39999961853027,
+   "y": 0.40499999560415745,
+   "z": 27.899999618530273,
+   "sx": 0.720001220703125,
+   "sy": 0.7099999897181988,
+   "sz": 0.720001220703125
   },
   {
-   "id": "1F-karaoke-sofa-03",
-   "kind": "sofa",
+   "id": "1F-west-table-02",
+   "kind": "table",
    "floor": 1,
-   "roomId": "karaoke",
-   "x": 43.22999906539917,
-   "y": 0.450000012293458,
-   "z": 19.799999952316284,
-   "sx": 0.5800008773803711,
-   "sy": 0.8000000230967999,
-   "sz": 4.1999993324279785
-  },
-  {
-   "id": "1F-karaoke-sofa-04",
-   "kind": "sofa",
-   "floor": 1,
-   "roomId": "karaoke",
-   "x": 44.57000017166138,
-   "y": 0.450000012293458,
-   "z": 19.799999952316284,
-   "sx": 0.5799989700317383,
-   "sy": 0.8000000230967999,
-   "sz": 4.1999993324279785
-  },
-  {
-   "id": "1F-karaoke-sofa-05",
-   "kind": "sofa",
-   "floor": 1,
-   "roomId": "karaoke",
-   "x": 45.42999982833862,
-   "y": 0.450000012293458,
-   "z": 19.799999952316284,
-   "sx": 0.5799989700317383,
-   "sy": 0.8000000230967999,
-   "sz": 4.1999993324279785
-  },
-  {
-   "id": "1F-karaoke-sofa-06",
-   "kind": "sofa",
-   "floor": 1,
-   "roomId": "karaoke",
-   "x": 46.77000045776367,
-   "y": 0.450000012293458,
-   "z": 19.799999952316284,
-   "sx": 0.5799999237060547,
-   "sy": 0.8000000230967999,
-   "sz": 4.1999993324279785
+   "roomId": "west",
+   "x": 86.60000038146973,
+   "y": 0.40499999560415745,
+   "z": 27.799999237060547,
+   "sx": 0.720001220703125,
+   "sy": 0.7099999897181988,
+   "sz": 0.720001220703125
   },
   {
    "id": "1F-west-vending-01",
@@ -1597,6 +1561,18 @@
   },
   {
    "id": "1F-west-plant-01",
+   "kind": "plant",
+   "floor": 1,
+   "roomId": "west",
+   "x": 82.60159111022949,
+   "y": 0.5944900754839182,
+   "z": 29.275988578796387,
+   "sx": 1.3601875305175781,
+   "sy": 1.0889801494777203,
+   "sz": 1.3481426239013672
+  },
+  {
+   "id": "1F-west-plant-02",
    "kind": "plant",
    "floor": 1,
    "roomId": "west",
@@ -1792,10 +1768,10 @@
    "kind": "sofa",
    "floor": 1,
    "roomId": "lobby",
-   "x": 78.80000019073486,
+   "x": 77.375,
    "y": 0.14750002324581146,
    "z": 22.977499961853027,
-   "sx": 3.809999465942383,
+   "sx": 1.8599967956542969,
    "sy": 0.8650000393390656,
    "sz": 0.8549995422363281
   },
@@ -1848,6 +1824,18 @@
    "sz": 0.7999992370605469
   },
   {
+   "id": "1F-lobby-sofa-11",
+   "kind": "sofa",
+   "floor": 1,
+   "roomId": "lobby",
+   "x": 70.9500002861023,
+   "y": 0.14750002324581146,
+   "z": 23.702500343322754,
+   "sx": 2.7100000381469727,
+   "sy": 0.8650000393390656,
+   "sz": 0.8050003051757812
+  },
+  {
    "id": "1F-central-plant-01",
    "kind": "plant",
    "floor": 1,
@@ -1858,42 +1846,6 @@
    "sx": 1.7312657833099365,
    "sy": 1.4842462055385113,
    "sz": 1.8155193328857422
-  },
-  {
-   "id": "1F-east-liftshaft-01",
-   "kind": "architecture",
-   "floor": 1,
-   "roomId": "east",
-   "x": 31.5,
-   "y": 2.200000047683716,
-   "z": 16.5,
-   "sx": 3.1800003051757812,
-   "sy": 4.400000095367432,
-   "sz": 2.780000686645508
-  },
-  {
-   "id": "1F-west-liftshaft-01",
-   "kind": "architecture",
-   "floor": 1,
-   "roomId": "west",
-   "x": 90.29999923706055,
-   "y": 2.200000047683716,
-   "z": 18,
-   "sx": 3.1800003051757812,
-   "sy": 4.400000095367432,
-   "sz": 2.780000686645508
-  },
-  {
-   "id": "1F-west-liftshaft-02",
-   "kind": "architecture",
-   "floor": 1,
-   "roomId": "west",
-   "x": 84.59999942779541,
-   "y": 2.200000047683716,
-   "z": 25.600000381469727,
-   "sx": 2.5799999237060547,
-   "sy": 4.400000095367432,
-   "sz": 2.3800010681152344
   },
   {
    "id": "1F-central-lamp-01",
@@ -1978,6 +1930,42 @@
    "sx": 0.4799995422363281,
    "sy": 2.280000150203705,
    "sz": 0.4799995422363281
+  },
+  {
+   "id": "1F-east-liftshaft-01",
+   "kind": "architecture",
+   "floor": 1,
+   "roomId": "east",
+   "x": 31.5,
+   "y": 2.200000047683716,
+   "z": 16.5,
+   "sx": 3.1800003051757812,
+   "sy": 4.400000095367432,
+   "sz": 2.780000686645508
+  },
+  {
+   "id": "1F-west-liftshaft-01",
+   "kind": "architecture",
+   "floor": 1,
+   "roomId": "west",
+   "x": 90.29999923706055,
+   "y": 2.200000047683716,
+   "z": 18,
+   "sx": 3.1800003051757812,
+   "sy": 4.400000095367432,
+   "sz": 2.780000686645508
+  },
+  {
+   "id": "1F-west-liftshaft-02",
+   "kind": "architecture",
+   "floor": 1,
+   "roomId": "west",
+   "x": 84.59999942779541,
+   "y": 2.200000047683716,
+   "z": 25.600000381469727,
+   "sx": 2.5799999237060547,
+   "sy": 4.400000095367432,
+   "sz": 2.3800010681152344
   },
   {
    "id": "2F-east-plant-01",
@@ -2344,9 +2332,9 @@
    "kind": "lounger",
    "floor": 1,
    "roomId": "pool",
-   "x": 23.400001525878906,
+   "x": 21.400001525878906,
    "y": 0.33500000461935997,
-   "z": 29.899999618530273,
+   "z": 30,
    "sx": 0.8000030517578125,
    "sy": 0.5700000002980232,
    "sz": 2
@@ -2356,9 +2344,9 @@
    "kind": "lounger",
    "floor": 1,
    "roomId": "pool",
-   "x": 25.400001525878906,
+   "x": 22.599998474121094,
    "y": 0.33500000461935997,
-   "z": 29.899999618530273,
+   "z": 30,
    "sx": 0.8000030517578125,
    "sy": 0.5700000002980232,
    "sz": 2
@@ -2368,10 +2356,10 @@
    "kind": "lounger",
    "floor": 1,
    "roomId": "pool",
-   "x": 27.399999618530273,
+   "x": 23.799999237060547,
    "y": 0.33500000461935997,
-   "z": 29.899999618530273,
-   "sx": 0.7999992370605469,
+   "z": 30,
+   "sx": 0.8000030517578125,
    "sy": 0.5700000002980232,
    "sz": 2
   },
@@ -2380,10 +2368,10 @@
    "kind": "lounger",
    "floor": 1,
    "roomId": "pool",
-   "x": 29.399999618530273,
+   "x": 25,
    "y": 0.33500000461935997,
-   "z": 29.899999618530273,
-   "sx": 0.7999992370605469,
+   "z": 30,
+   "sx": 0.8000030517578125,
    "sy": 0.5700000002980232,
    "sz": 2
   },
@@ -2392,9 +2380,45 @@
    "kind": "lounger",
    "floor": 1,
    "roomId": "pool",
-   "x": 31.399999618530273,
+   "x": 34.89999961853027,
    "y": 0.33500000461935997,
-   "z": 29.899999618530273,
+   "z": 30,
+   "sx": 0.7999992370605469,
+   "sy": 0.5700000002980232,
+   "sz": 2
+  },
+  {
+   "id": "1F-pool-lounger-06",
+   "kind": "lounger",
+   "floor": 1,
+   "roomId": "pool",
+   "x": 36.10000038146973,
+   "y": 0.33500000461935997,
+   "z": 30,
+   "sx": 0.7999992370605469,
+   "sy": 0.5700000002980232,
+   "sz": 2
+  },
+  {
+   "id": "1F-pool-lounger-07",
+   "kind": "lounger",
+   "floor": 1,
+   "roomId": "pool",
+   "x": 37.29999923706055,
+   "y": 0.33500000461935997,
+   "z": 30,
+   "sx": 0.7999992370605469,
+   "sy": 0.5700000002980232,
+   "sz": 2
+  },
+  {
+   "id": "1F-pool-lounger-08",
+   "kind": "lounger",
+   "floor": 1,
+   "roomId": "pool",
+   "x": 38.5,
+   "y": 0.33500000461935997,
+   "z": 30,
    "sx": 0.7999992370605469,
    "sy": 0.5700000002980232,
    "sz": 2
@@ -2417,7 +2441,7 @@
    "floor": 1,
    "type": "hinge",
    "automatic": true,
-   "x": 41.7,
+   "x": 43.9,
    "z": 16.4,
    "openX": 0,
    "openZ": 0,
@@ -2428,7 +2452,7 @@
    "floor": 1,
    "type": "hinge",
    "automatic": true,
-   "x": 43.9,
+   "x": 46.1,
    "z": 16.4,
    "openX": 0,
    "openZ": 0,
@@ -2439,8 +2463,8 @@
    "floor": 1,
    "type": "hinge",
    "automatic": true,
-   "x": 43.9,
-   "z": 16.4,
+   "x": 97.3,
+   "z": 21.8,
    "openX": 0,
    "openZ": 0,
    "elevatorId": ""
@@ -2450,47 +2474,14 @@
    "floor": 1,
    "type": "hinge",
    "automatic": true,
-   "x": 46.1,
-   "z": 16.4,
+   "x": 97.3,
+   "z": 21.8,
    "openX": 0,
    "openZ": 0,
    "elevatorId": ""
   },
   {
    "id": "1F-door-005",
-   "floor": 1,
-   "type": "hinge",
-   "automatic": true,
-   "x": 46.1,
-   "z": 16.4,
-   "openX": 0,
-   "openZ": 0,
-   "elevatorId": ""
-  },
-  {
-   "id": "1F-door-006",
-   "floor": 1,
-   "type": "hinge",
-   "automatic": true,
-   "x": 97.3,
-   "z": 21.8,
-   "openX": 0,
-   "openZ": 0,
-   "elevatorId": ""
-  },
-  {
-   "id": "1F-door-007",
-   "floor": 1,
-   "type": "hinge",
-   "automatic": true,
-   "x": 97.3,
-   "z": 21.8,
-   "openX": 0,
-   "openZ": 0,
-   "elevatorId": ""
-  },
-  {
-   "id": "1F-door-008",
    "floor": 1,
    "type": "slide",
    "automatic": true,
@@ -2501,29 +2492,29 @@
    "elevatorId": ""
   },
   {
-   "id": "1F-door-009",
+   "id": "1F-door-006",
    "floor": 1,
    "type": "slide",
    "automatic": true,
-   "x": 72.83,
+   "x": 79.31,
    "z": 24.9,
    "openX": -0.7300000000000011,
    "openZ": 0,
    "elevatorId": ""
   },
   {
-   "id": "1F-door-010",
+   "id": "1F-door-007",
    "floor": 1,
    "type": "slide",
    "automatic": true,
-   "x": 72.83,
+   "x": 79.31,
    "z": 24.9,
    "openX": 0.7300000000000011,
    "openZ": 0,
    "elevatorId": ""
   },
   {
-   "id": "1F-door-011",
+   "id": "1F-door-008",
    "floor": 1,
    "type": "slide",
    "automatic": true,
@@ -2534,7 +2525,7 @@
    "elevatorId": ""
   },
   {
-   "id": "1F-door-012",
+   "id": "1F-door-009",
    "floor": 1,
    "type": "slide",
    "automatic": true,
@@ -2545,35 +2536,68 @@
    "elevatorId": ""
   },
   {
+   "id": "1F-door-010",
+   "floor": 1,
+   "type": "slide",
+   "automatic": true,
+   "x": 82,
+   "z": 27.4,
+   "openX": 0,
+   "openZ": -1.5500000000000014,
+   "elevatorId": ""
+  },
+  {
+   "id": "1F-door-011",
+   "floor": 1,
+   "type": "slide",
+   "automatic": true,
+   "x": 82,
+   "z": 27.4,
+   "openX": 0,
+   "openZ": 1.5500000000000014,
+   "elevatorId": ""
+  },
+  {
+   "id": "1F-door-012",
+   "floor": 1,
+   "type": "slide",
+   "automatic": true,
+   "x": 30.7668,
+   "z": 17.8,
+   "openX": -0.42000000000000004,
+   "openZ": 0,
+   "elevatorId": "east"
+  },
+  {
    "id": "1F-door-013",
    "floor": 1,
    "type": "slide",
    "automatic": true,
-   "x": 34.4,
-   "z": 28,
-   "openX": -0.95,
+   "x": 30.7668,
+   "z": 17.8,
+   "openX": 0.42000000000000004,
    "openZ": 0,
-   "elevatorId": ""
+   "elevatorId": "east"
   },
   {
    "id": "1F-door-014",
    "floor": 1,
    "type": "slide",
    "automatic": true,
-   "x": 34.4,
-   "z": 28,
-   "openX": 0.95,
+   "x": 32.2332,
+   "z": 17.8,
+   "openX": -0.42000000000000004,
    "openZ": 0,
-   "elevatorId": ""
+   "elevatorId": "east"
   },
   {
    "id": "1F-door-015",
    "floor": 1,
    "type": "slide",
    "automatic": true,
-   "x": 31.5,
-   "z": 15.2,
-   "openX": -0.53,
+   "x": 32.2332,
+   "z": 17.8,
+   "openX": 0.42000000000000004,
    "openZ": 0,
    "elevatorId": "east"
   },
@@ -2582,11 +2606,11 @@
    "floor": 1,
    "type": "slide",
    "automatic": true,
-   "x": 31.5,
-   "z": 15.2,
-   "openX": 0.53,
+   "x": 90.3,
+   "z": 16.7,
+   "openX": -0.53,
    "openZ": 0,
-   "elevatorId": "east"
+   "elevatorId": "west"
   },
   {
    "id": "1F-door-017",
@@ -2595,7 +2619,7 @@
    "automatic": true,
    "x": 90.3,
    "z": 16.7,
-   "openX": -0.53,
+   "openX": 0.53,
    "openZ": 0,
    "elevatorId": "west"
   },
@@ -2604,11 +2628,11 @@
    "floor": 1,
    "type": "slide",
    "automatic": true,
-   "x": 90.3,
-   "z": 16.7,
-   "openX": 0.53,
+   "x": 84.6,
+   "z": 24.5,
+   "openX": -0.53,
    "openZ": 0,
-   "elevatorId": "west"
+   "elevatorId": "west2"
   },
   {
    "id": "1F-door-019",
@@ -2617,20 +2641,20 @@
    "automatic": true,
    "x": 84.6,
    "z": 24.5,
-   "openX": -0.53,
+   "openX": 0.53,
    "openZ": 0,
    "elevatorId": "west2"
   },
   {
-   "id": "1F-door-020",
-   "floor": 1,
-   "type": "slide",
+   "id": "2F-door-020",
+   "floor": 2,
+   "type": "hinge",
    "automatic": true,
-   "x": 84.6,
-   "z": 24.5,
-   "openX": 0.53,
+   "x": 48.3,
+   "z": 11.8,
+   "openX": 0,
    "openZ": 0,
-   "elevatorId": "west2"
+   "elevatorId": ""
   },
   {
    "id": "2F-door-021",
@@ -2648,7 +2672,7 @@
    "floor": 2,
    "type": "hinge",
    "automatic": true,
-   "x": 48.3,
+   "x": 67.3,
    "z": 11.8,
    "openX": 0,
    "openZ": 0,
@@ -2670,8 +2694,8 @@
    "floor": 2,
    "type": "hinge",
    "automatic": true,
-   "x": 67.3,
-   "z": 11.8,
+   "x": 58.09725158562368,
+   "z": 17.6,
    "openX": 0,
    "openZ": 0,
    "elevatorId": ""
@@ -2692,8 +2716,8 @@
    "floor": 2,
    "type": "hinge",
    "automatic": true,
-   "x": 58.09725158562368,
-   "z": 17.6,
+   "x": 55.1,
+   "z": 21,
    "openX": 0,
    "openZ": 0,
    "elevatorId": ""
@@ -2714,8 +2738,8 @@
    "floor": 2,
    "type": "hinge",
    "automatic": true,
-   "x": 55.1,
-   "z": 21,
+   "x": 96.6,
+   "z": 20.2,
    "openX": 0,
    "openZ": 0,
    "elevatorId": ""
@@ -2734,22 +2758,22 @@
   {
    "id": "2F-door-030",
    "floor": 2,
-   "type": "hinge",
+   "type": "slide",
    "automatic": true,
-   "x": 96.6,
-   "z": 20.2,
-   "openX": 0,
+   "x": 30.7668,
+   "z": 15.2,
+   "openX": -0.42000000000000004,
    "openZ": 0,
-   "elevatorId": ""
+   "elevatorId": "east"
   },
   {
    "id": "2F-door-031",
    "floor": 2,
    "type": "slide",
    "automatic": true,
-   "x": 31.5,
+   "x": 30.7668,
    "z": 15.2,
-   "openX": -0.53,
+   "openX": 0.42000000000000004,
    "openZ": 0,
    "elevatorId": "east"
   },
@@ -2758,9 +2782,9 @@
    "floor": 2,
    "type": "slide",
    "automatic": true,
-   "x": 31.5,
+   "x": 32.2332,
    "z": 15.2,
-   "openX": 0.53,
+   "openX": -0.42000000000000004,
    "openZ": 0,
    "elevatorId": "east"
   },
@@ -2769,11 +2793,11 @@
    "floor": 2,
    "type": "slide",
    "automatic": true,
-   "x": 90.3,
-   "z": 16.7,
-   "openX": -0.53,
+   "x": 32.2332,
+   "z": 15.2,
+   "openX": 0.42000000000000004,
    "openZ": 0,
-   "elevatorId": "west"
+   "elevatorId": "east"
   },
   {
    "id": "2F-door-034",
@@ -2782,12 +2806,23 @@
    "automatic": true,
    "x": 90.3,
    "z": 16.7,
-   "openX": 0.53,
+   "openX": -0.53,
    "openZ": 0,
    "elevatorId": "west"
   },
   {
    "id": "2F-door-035",
+   "floor": 2,
+   "type": "slide",
+   "automatic": true,
+   "x": 90.3,
+   "z": 16.7,
+   "openX": 0.53,
+   "openZ": 0,
+   "elevatorId": "west"
+  },
+  {
+   "id": "2F-door-036",
    "floor": 2,
    "type": "slide",
    "automatic": true,
@@ -2798,7 +2833,7 @@
    "elevatorId": "west2"
   },
   {
-   "id": "2F-door-036",
+   "id": "2F-door-037",
    "floor": 2,
    "type": "slide",
    "automatic": true,
@@ -2809,22 +2844,11 @@
    "elevatorId": "west2"
   },
   {
-   "id": "3F-door-037",
-   "floor": 3,
-   "type": "hinge",
-   "automatic": true,
-   "x": 44.65,
-   "z": 13.4,
-   "openX": 0,
-   "openZ": 0,
-   "elevatorId": ""
-  },
-  {
    "id": "3F-door-038",
    "floor": 3,
    "type": "hinge",
    "automatic": true,
-   "x": 46.449999999999996,
+   "x": 44.65,
    "z": 13.4,
    "openX": 0,
    "openZ": 0,
@@ -2835,7 +2859,7 @@
    "floor": 3,
    "type": "hinge",
    "automatic": true,
-   "x": 54.949999999999996,
+   "x": 46.449999999999996,
    "z": 13.4,
    "openX": 0,
    "openZ": 0,
@@ -2846,7 +2870,7 @@
    "floor": 3,
    "type": "hinge",
    "automatic": true,
-   "x": 56.74999999999999,
+   "x": 54.949999999999996,
    "z": 13.4,
    "openX": 0,
    "openZ": 0,
@@ -2857,7 +2881,7 @@
    "floor": 3,
    "type": "hinge",
    "automatic": true,
-   "x": 65.24999999999999,
+   "x": 56.74999999999999,
    "z": 13.4,
    "openX": 0,
    "openZ": 0,
@@ -2868,7 +2892,7 @@
    "floor": 3,
    "type": "hinge",
    "automatic": true,
-   "x": 67.05,
+   "x": 65.24999999999999,
    "z": 13.4,
    "openX": 0,
    "openZ": 0,
@@ -2879,7 +2903,7 @@
    "floor": 3,
    "type": "hinge",
    "automatic": true,
-   "x": 75.55,
+   "x": 67.05,
    "z": 13.4,
    "openX": 0,
    "openZ": 0,
@@ -2890,7 +2914,7 @@
    "floor": 3,
    "type": "hinge",
    "automatic": true,
-   "x": 77.35000000000001,
+   "x": 75.55,
    "z": 13.4,
    "openX": 0,
    "openZ": 0,
@@ -2901,8 +2925,8 @@
    "floor": 3,
    "type": "hinge",
    "automatic": true,
-   "x": 3.55,
-   "z": 15.6,
+   "x": 77.35000000000001,
+   "z": 13.4,
    "openX": 0,
    "openZ": 0,
    "elevatorId": ""
@@ -2912,7 +2936,7 @@
    "floor": 3,
    "type": "hinge",
    "automatic": true,
-   "x": 12.370000000000001,
+   "x": 3.55,
    "z": 15.6,
    "openX": 0,
    "openZ": 0,
@@ -2923,7 +2947,7 @@
    "floor": 3,
    "type": "hinge",
    "automatic": true,
-   "x": 14.27,
+   "x": 12.370000000000001,
    "z": 15.6,
    "openX": 0,
    "openZ": 0,
@@ -2934,7 +2958,7 @@
    "floor": 3,
    "type": "hinge",
    "automatic": true,
-   "x": 23.09,
+   "x": 14.27,
    "z": 15.6,
    "openX": 0,
    "openZ": 0,
@@ -2945,7 +2969,7 @@
    "floor": 3,
    "type": "hinge",
    "automatic": true,
-   "x": 24.99,
+   "x": 23.09,
    "z": 15.6,
    "openX": 0,
    "openZ": 0,
@@ -2956,8 +2980,8 @@
    "floor": 3,
    "type": "hinge",
    "automatic": true,
-   "x": 108.6,
-   "z": 17.6,
+   "x": 24.99,
+   "z": 15.6,
    "openX": 0,
    "openZ": 0,
    "elevatorId": ""
@@ -2967,7 +2991,7 @@
    "floor": 3,
    "type": "hinge",
    "automatic": true,
-   "x": 115.6,
+   "x": 108.6,
    "z": 17.6,
    "openX": 0,
    "openZ": 0,
@@ -2978,8 +3002,8 @@
    "floor": 3,
    "type": "hinge",
    "automatic": true,
-   "x": 38.65,
-   "z": 18.4,
+   "x": 115.6,
+   "z": 17.6,
    "openX": 0,
    "openZ": 0,
    "elevatorId": ""
@@ -2989,8 +3013,8 @@
    "floor": 3,
    "type": "hinge",
    "automatic": true,
-   "x": 5.910000000000002,
-   "z": 16.55,
+   "x": 38.65,
+   "z": 18.4,
    "openX": 0,
    "openZ": 0,
    "elevatorId": ""
@@ -3000,7 +3024,7 @@
    "floor": 3,
    "type": "hinge",
    "automatic": true,
-   "x": 10.010000000000002,
+   "x": 5.910000000000002,
    "z": 16.55,
    "openX": 0,
    "openZ": 0,
@@ -3011,7 +3035,7 @@
    "floor": 3,
    "type": "hinge",
    "automatic": true,
-   "x": 16.63,
+   "x": 10.010000000000002,
    "z": 16.55,
    "openX": 0,
    "openZ": 0,
@@ -3022,7 +3046,7 @@
    "floor": 3,
    "type": "hinge",
    "automatic": true,
-   "x": 20.73,
+   "x": 16.63,
    "z": 16.55,
    "openX": 0,
    "openZ": 0,
@@ -3033,7 +3057,7 @@
    "floor": 3,
    "type": "hinge",
    "automatic": true,
-   "x": 27.349999999999998,
+   "x": 20.73,
    "z": 16.55,
    "openX": 0,
    "openZ": 0,
@@ -3044,8 +3068,8 @@
    "floor": 3,
    "type": "hinge",
    "automatic": true,
-   "x": 36.05,
-   "z": 19.349999999999998,
+   "x": 27.349999999999998,
+   "z": 16.55,
    "openX": 0,
    "openZ": 0,
    "elevatorId": ""
@@ -3055,8 +3079,8 @@
    "floor": 3,
    "type": "hinge",
    "automatic": true,
-   "x": 41.9,
-   "z": 14.6,
+   "x": 36.05,
+   "z": 19.349999999999998,
    "openX": 0,
    "openZ": 0,
    "elevatorId": ""
@@ -3066,7 +3090,7 @@
    "floor": 3,
    "type": "hinge",
    "automatic": true,
-   "x": 49.199999999999996,
+   "x": 41.9,
    "z": 14.6,
    "openX": 0,
    "openZ": 0,
@@ -3077,7 +3101,7 @@
    "floor": 3,
    "type": "hinge",
    "automatic": true,
-   "x": 52.199999999999996,
+   "x": 49.199999999999996,
    "z": 14.6,
    "openX": 0,
    "openZ": 0,
@@ -3088,7 +3112,7 @@
    "floor": 3,
    "type": "hinge",
    "automatic": true,
-   "x": 59.49999999999999,
+   "x": 52.199999999999996,
    "z": 14.6,
    "openX": 0,
    "openZ": 0,
@@ -3099,7 +3123,7 @@
    "floor": 3,
    "type": "hinge",
    "automatic": true,
-   "x": 62.49999999999999,
+   "x": 59.49999999999999,
    "z": 14.6,
    "openX": 0,
    "openZ": 0,
@@ -3110,7 +3134,7 @@
    "floor": 3,
    "type": "hinge",
    "automatic": true,
-   "x": 69.8,
+   "x": 62.49999999999999,
    "z": 14.6,
    "openX": 0,
    "openZ": 0,
@@ -3121,7 +3145,7 @@
    "floor": 3,
    "type": "hinge",
    "automatic": true,
-   "x": 72.8,
+   "x": 69.8,
    "z": 14.6,
    "openX": 0,
    "openZ": 0,
@@ -3132,7 +3156,7 @@
    "floor": 3,
    "type": "hinge",
    "automatic": true,
-   "x": 80.10000000000001,
+   "x": 72.8,
    "z": 14.6,
    "openX": 0,
    "openZ": 0,
@@ -3143,6 +3167,17 @@
    "floor": 3,
    "type": "hinge",
    "automatic": true,
+   "x": 80.10000000000001,
+   "z": 14.6,
+   "openX": 0,
+   "openZ": 0,
+   "elevatorId": ""
+  },
+  {
+   "id": "3F-door-068",
+   "floor": 3,
+   "type": "hinge",
+   "automatic": true,
    "x": 107.6,
    "z": 18.700000000000003,
    "openX": 0,
@@ -3150,7 +3185,7 @@
    "elevatorId": ""
   },
   {
-   "id": "3F-door-068",
+   "id": "3F-door-069",
    "floor": 3,
    "type": "hinge",
    "automatic": true,
@@ -3161,7 +3196,7 @@
    "elevatorId": ""
   },
   {
-   "id": "3F-door-069",
+   "id": "3F-door-070",
    "floor": 3,
    "type": "hinge",
    "automatic": true,
@@ -3172,24 +3207,13 @@
    "elevatorId": ""
   },
   {
-   "id": "3F-door-070",
-   "floor": 3,
-   "type": "slide",
-   "automatic": true,
-   "x": 31.5,
-   "z": 15.2,
-   "openX": -0.53,
-   "openZ": 0,
-   "elevatorId": "east"
-  },
-  {
    "id": "3F-door-071",
    "floor": 3,
    "type": "slide",
    "automatic": true,
-   "x": 31.5,
+   "x": 30.7668,
    "z": 15.2,
-   "openX": 0.53,
+   "openX": -0.42000000000000004,
    "openZ": 0,
    "elevatorId": "east"
   },
@@ -3198,17 +3222,50 @@
    "floor": 3,
    "type": "slide",
    "automatic": true,
-   "x": 90.3,
-   "z": 16.7,
-   "openX": -0.53,
+   "x": 30.7668,
+   "z": 15.2,
+   "openX": 0.42000000000000004,
    "openZ": 0,
-   "elevatorId": "west"
+   "elevatorId": "east"
   },
   {
    "id": "3F-door-073",
    "floor": 3,
    "type": "slide",
    "automatic": true,
+   "x": 32.2332,
+   "z": 15.2,
+   "openX": -0.42000000000000004,
+   "openZ": 0,
+   "elevatorId": "east"
+  },
+  {
+   "id": "3F-door-074",
+   "floor": 3,
+   "type": "slide",
+   "automatic": true,
+   "x": 32.2332,
+   "z": 15.2,
+   "openX": 0.42000000000000004,
+   "openZ": 0,
+   "elevatorId": "east"
+  },
+  {
+   "id": "3F-door-075",
+   "floor": 3,
+   "type": "slide",
+   "automatic": true,
+   "x": 90.3,
+   "z": 16.7,
+   "openX": -0.53,
+   "openZ": 0,
+   "elevatorId": "west"
+  },
+  {
+   "id": "3F-door-076",
+   "floor": 3,
+   "type": "slide",
+   "automatic": true,
    "x": 90.3,
    "z": 16.7,
    "openX": 0.53,
@@ -3216,7 +3273,7 @@
    "elevatorId": "west"
   },
   {
-   "id": "3F-door-074",
+   "id": "3F-door-077",
    "floor": 3,
    "type": "slide",
    "automatic": true,
@@ -3227,7 +3284,7 @@
    "elevatorId": "west2"
   },
   {
-   "id": "3F-door-075",
+   "id": "3F-door-078",
    "floor": 3,
    "type": "slide",
    "automatic": true,
@@ -3238,7 +3295,7 @@
    "elevatorId": "west2"
   },
   {
-   "id": "4F-door-076",
+   "id": "4F-door-079",
    "floor": 4,
    "type": "hinge",
    "automatic": true,
@@ -3249,7 +3306,7 @@
    "elevatorId": ""
   },
   {
-   "id": "4F-door-077",
+   "id": "4F-door-080",
    "floor": 4,
    "type": "hinge",
    "automatic": true,
@@ -3260,7 +3317,7 @@
    "elevatorId": ""
   },
   {
-   "id": "4F-door-078",
+   "id": "4F-door-081",
    "floor": 4,
    "type": "hinge",
    "automatic": true,
@@ -3271,7 +3328,7 @@
    "elevatorId": ""
   },
   {
-   "id": "4F-door-079",
+   "id": "4F-door-082",
    "floor": 4,
    "type": "hinge",
    "automatic": true,
@@ -3282,7 +3339,7 @@
    "elevatorId": ""
   },
   {
-   "id": "4F-door-080",
+   "id": "4F-door-083",
    "floor": 4,
    "type": "hinge",
    "automatic": true,
@@ -3293,7 +3350,7 @@
    "elevatorId": ""
   },
   {
-   "id": "4F-door-081",
+   "id": "4F-door-084",
    "floor": 4,
    "type": "hinge",
    "automatic": true,
@@ -3304,7 +3361,7 @@
    "elevatorId": ""
   },
   {
-   "id": "4F-door-082",
+   "id": "4F-door-085",
    "floor": 4,
    "type": "hinge",
    "automatic": true,
@@ -3315,7 +3372,7 @@
    "elevatorId": ""
   },
   {
-   "id": "4F-door-083",
+   "id": "4F-door-086",
    "floor": 4,
    "type": "hinge",
    "automatic": true,
@@ -3326,7 +3383,7 @@
    "elevatorId": ""
   },
   {
-   "id": "4F-door-084",
+   "id": "4F-door-087",
    "floor": 4,
    "type": "hinge",
    "automatic": true,
@@ -3337,7 +3394,7 @@
    "elevatorId": ""
   },
   {
-   "id": "4F-door-085",
+   "id": "4F-door-088",
    "floor": 4,
    "type": "hinge",
    "automatic": true,
@@ -3348,7 +3405,7 @@
    "elevatorId": ""
   },
   {
-   "id": "4F-door-086",
+   "id": "4F-door-089",
    "floor": 4,
    "type": "hinge",
    "automatic": true,
@@ -3359,44 +3416,11 @@
    "elevatorId": ""
   },
   {
-   "id": "4F-door-087",
-   "floor": 4,
-   "type": "hinge",
-   "automatic": true,
-   "x": 97.17500000000001,
-   "z": 13.4,
-   "openX": 0,
-   "openZ": 0,
-   "elevatorId": ""
-  },
-  {
-   "id": "4F-door-088",
-   "floor": 4,
-   "type": "hinge",
-   "automatic": true,
-   "x": 102.725,
-   "z": 13.4,
-   "openX": 0,
-   "openZ": 0,
-   "elevatorId": ""
-  },
-  {
-   "id": "4F-door-089",
-   "floor": 4,
-   "type": "hinge",
-   "automatic": true,
-   "x": 108.275,
-   "z": 13.4,
-   "openX": 0,
-   "openZ": 0,
-   "elevatorId": ""
-  },
-  {
    "id": "4F-door-090",
    "floor": 4,
    "type": "hinge",
    "automatic": true,
-   "x": 113.82499999999999,
+   "x": 97.17500000000001,
    "z": 13.4,
    "openX": 0,
    "openZ": 0,
@@ -3407,8 +3431,8 @@
    "floor": 4,
    "type": "hinge",
    "automatic": true,
-   "x": 3.55,
-   "z": 15.6,
+   "x": 102.725,
+   "z": 13.4,
    "openX": 0,
    "openZ": 0,
    "elevatorId": ""
@@ -3418,8 +3442,8 @@
    "floor": 4,
    "type": "hinge",
    "automatic": true,
-   "x": 12.370000000000001,
-   "z": 15.6,
+   "x": 108.275,
+   "z": 13.4,
    "openX": 0,
    "openZ": 0,
    "elevatorId": ""
@@ -3429,8 +3453,8 @@
    "floor": 4,
    "type": "hinge",
    "automatic": true,
-   "x": 14.27,
-   "z": 15.6,
+   "x": 113.82499999999999,
+   "z": 13.4,
    "openX": 0,
    "openZ": 0,
    "elevatorId": ""
@@ -3440,7 +3464,7 @@
    "floor": 4,
    "type": "hinge",
    "automatic": true,
-   "x": 23.09,
+   "x": 3.55,
    "z": 15.6,
    "openX": 0,
    "openZ": 0,
@@ -3451,7 +3475,7 @@
    "floor": 4,
    "type": "hinge",
    "automatic": true,
-   "x": 24.99,
+   "x": 12.370000000000001,
    "z": 15.6,
    "openX": 0,
    "openZ": 0,
@@ -3462,8 +3486,8 @@
    "floor": 4,
    "type": "hinge",
    "automatic": true,
-   "x": 96.45,
-   "z": 17.6,
+   "x": 14.27,
+   "z": 15.6,
    "openX": 0,
    "openZ": 0,
    "elevatorId": ""
@@ -3473,8 +3497,8 @@
    "floor": 4,
    "type": "hinge",
    "automatic": true,
-   "x": 100.55,
-   "z": 17.6,
+   "x": 23.09,
+   "z": 15.6,
    "openX": 0,
    "openZ": 0,
    "elevatorId": ""
@@ -3484,8 +3508,8 @@
    "floor": 4,
    "type": "hinge",
    "automatic": true,
-   "x": 103.6,
-   "z": 17.6,
+   "x": 24.99,
+   "z": 15.6,
    "openX": 0,
    "openZ": 0,
    "elevatorId": ""
@@ -3495,7 +3519,7 @@
    "floor": 4,
    "type": "hinge",
    "automatic": true,
-   "x": 115.6,
+   "x": 96.45,
    "z": 17.6,
    "openX": 0,
    "openZ": 0,
@@ -3506,6 +3530,39 @@
    "floor": 4,
    "type": "hinge",
    "automatic": true,
+   "x": 100.55,
+   "z": 17.6,
+   "openX": 0,
+   "openZ": 0,
+   "elevatorId": ""
+  },
+  {
+   "id": "4F-door-101",
+   "floor": 4,
+   "type": "hinge",
+   "automatic": true,
+   "x": 103.6,
+   "z": 17.6,
+   "openX": 0,
+   "openZ": 0,
+   "elevatorId": ""
+  },
+  {
+   "id": "4F-door-102",
+   "floor": 4,
+   "type": "hinge",
+   "automatic": true,
+   "x": 115.6,
+   "z": 17.6,
+   "openX": 0,
+   "openZ": 0,
+   "elevatorId": ""
+  },
+  {
+   "id": "4F-door-103",
+   "floor": 4,
+   "type": "hinge",
+   "automatic": true,
    "x": 38.65,
    "z": 18.4,
    "openX": 0,
@@ -3513,7 +3570,7 @@
    "elevatorId": ""
   },
   {
-   "id": "4F-door-101",
+   "id": "4F-door-104",
    "floor": 4,
    "type": "hinge",
    "automatic": true,
@@ -3524,7 +3581,7 @@
    "elevatorId": ""
   },
   {
-   "id": "4F-door-102",
+   "id": "4F-door-105",
    "floor": 4,
    "type": "hinge",
    "automatic": true,
@@ -3535,44 +3592,11 @@
    "elevatorId": ""
   },
   {
-   "id": "4F-door-103",
-   "floor": 4,
-   "type": "hinge",
-   "automatic": true,
-   "x": 10.010000000000002,
-   "z": 16.55,
-   "openX": 0,
-   "openZ": 0,
-   "elevatorId": ""
-  },
-  {
-   "id": "4F-door-104",
-   "floor": 4,
-   "type": "hinge",
-   "automatic": true,
-   "x": 16.63,
-   "z": 16.55,
-   "openX": 0,
-   "openZ": 0,
-   "elevatorId": ""
-  },
-  {
-   "id": "4F-door-105",
-   "floor": 4,
-   "type": "hinge",
-   "automatic": true,
-   "x": 17.609999999999996,
-   "z": 10.450000000000001,
-   "openX": 0,
-   "openZ": 0,
-   "elevatorId": ""
-  },
-  {
    "id": "4F-door-106",
    "floor": 4,
    "type": "hinge",
    "automatic": true,
-   "x": 20.73,
+   "x": 10.010000000000002,
    "z": 16.55,
    "openX": 0,
    "openZ": 0,
@@ -3583,6 +3607,39 @@
    "floor": 4,
    "type": "hinge",
    "automatic": true,
+   "x": 16.63,
+   "z": 16.55,
+   "openX": 0,
+   "openZ": 0,
+   "elevatorId": ""
+  },
+  {
+   "id": "4F-door-108",
+   "floor": 4,
+   "type": "hinge",
+   "automatic": true,
+   "x": 17.609999999999996,
+   "z": 10.450000000000001,
+   "openX": 0,
+   "openZ": 0,
+   "elevatorId": ""
+  },
+  {
+   "id": "4F-door-109",
+   "floor": 4,
+   "type": "hinge",
+   "automatic": true,
+   "x": 20.73,
+   "z": 16.55,
+   "openX": 0,
+   "openZ": 0,
+   "elevatorId": ""
+  },
+  {
+   "id": "4F-door-110",
+   "floor": 4,
+   "type": "hinge",
+   "automatic": true,
    "x": 21.709999999999997,
    "z": 10.450000000000001,
    "openX": 0,
@@ -3590,7 +3647,7 @@
    "elevatorId": ""
   },
   {
-   "id": "4F-door-108",
+   "id": "4F-door-111",
    "floor": 4,
    "type": "hinge",
    "automatic": true,
@@ -3601,7 +3658,7 @@
    "elevatorId": ""
   },
   {
-   "id": "4F-door-109",
+   "id": "4F-door-112",
    "floor": 4,
    "type": "hinge",
    "automatic": true,
@@ -3612,44 +3669,11 @@
    "elevatorId": ""
   },
   {
-   "id": "4F-door-110",
-   "floor": 4,
-   "type": "hinge",
-   "automatic": true,
-   "x": 41.9,
-   "z": 14.6,
-   "openX": 0,
-   "openZ": 0,
-   "elevatorId": ""
-  },
-  {
-   "id": "4F-door-111",
-   "floor": 4,
-   "type": "hinge",
-   "automatic": true,
-   "x": 49.199999999999996,
-   "z": 14.6,
-   "openX": 0,
-   "openZ": 0,
-   "elevatorId": ""
-  },
-  {
-   "id": "4F-door-112",
-   "floor": 4,
-   "type": "hinge",
-   "automatic": true,
-   "x": 52.199999999999996,
-   "z": 14.6,
-   "openX": 0,
-   "openZ": 0,
-   "elevatorId": ""
-  },
-  {
    "id": "4F-door-113",
    "floor": 4,
    "type": "hinge",
    "automatic": true,
-   "x": 59.49999999999999,
+   "x": 41.9,
    "z": 14.6,
    "openX": 0,
    "openZ": 0,
@@ -3660,7 +3684,7 @@
    "floor": 4,
    "type": "hinge",
    "automatic": true,
-   "x": 62.49999999999999,
+   "x": 49.199999999999996,
    "z": 14.6,
    "openX": 0,
    "openZ": 0,
@@ -3671,7 +3695,7 @@
    "floor": 4,
    "type": "hinge",
    "automatic": true,
-   "x": 69.8,
+   "x": 52.199999999999996,
    "z": 14.6,
    "openX": 0,
    "openZ": 0,
@@ -3682,7 +3706,7 @@
    "floor": 4,
    "type": "hinge",
    "automatic": true,
-   "x": 72.8,
+   "x": 59.49999999999999,
    "z": 14.6,
    "openX": 0,
    "openZ": 0,
@@ -3693,7 +3717,7 @@
    "floor": 4,
    "type": "hinge",
    "automatic": true,
-   "x": 80.10000000000001,
+   "x": 62.49999999999999,
    "z": 14.6,
    "openX": 0,
    "openZ": 0,
@@ -3704,6 +3728,39 @@
    "floor": 4,
    "type": "hinge",
    "automatic": true,
+   "x": 69.8,
+   "z": 14.6,
+   "openX": 0,
+   "openZ": 0,
+   "elevatorId": ""
+  },
+  {
+   "id": "4F-door-119",
+   "floor": 4,
+   "type": "hinge",
+   "automatic": true,
+   "x": 72.8,
+   "z": 14.6,
+   "openX": 0,
+   "openZ": 0,
+   "elevatorId": ""
+  },
+  {
+   "id": "4F-door-120",
+   "floor": 4,
+   "type": "hinge",
+   "automatic": true,
+   "x": 80.10000000000001,
+   "z": 14.6,
+   "openX": 0,
+   "openZ": 0,
+   "elevatorId": ""
+  },
+  {
+   "id": "4F-door-121",
+   "floor": 4,
+   "type": "hinge",
+   "automatic": true,
    "x": 95.7,
    "z": 12.3,
    "openX": 0,
@@ -3711,7 +3768,7 @@
    "elevatorId": ""
   },
   {
-   "id": "4F-door-119",
+   "id": "4F-door-122",
    "floor": 4,
    "type": "hinge",
    "automatic": true,
@@ -3722,7 +3779,7 @@
    "elevatorId": ""
   },
   {
-   "id": "4F-door-120",
+   "id": "4F-door-123",
    "floor": 4,
    "type": "hinge",
    "automatic": true,
@@ -3733,44 +3790,11 @@
    "elevatorId": ""
   },
   {
-   "id": "4F-door-121",
-   "floor": 4,
-   "type": "hinge",
-   "automatic": true,
-   "x": 98.55,
-   "z": 12.55,
-   "openX": 0,
-   "openZ": 0,
-   "elevatorId": ""
-  },
-  {
-   "id": "4F-door-122",
-   "floor": 4,
-   "type": "hinge",
-   "automatic": true,
-   "x": 99.8,
-   "z": 18.700000000000003,
-   "openX": 0,
-   "openZ": 0,
-   "elevatorId": ""
-  },
-  {
-   "id": "4F-door-123",
-   "floor": 4,
-   "type": "hinge",
-   "automatic": true,
-   "x": 101.19999999999999,
-   "z": 18.450000000000003,
-   "openX": 0,
-   "openZ": 0,
-   "elevatorId": ""
-  },
-  {
    "id": "4F-door-124",
    "floor": 4,
    "type": "hinge",
    "automatic": true,
-   "x": 101.35000000000001,
+   "x": 98.55,
    "z": 12.55,
    "openX": 0,
    "openZ": 0,
@@ -3781,6 +3805,39 @@
    "floor": 4,
    "type": "hinge",
    "automatic": true,
+   "x": 99.8,
+   "z": 18.700000000000003,
+   "openX": 0,
+   "openZ": 0,
+   "elevatorId": ""
+  },
+  {
+   "id": "4F-door-126",
+   "floor": 4,
+   "type": "hinge",
+   "automatic": true,
+   "x": 101.19999999999999,
+   "z": 18.450000000000003,
+   "openX": 0,
+   "openZ": 0,
+   "elevatorId": ""
+  },
+  {
+   "id": "4F-door-127",
+   "floor": 4,
+   "type": "hinge",
+   "automatic": true,
+   "x": 101.35000000000001,
+   "z": 12.55,
+   "openX": 0,
+   "openZ": 0,
+   "elevatorId": ""
+  },
+  {
+   "id": "4F-door-128",
+   "floor": 4,
+   "type": "hinge",
+   "automatic": true,
    "x": 104.2,
    "z": 12.3,
    "openX": 0,
@@ -3788,7 +3845,7 @@
    "elevatorId": ""
   },
   {
-   "id": "4F-door-126",
+   "id": "4F-door-129",
    "floor": 4,
    "type": "hinge",
    "automatic": true,
@@ -3799,7 +3856,7 @@
    "elevatorId": ""
   },
   {
-   "id": "4F-door-127",
+   "id": "4F-door-130",
    "floor": 4,
    "type": "hinge",
    "automatic": true,
@@ -3810,7 +3867,7 @@
    "elevatorId": ""
   },
   {
-   "id": "4F-door-128",
+   "id": "4F-door-131",
    "floor": 4,
    "type": "hinge",
    "automatic": true,
@@ -3821,7 +3878,7 @@
    "elevatorId": ""
   },
   {
-   "id": "4F-door-129",
+   "id": "4F-door-132",
    "floor": 4,
    "type": "hinge",
    "automatic": true,
@@ -3832,7 +3889,7 @@
    "elevatorId": ""
   },
   {
-   "id": "4F-door-130",
+   "id": "4F-door-133",
    "floor": 4,
    "type": "hinge",
    "automatic": true,
@@ -3843,7 +3900,7 @@
    "elevatorId": ""
   },
   {
-   "id": "4F-door-131",
+   "id": "4F-door-134",
    "floor": 4,
    "type": "hinge",
    "automatic": true,
@@ -3854,54 +3911,76 @@
    "elevatorId": ""
   },
   {
-   "id": "4F-door-132",
-   "floor": 4,
-   "type": "slide",
-   "automatic": true,
-   "x": 31.5,
-   "z": 15.2,
-   "openX": -0.53,
-   "openZ": 0,
-   "elevatorId": "east"
-  },
-  {
-   "id": "4F-door-133",
-   "floor": 4,
-   "type": "slide",
-   "automatic": true,
-   "x": 31.5,
-   "z": 15.2,
-   "openX": 0.53,
-   "openZ": 0,
-   "elevatorId": "east"
-  },
-  {
-   "id": "4F-door-134",
-   "floor": 4,
-   "type": "slide",
-   "automatic": true,
-   "x": 90.3,
-   "z": 16.7,
-   "openX": -0.53,
-   "openZ": 0,
-   "elevatorId": "west"
-  },
-  {
    "id": "4F-door-135",
    "floor": 4,
    "type": "slide",
    "automatic": true,
-   "x": 90.3,
-   "z": 16.7,
-   "openX": 0.53,
+   "x": 30.7668,
+   "z": 15.2,
+   "openX": -0.42000000000000004,
    "openZ": 0,
-   "elevatorId": "west"
+   "elevatorId": "east"
   },
   {
    "id": "4F-door-136",
    "floor": 4,
    "type": "slide",
    "automatic": true,
+   "x": 30.7668,
+   "z": 15.2,
+   "openX": 0.42000000000000004,
+   "openZ": 0,
+   "elevatorId": "east"
+  },
+  {
+   "id": "4F-door-137",
+   "floor": 4,
+   "type": "slide",
+   "automatic": true,
+   "x": 32.2332,
+   "z": 15.2,
+   "openX": -0.42000000000000004,
+   "openZ": 0,
+   "elevatorId": "east"
+  },
+  {
+   "id": "4F-door-138",
+   "floor": 4,
+   "type": "slide",
+   "automatic": true,
+   "x": 32.2332,
+   "z": 15.2,
+   "openX": 0.42000000000000004,
+   "openZ": 0,
+   "elevatorId": "east"
+  },
+  {
+   "id": "4F-door-139",
+   "floor": 4,
+   "type": "slide",
+   "automatic": true,
+   "x": 90.3,
+   "z": 16.7,
+   "openX": -0.53,
+   "openZ": 0,
+   "elevatorId": "west"
+  },
+  {
+   "id": "4F-door-140",
+   "floor": 4,
+   "type": "slide",
+   "automatic": true,
+   "x": 90.3,
+   "z": 16.7,
+   "openX": 0.53,
+   "openZ": 0,
+   "elevatorId": "west"
+  },
+  {
+   "id": "4F-door-141",
+   "floor": 4,
+   "type": "slide",
+   "automatic": true,
    "x": 84.6,
    "z": 24.5,
    "openX": -0.53,
@@ -3909,7 +3988,7 @@
    "elevatorId": "west2"
   },
   {
-   "id": "4F-door-137",
+   "id": "4F-door-142",
    "floor": 4,
    "type": "slide",
    "automatic": true,
@@ -3920,7 +3999,7 @@
    "elevatorId": "west2"
   },
   {
-   "id": "5F-door-138",
+   "id": "5F-door-143",
    "floor": 5,
    "type": "hinge",
    "automatic": true,
@@ -3931,7 +4010,7 @@
    "elevatorId": ""
   },
   {
-   "id": "5F-door-139",
+   "id": "5F-door-144",
    "floor": 5,
    "type": "hinge",
    "automatic": true,
@@ -3942,7 +4021,7 @@
    "elevatorId": ""
   },
   {
-   "id": "5F-door-140",
+   "id": "5F-door-145",
    "floor": 5,
    "type": "hinge",
    "automatic": true,
@@ -3953,7 +4032,7 @@
    "elevatorId": ""
   },
   {
-   "id": "5F-door-141",
+   "id": "5F-door-146",
    "floor": 5,
    "type": "hinge",
    "automatic": true,
@@ -3964,7 +4043,7 @@
    "elevatorId": ""
   },
   {
-   "id": "5F-door-142",
+   "id": "5F-door-147",
    "floor": 5,
    "type": "hinge",
    "automatic": true,
@@ -3975,7 +4054,7 @@
    "elevatorId": ""
   },
   {
-   "id": "5F-door-143",
+   "id": "5F-door-148",
    "floor": 5,
    "type": "hinge",
    "automatic": true,
@@ -3986,7 +4065,7 @@
    "elevatorId": ""
   },
   {
-   "id": "5F-door-144",
+   "id": "5F-door-149",
    "floor": 5,
    "type": "hinge",
    "automatic": true,
@@ -3997,7 +4076,7 @@
    "elevatorId": ""
   },
   {
-   "id": "5F-door-145",
+   "id": "5F-door-150",
    "floor": 5,
    "type": "hinge",
    "automatic": true,
@@ -4008,7 +4087,7 @@
    "elevatorId": ""
   },
   {
-   "id": "5F-door-146",
+   "id": "5F-door-151",
    "floor": 5,
    "type": "hinge",
    "automatic": true,
@@ -4019,7 +4098,7 @@
    "elevatorId": ""
   },
   {
-   "id": "5F-door-147",
+   "id": "5F-door-152",
    "floor": 5,
    "type": "hinge",
    "automatic": true,
@@ -4030,7 +4109,7 @@
    "elevatorId": ""
   },
   {
-   "id": "5F-door-148",
+   "id": "5F-door-153",
    "floor": 5,
    "type": "hinge",
    "automatic": true,
@@ -4041,7 +4120,7 @@
    "elevatorId": ""
   },
   {
-   "id": "5F-door-149",
+   "id": "5F-door-154",
    "floor": 5,
    "type": "hinge",
    "automatic": true,
@@ -4052,7 +4131,7 @@
    "elevatorId": ""
   },
   {
-   "id": "5F-door-150",
+   "id": "5F-door-155",
    "floor": 5,
    "type": "hinge",
    "automatic": true,
@@ -4063,7 +4142,7 @@
    "elevatorId": ""
   },
   {
-   "id": "5F-door-151",
+   "id": "5F-door-156",
    "floor": 5,
    "type": "hinge",
    "automatic": true,
@@ -4074,7 +4153,7 @@
    "elevatorId": ""
   },
   {
-   "id": "5F-door-152",
+   "id": "5F-door-157",
    "floor": 5,
    "type": "hinge",
    "automatic": true,
@@ -4085,7 +4164,7 @@
    "elevatorId": ""
   },
   {
-   "id": "5F-door-153",
+   "id": "5F-door-158",
    "floor": 5,
    "type": "hinge",
    "automatic": true,
@@ -4096,7 +4175,7 @@
    "elevatorId": ""
   },
   {
-   "id": "5F-door-154",
+   "id": "5F-door-159",
    "floor": 5,
    "type": "hinge",
    "automatic": true,
@@ -4107,7 +4186,7 @@
    "elevatorId": ""
   },
   {
-   "id": "5F-door-155",
+   "id": "5F-door-160",
    "floor": 5,
    "type": "hinge",
    "automatic": true,
@@ -4118,7 +4197,7 @@
    "elevatorId": ""
   },
   {
-   "id": "5F-door-156",
+   "id": "5F-door-161",
    "floor": 5,
    "type": "hinge",
    "automatic": true,
@@ -4129,7 +4208,7 @@
    "elevatorId": ""
   },
   {
-   "id": "5F-door-157",
+   "id": "5F-door-162",
    "floor": 5,
    "type": "hinge",
    "automatic": true,
@@ -4140,7 +4219,7 @@
    "elevatorId": ""
   },
   {
-   "id": "5F-door-158",
+   "id": "5F-door-163",
    "floor": 5,
    "type": "hinge",
    "automatic": true,
@@ -4151,7 +4230,7 @@
    "elevatorId": ""
   },
   {
-   "id": "5F-door-159",
+   "id": "5F-door-164",
    "floor": 5,
    "type": "hinge",
    "automatic": true,
@@ -4162,7 +4241,7 @@
    "elevatorId": ""
   },
   {
-   "id": "5F-door-160",
+   "id": "5F-door-165",
    "floor": 5,
    "type": "hinge",
    "automatic": true,
@@ -4173,7 +4252,7 @@
    "elevatorId": ""
   },
   {
-   "id": "5F-door-161",
+   "id": "5F-door-166",
    "floor": 5,
    "type": "hinge",
    "automatic": true,
@@ -4184,7 +4263,7 @@
    "elevatorId": ""
   },
   {
-   "id": "5F-door-162",
+   "id": "5F-door-167",
    "floor": 5,
    "type": "hinge",
    "automatic": true,
@@ -4195,66 +4274,11 @@
    "elevatorId": ""
   },
   {
-   "id": "5F-door-163",
-   "floor": 5,
-   "type": "hinge",
-   "automatic": true,
-   "x": 10.010000000000002,
-   "z": 16.55,
-   "openX": 0,
-   "openZ": 0,
-   "elevatorId": ""
-  },
-  {
-   "id": "5F-door-164",
-   "floor": 5,
-   "type": "hinge",
-   "automatic": true,
-   "x": 16.63,
-   "z": 16.55,
-   "openX": 0,
-   "openZ": 0,
-   "elevatorId": ""
-  },
-  {
-   "id": "5F-door-165",
-   "floor": 5,
-   "type": "hinge",
-   "automatic": true,
-   "x": 17.609999999999996,
-   "z": 10.450000000000001,
-   "openX": 0,
-   "openZ": 0,
-   "elevatorId": ""
-  },
-  {
-   "id": "5F-door-166",
-   "floor": 5,
-   "type": "hinge",
-   "automatic": true,
-   "x": 20.73,
-   "z": 16.55,
-   "openX": 0,
-   "openZ": 0,
-   "elevatorId": ""
-  },
-  {
-   "id": "5F-door-167",
-   "floor": 5,
-   "type": "hinge",
-   "automatic": true,
-   "x": 21.709999999999997,
-   "z": 10.450000000000001,
-   "openX": 0,
-   "openZ": 0,
-   "elevatorId": ""
-  },
-  {
    "id": "5F-door-168",
    "floor": 5,
    "type": "hinge",
    "automatic": true,
-   "x": 27.349999999999998,
+   "x": 10.010000000000002,
    "z": 16.55,
    "openX": 0,
    "openZ": 0,
@@ -4265,6 +4289,61 @@
    "floor": 5,
    "type": "hinge",
    "automatic": true,
+   "x": 16.63,
+   "z": 16.55,
+   "openX": 0,
+   "openZ": 0,
+   "elevatorId": ""
+  },
+  {
+   "id": "5F-door-170",
+   "floor": 5,
+   "type": "hinge",
+   "automatic": true,
+   "x": 17.609999999999996,
+   "z": 10.450000000000001,
+   "openX": 0,
+   "openZ": 0,
+   "elevatorId": ""
+  },
+  {
+   "id": "5F-door-171",
+   "floor": 5,
+   "type": "hinge",
+   "automatic": true,
+   "x": 20.73,
+   "z": 16.55,
+   "openX": 0,
+   "openZ": 0,
+   "elevatorId": ""
+  },
+  {
+   "id": "5F-door-172",
+   "floor": 5,
+   "type": "hinge",
+   "automatic": true,
+   "x": 21.709999999999997,
+   "z": 10.450000000000001,
+   "openX": 0,
+   "openZ": 0,
+   "elevatorId": ""
+  },
+  {
+   "id": "5F-door-173",
+   "floor": 5,
+   "type": "hinge",
+   "automatic": true,
+   "x": 27.349999999999998,
+   "z": 16.55,
+   "openX": 0,
+   "openZ": 0,
+   "elevatorId": ""
+  },
+  {
+   "id": "5F-door-174",
+   "floor": 5,
+   "type": "hinge",
+   "automatic": true,
    "x": 36.05,
    "z": 19.349999999999998,
    "openX": 0,
@@ -4272,7 +4351,7 @@
    "elevatorId": ""
   },
   {
-   "id": "5F-door-170",
+   "id": "5F-door-175",
    "floor": 5,
    "type": "hinge",
    "automatic": true,
@@ -4283,7 +4362,7 @@
    "elevatorId": ""
   },
   {
-   "id": "5F-door-171",
+   "id": "5F-door-176",
    "floor": 5,
    "type": "hinge",
    "automatic": true,
@@ -4294,7 +4373,7 @@
    "elevatorId": ""
   },
   {
-   "id": "5F-door-172",
+   "id": "5F-door-177",
    "floor": 5,
    "type": "hinge",
    "automatic": true,
@@ -4305,7 +4384,7 @@
    "elevatorId": ""
   },
   {
-   "id": "5F-door-173",
+   "id": "5F-door-178",
    "floor": 5,
    "type": "hinge",
    "automatic": true,
@@ -4316,7 +4395,7 @@
    "elevatorId": ""
   },
   {
-   "id": "5F-door-174",
+   "id": "5F-door-179",
    "floor": 5,
    "type": "hinge",
    "automatic": true,
@@ -4327,7 +4406,7 @@
    "elevatorId": ""
   },
   {
-   "id": "5F-door-175",
+   "id": "5F-door-180",
    "floor": 5,
    "type": "hinge",
    "automatic": true,
@@ -4338,7 +4417,7 @@
    "elevatorId": ""
   },
   {
-   "id": "5F-door-176",
+   "id": "5F-door-181",
    "floor": 5,
    "type": "hinge",
    "automatic": true,
@@ -4349,7 +4428,7 @@
    "elevatorId": ""
   },
   {
-   "id": "5F-door-177",
+   "id": "5F-door-182",
    "floor": 5,
    "type": "hinge",
    "automatic": true,
@@ -4360,7 +4439,7 @@
    "elevatorId": ""
   },
   {
-   "id": "5F-door-178",
+   "id": "5F-door-183",
    "floor": 5,
    "type": "hinge",
    "automatic": true,
@@ -4371,7 +4450,7 @@
    "elevatorId": ""
   },
   {
-   "id": "5F-door-179",
+   "id": "5F-door-184",
    "floor": 5,
    "type": "hinge",
    "automatic": true,
@@ -4382,66 +4461,11 @@
    "elevatorId": ""
   },
   {
-   "id": "5F-door-180",
-   "floor": 5,
-   "type": "hinge",
-   "automatic": true,
-   "x": 99.8,
-   "z": 18.700000000000003,
-   "openX": 0,
-   "openZ": 0,
-   "elevatorId": ""
-  },
-  {
-   "id": "5F-door-181",
-   "floor": 5,
-   "type": "hinge",
-   "automatic": true,
-   "x": 101.19999999999999,
-   "z": 18.450000000000003,
-   "openX": 0,
-   "openZ": 0,
-   "elevatorId": ""
-  },
-  {
-   "id": "5F-door-182",
-   "floor": 5,
-   "type": "hinge",
-   "automatic": true,
-   "x": 101.35000000000001,
-   "z": 12.55,
-   "openX": 0,
-   "openZ": 0,
-   "elevatorId": ""
-  },
-  {
-   "id": "5F-door-183",
-   "floor": 5,
-   "type": "hinge",
-   "automatic": true,
-   "x": 104.2,
-   "z": 12.3,
-   "openX": 0,
-   "openZ": 0,
-   "elevatorId": ""
-  },
-  {
-   "id": "5F-door-184",
-   "floor": 5,
-   "type": "hinge",
-   "automatic": true,
-   "x": 106.8,
-   "z": 12.3,
-   "openX": 0,
-   "openZ": 0,
-   "elevatorId": ""
-  },
-  {
    "id": "5F-door-185",
    "floor": 5,
    "type": "hinge",
    "automatic": true,
-   "x": 108.1,
+   "x": 99.8,
    "z": 18.700000000000003,
    "openX": 0,
    "openZ": 0,
@@ -4452,6 +4476,61 @@
    "floor": 5,
    "type": "hinge",
    "automatic": true,
+   "x": 101.19999999999999,
+   "z": 18.450000000000003,
+   "openX": 0,
+   "openZ": 0,
+   "elevatorId": ""
+  },
+  {
+   "id": "5F-door-187",
+   "floor": 5,
+   "type": "hinge",
+   "automatic": true,
+   "x": 101.35000000000001,
+   "z": 12.55,
+   "openX": 0,
+   "openZ": 0,
+   "elevatorId": ""
+  },
+  {
+   "id": "5F-door-188",
+   "floor": 5,
+   "type": "hinge",
+   "automatic": true,
+   "x": 104.2,
+   "z": 12.3,
+   "openX": 0,
+   "openZ": 0,
+   "elevatorId": ""
+  },
+  {
+   "id": "5F-door-189",
+   "floor": 5,
+   "type": "hinge",
+   "automatic": true,
+   "x": 106.8,
+   "z": 12.3,
+   "openX": 0,
+   "openZ": 0,
+   "elevatorId": ""
+  },
+  {
+   "id": "5F-door-190",
+   "floor": 5,
+   "type": "hinge",
+   "automatic": true,
+   "x": 108.1,
+   "z": 18.700000000000003,
+   "openX": 0,
+   "openZ": 0,
+   "elevatorId": ""
+  },
+  {
+   "id": "5F-door-191",
+   "floor": 5,
+   "type": "hinge",
+   "automatic": true,
    "x": 109.64999999999999,
    "z": 12.55,
    "openX": 0,
@@ -4459,7 +4538,7 @@
    "elevatorId": ""
   },
   {
-   "id": "5F-door-187",
+   "id": "5F-door-192",
    "floor": 5,
    "type": "hinge",
    "automatic": true,
@@ -4470,7 +4549,7 @@
    "elevatorId": ""
   },
   {
-   "id": "5F-door-188",
+   "id": "5F-door-193",
    "floor": 5,
    "type": "hinge",
    "automatic": true,
@@ -4481,7 +4560,7 @@
    "elevatorId": ""
   },
   {
-   "id": "5F-door-189",
+   "id": "5F-door-194",
    "floor": 5,
    "type": "hinge",
    "automatic": true,
@@ -4492,65 +4571,87 @@
    "elevatorId": ""
   },
   {
-   "id": "5F-door-190",
-   "floor": 5,
-   "type": "slide",
-   "automatic": true,
-   "x": 31.5,
-   "z": 15.2,
-   "openX": -0.53,
-   "openZ": 0,
-   "elevatorId": "east"
-  },
-  {
-   "id": "5F-door-191",
-   "floor": 5,
-   "type": "slide",
-   "automatic": true,
-   "x": 31.5,
-   "z": 15.2,
-   "openX": 0.53,
-   "openZ": 0,
-   "elevatorId": "east"
-  },
-  {
-   "id": "5F-door-192",
-   "floor": 5,
-   "type": "slide",
-   "automatic": true,
-   "x": 90.3,
-   "z": 16.7,
-   "openX": -0.53,
-   "openZ": 0,
-   "elevatorId": "west"
-  },
-  {
-   "id": "5F-door-193",
-   "floor": 5,
-   "type": "slide",
-   "automatic": true,
-   "x": 90.3,
-   "z": 16.7,
-   "openX": 0.53,
-   "openZ": 0,
-   "elevatorId": "west"
-  },
-  {
-   "id": "5F-door-194",
-   "floor": 5,
-   "type": "slide",
-   "automatic": true,
-   "x": 84.6,
-   "z": 24.5,
-   "openX": -0.53,
-   "openZ": 0,
-   "elevatorId": "west2"
-  },
-  {
    "id": "5F-door-195",
    "floor": 5,
    "type": "slide",
    "automatic": true,
+   "x": 30.7668,
+   "z": 15.2,
+   "openX": -0.42000000000000004,
+   "openZ": 0,
+   "elevatorId": "east"
+  },
+  {
+   "id": "5F-door-196",
+   "floor": 5,
+   "type": "slide",
+   "automatic": true,
+   "x": 30.7668,
+   "z": 15.2,
+   "openX": 0.42000000000000004,
+   "openZ": 0,
+   "elevatorId": "east"
+  },
+  {
+   "id": "5F-door-197",
+   "floor": 5,
+   "type": "slide",
+   "automatic": true,
+   "x": 32.2332,
+   "z": 15.2,
+   "openX": -0.42000000000000004,
+   "openZ": 0,
+   "elevatorId": "east"
+  },
+  {
+   "id": "5F-door-198",
+   "floor": 5,
+   "type": "slide",
+   "automatic": true,
+   "x": 32.2332,
+   "z": 15.2,
+   "openX": 0.42000000000000004,
+   "openZ": 0,
+   "elevatorId": "east"
+  },
+  {
+   "id": "5F-door-199",
+   "floor": 5,
+   "type": "slide",
+   "automatic": true,
+   "x": 90.3,
+   "z": 16.7,
+   "openX": -0.53,
+   "openZ": 0,
+   "elevatorId": "west"
+  },
+  {
+   "id": "5F-door-200",
+   "floor": 5,
+   "type": "slide",
+   "automatic": true,
+   "x": 90.3,
+   "z": 16.7,
+   "openX": 0.53,
+   "openZ": 0,
+   "elevatorId": "west"
+  },
+  {
+   "id": "5F-door-201",
+   "floor": 5,
+   "type": "slide",
+   "automatic": true,
+   "x": 84.6,
+   "z": 24.5,
+   "openX": -0.53,
+   "openZ": 0,
+   "elevatorId": "west2"
+  },
+  {
+   "id": "5F-door-202",
+   "floor": 5,
+   "type": "slide",
+   "automatic": true,
    "x": 84.6,
    "z": 24.5,
    "openX": 0.53,
@@ -4558,7 +4659,7 @@
    "elevatorId": "west2"
   },
   {
-   "id": "6F-door-196",
+   "id": "6F-door-203",
    "floor": 6,
    "type": "hinge",
    "automatic": true,
@@ -4569,7 +4670,7 @@
    "elevatorId": ""
   },
   {
-   "id": "6F-door-197",
+   "id": "6F-door-204",
    "floor": 6,
    "type": "hinge",
    "automatic": true,
@@ -4580,7 +4681,7 @@
    "elevatorId": ""
   },
   {
-   "id": "6F-door-198",
+   "id": "6F-door-205",
    "floor": 6,
    "type": "hinge",
    "automatic": true,
@@ -4591,7 +4692,7 @@
    "elevatorId": ""
   },
   {
-   "id": "6F-door-199",
+   "id": "6F-door-206",
    "floor": 6,
    "type": "hinge",
    "automatic": true,
@@ -4602,7 +4703,7 @@
    "elevatorId": ""
   },
   {
-   "id": "6F-door-200",
+   "id": "6F-door-207",
    "floor": 6,
    "type": "hinge",
    "automatic": true,
@@ -4613,7 +4714,7 @@
    "elevatorId": ""
   },
   {
-   "id": "6F-door-201",
+   "id": "6F-door-208",
    "floor": 6,
    "type": "hinge",
    "automatic": true,
@@ -4624,7 +4725,7 @@
    "elevatorId": ""
   },
   {
-   "id": "6F-door-202",
+   "id": "6F-door-209",
    "floor": 6,
    "type": "hinge",
    "automatic": true,
@@ -4635,7 +4736,7 @@
    "elevatorId": ""
   },
   {
-   "id": "6F-door-203",
+   "id": "6F-door-210",
    "floor": 6,
    "type": "hinge",
    "automatic": true,
@@ -4646,7 +4747,7 @@
    "elevatorId": ""
   },
   {
-   "id": "6F-door-204",
+   "id": "6F-door-211",
    "floor": 6,
    "type": "hinge",
    "automatic": true,
@@ -4657,7 +4758,7 @@
    "elevatorId": ""
   },
   {
-   "id": "6F-door-205",
+   "id": "6F-door-212",
    "floor": 6,
    "type": "hinge",
    "automatic": true,
@@ -4668,7 +4769,7 @@
    "elevatorId": ""
   },
   {
-   "id": "6F-door-206",
+   "id": "6F-door-213",
    "floor": 6,
    "type": "hinge",
    "automatic": true,
@@ -4679,7 +4780,7 @@
    "elevatorId": ""
   },
   {
-   "id": "6F-door-207",
+   "id": "6F-door-214",
    "floor": 6,
    "type": "hinge",
    "automatic": true,
@@ -4690,7 +4791,7 @@
    "elevatorId": ""
   },
   {
-   "id": "6F-door-208",
+   "id": "6F-door-215",
    "floor": 6,
    "type": "hinge",
    "automatic": true,
@@ -4701,7 +4802,7 @@
    "elevatorId": ""
   },
   {
-   "id": "6F-door-209",
+   "id": "6F-door-216",
    "floor": 6,
    "type": "hinge",
    "automatic": true,
@@ -4712,7 +4813,7 @@
    "elevatorId": ""
   },
   {
-   "id": "6F-door-210",
+   "id": "6F-door-217",
    "floor": 6,
    "type": "hinge",
    "automatic": true,
@@ -4723,7 +4824,7 @@
    "elevatorId": ""
   },
   {
-   "id": "6F-door-211",
+   "id": "6F-door-218",
    "floor": 6,
    "type": "hinge",
    "automatic": true,
@@ -4734,7 +4835,7 @@
    "elevatorId": ""
   },
   {
-   "id": "6F-door-212",
+   "id": "6F-door-219",
    "floor": 6,
    "type": "hinge",
    "automatic": true,
@@ -4745,7 +4846,7 @@
    "elevatorId": ""
   },
   {
-   "id": "6F-door-213",
+   "id": "6F-door-220",
    "floor": 6,
    "type": "hinge",
    "automatic": true,
@@ -4756,7 +4857,7 @@
    "elevatorId": ""
   },
   {
-   "id": "6F-door-214",
+   "id": "6F-door-221",
    "floor": 6,
    "type": "hinge",
    "automatic": true,
@@ -4767,7 +4868,7 @@
    "elevatorId": ""
   },
   {
-   "id": "6F-door-215",
+   "id": "6F-door-222",
    "floor": 6,
    "type": "hinge",
    "automatic": true,
@@ -4778,7 +4879,7 @@
    "elevatorId": ""
   },
   {
-   "id": "6F-door-216",
+   "id": "6F-door-223",
    "floor": 6,
    "type": "hinge",
    "automatic": true,
@@ -4789,7 +4890,7 @@
    "elevatorId": ""
   },
   {
-   "id": "6F-door-217",
+   "id": "6F-door-224",
    "floor": 6,
    "type": "hinge",
    "automatic": true,
@@ -4800,7 +4901,7 @@
    "elevatorId": ""
   },
   {
-   "id": "6F-door-218",
+   "id": "6F-door-225",
    "floor": 6,
    "type": "hinge",
    "automatic": true,
@@ -4811,7 +4912,7 @@
    "elevatorId": ""
   },
   {
-   "id": "6F-door-219",
+   "id": "6F-door-226",
    "floor": 6,
    "type": "hinge",
    "automatic": true,
@@ -4822,7 +4923,7 @@
    "elevatorId": ""
   },
   {
-   "id": "6F-door-220",
+   "id": "6F-door-227",
    "floor": 6,
    "type": "hinge",
    "automatic": true,
@@ -4833,7 +4934,7 @@
    "elevatorId": ""
   },
   {
-   "id": "6F-door-221",
+   "id": "6F-door-228",
    "floor": 6,
    "type": "hinge",
    "automatic": true,
@@ -4844,7 +4945,7 @@
    "elevatorId": ""
   },
   {
-   "id": "6F-door-222",
+   "id": "6F-door-229",
    "floor": 6,
    "type": "hinge",
    "automatic": true,
@@ -4855,7 +4956,7 @@
    "elevatorId": ""
   },
   {
-   "id": "6F-door-223",
+   "id": "6F-door-230",
    "floor": 6,
    "type": "hinge",
    "automatic": true,
@@ -4866,7 +4967,7 @@
    "elevatorId": ""
   },
   {
-   "id": "6F-door-224",
+   "id": "6F-door-231",
    "floor": 6,
    "type": "hinge",
    "automatic": true,
@@ -4877,7 +4978,7 @@
    "elevatorId": ""
   },
   {
-   "id": "6F-door-225",
+   "id": "6F-door-232",
    "floor": 6,
    "type": "hinge",
    "automatic": true,
@@ -4888,7 +4989,7 @@
    "elevatorId": ""
   },
   {
-   "id": "6F-door-226",
+   "id": "6F-door-233",
    "floor": 6,
    "type": "hinge",
    "automatic": true,
@@ -4899,7 +5000,7 @@
    "elevatorId": ""
   },
   {
-   "id": "6F-door-227",
+   "id": "6F-door-234",
    "floor": 6,
    "type": "hinge",
    "automatic": true,
@@ -4910,7 +5011,7 @@
    "elevatorId": ""
   },
   {
-   "id": "6F-door-228",
+   "id": "6F-door-235",
    "floor": 6,
    "type": "hinge",
    "automatic": true,
@@ -4921,7 +5022,7 @@
    "elevatorId": ""
   },
   {
-   "id": "6F-door-229",
+   "id": "6F-door-236",
    "floor": 6,
    "type": "hinge",
    "automatic": true,
@@ -4932,7 +5033,7 @@
    "elevatorId": ""
   },
   {
-   "id": "6F-door-230",
+   "id": "6F-door-237",
    "floor": 6,
    "type": "hinge",
    "automatic": true,
@@ -4943,7 +5044,7 @@
    "elevatorId": ""
   },
   {
-   "id": "6F-door-231",
+   "id": "6F-door-238",
    "floor": 6,
    "type": "hinge",
    "automatic": true,
@@ -4954,7 +5055,7 @@
    "elevatorId": ""
   },
   {
-   "id": "6F-door-232",
+   "id": "6F-door-239",
    "floor": 6,
    "type": "hinge",
    "automatic": true,
@@ -4965,7 +5066,7 @@
    "elevatorId": ""
   },
   {
-   "id": "6F-door-233",
+   "id": "6F-door-240",
    "floor": 6,
    "type": "hinge",
    "automatic": true,
@@ -4976,7 +5077,7 @@
    "elevatorId": ""
   },
   {
-   "id": "6F-door-234",
+   "id": "6F-door-241",
    "floor": 6,
    "type": "hinge",
    "automatic": true,
@@ -4987,7 +5088,7 @@
    "elevatorId": ""
   },
   {
-   "id": "6F-door-235",
+   "id": "6F-door-242",
    "floor": 6,
    "type": "hinge",
    "automatic": true,
@@ -4998,29 +5099,51 @@
    "elevatorId": ""
   },
   {
-   "id": "6F-door-236",
+   "id": "6F-door-243",
    "floor": 6,
    "type": "slide",
    "automatic": true,
-   "x": 31.5,
+   "x": 30.7668,
    "z": 15.2,
-   "openX": -0.53,
+   "openX": -0.42000000000000004,
    "openZ": 0,
    "elevatorId": "east"
   },
   {
-   "id": "6F-door-237",
+   "id": "6F-door-244",
    "floor": 6,
    "type": "slide",
    "automatic": true,
-   "x": 31.5,
+   "x": 30.7668,
    "z": 15.2,
-   "openX": 0.53,
+   "openX": 0.42000000000000004,
    "openZ": 0,
    "elevatorId": "east"
   },
   {
-   "id": "6F-door-238",
+   "id": "6F-door-245",
+   "floor": 6,
+   "type": "slide",
+   "automatic": true,
+   "x": 32.2332,
+   "z": 15.2,
+   "openX": -0.42000000000000004,
+   "openZ": 0,
+   "elevatorId": "east"
+  },
+  {
+   "id": "6F-door-246",
+   "floor": 6,
+   "type": "slide",
+   "automatic": true,
+   "x": 32.2332,
+   "z": 15.2,
+   "openX": 0.42000000000000004,
+   "openZ": 0,
+   "elevatorId": "east"
+  },
+  {
+   "id": "6F-door-247",
    "floor": 6,
    "type": "slide",
    "automatic": true,
@@ -5031,7 +5154,7 @@
    "elevatorId": "west"
   },
   {
-   "id": "6F-door-239",
+   "id": "6F-door-248",
    "floor": 6,
    "type": "slide",
    "automatic": true,
@@ -5042,7 +5165,7 @@
    "elevatorId": "west"
   },
   {
-   "id": "6F-door-240",
+   "id": "6F-door-249",
    "floor": 6,
    "type": "slide",
    "automatic": true,
@@ -5053,7 +5176,7 @@
    "elevatorId": "west2"
   },
   {
-   "id": "6F-door-241",
+   "id": "6F-door-250",
    "floor": 6,
    "type": "slide",
    "automatic": true,
@@ -5062,113 +5185,14 @@
    "openX": 0.53,
    "openZ": 0,
    "elevatorId": "west2"
-  },
-  {
-   "id": "7F-door-242",
-   "floor": 7,
-   "type": "hinge",
-   "automatic": true,
-   "x": 10.18,
-   "z": 11.4,
-   "openX": 0,
-   "openZ": 0,
-   "elevatorId": ""
-  },
-  {
-   "id": "7F-door-243",
-   "floor": 7,
-   "type": "hinge",
-   "automatic": true,
-   "x": 12.079999999999998,
-   "z": 11.4,
-   "openX": 0,
-   "openZ": 0,
-   "elevatorId": ""
-  },
-  {
-   "id": "7F-door-244",
-   "floor": 7,
-   "type": "hinge",
-   "automatic": true,
-   "x": 27.249999999999996,
-   "z": 11.4,
-   "openX": 0,
-   "openZ": 0,
-   "elevatorId": ""
-  },
-  {
-   "id": "7F-door-245",
-   "floor": 7,
-   "type": "hinge",
-   "automatic": true,
-   "x": 3.55,
-   "z": 15.6,
-   "openX": 0,
-   "openZ": 0,
-   "elevatorId": ""
-  },
-  {
-   "id": "7F-door-246",
-   "floor": 7,
-   "type": "hinge",
-   "automatic": true,
-   "x": 12.370000000000001,
-   "z": 15.6,
-   "openX": 0,
-   "openZ": 0,
-   "elevatorId": ""
-  },
-  {
-   "id": "7F-door-247",
-   "floor": 7,
-   "type": "hinge",
-   "automatic": true,
-   "x": 14.27,
-   "z": 15.6,
-   "openX": 0,
-   "openZ": 0,
-   "elevatorId": ""
-  },
-  {
-   "id": "7F-door-248",
-   "floor": 7,
-   "type": "hinge",
-   "automatic": true,
-   "x": 23.09,
-   "z": 15.6,
-   "openX": 0,
-   "openZ": 0,
-   "elevatorId": ""
-  },
-  {
-   "id": "7F-door-249",
-   "floor": 7,
-   "type": "hinge",
-   "automatic": true,
-   "x": 24.99,
-   "z": 15.6,
-   "openX": 0,
-   "openZ": 0,
-   "elevatorId": ""
-  },
-  {
-   "id": "7F-door-250",
-   "floor": 7,
-   "type": "hinge",
-   "automatic": true,
-   "x": 38.65,
-   "z": 18.4,
-   "openX": 0,
-   "openZ": 0,
-   "elevatorId": ""
   },
   {
    "id": "7F-door-251",
    "floor": 7,
    "type": "hinge",
    "automatic": true,
-   "x": 4.6499999999999995,
-   "z": 10.450000000000001,
+   "x": 10.18,
+   "z": 11.4,
    "openX": 0,
    "openZ": 0,
    "elevatorId": ""
@@ -5178,6 +5202,105 @@
    "floor": 7,
    "type": "hinge",
    "automatic": true,
+   "x": 12.079999999999998,
+   "z": 11.4,
+   "openX": 0,
+   "openZ": 0,
+   "elevatorId": ""
+  },
+  {
+   "id": "7F-door-253",
+   "floor": 7,
+   "type": "hinge",
+   "automatic": true,
+   "x": 27.249999999999996,
+   "z": 11.4,
+   "openX": 0,
+   "openZ": 0,
+   "elevatorId": ""
+  },
+  {
+   "id": "7F-door-254",
+   "floor": 7,
+   "type": "hinge",
+   "automatic": true,
+   "x": 3.55,
+   "z": 15.6,
+   "openX": 0,
+   "openZ": 0,
+   "elevatorId": ""
+  },
+  {
+   "id": "7F-door-255",
+   "floor": 7,
+   "type": "hinge",
+   "automatic": true,
+   "x": 12.370000000000001,
+   "z": 15.6,
+   "openX": 0,
+   "openZ": 0,
+   "elevatorId": ""
+  },
+  {
+   "id": "7F-door-256",
+   "floor": 7,
+   "type": "hinge",
+   "automatic": true,
+   "x": 14.27,
+   "z": 15.6,
+   "openX": 0,
+   "openZ": 0,
+   "elevatorId": ""
+  },
+  {
+   "id": "7F-door-257",
+   "floor": 7,
+   "type": "hinge",
+   "automatic": true,
+   "x": 23.09,
+   "z": 15.6,
+   "openX": 0,
+   "openZ": 0,
+   "elevatorId": ""
+  },
+  {
+   "id": "7F-door-258",
+   "floor": 7,
+   "type": "hinge",
+   "automatic": true,
+   "x": 24.99,
+   "z": 15.6,
+   "openX": 0,
+   "openZ": 0,
+   "elevatorId": ""
+  },
+  {
+   "id": "7F-door-259",
+   "floor": 7,
+   "type": "hinge",
+   "automatic": true,
+   "x": 38.65,
+   "z": 18.4,
+   "openX": 0,
+   "openZ": 0,
+   "elevatorId": ""
+  },
+  {
+   "id": "7F-door-260",
+   "floor": 7,
+   "type": "hinge",
+   "automatic": true,
+   "x": 4.6499999999999995,
+   "z": 10.450000000000001,
+   "openX": 0,
+   "openZ": 0,
+   "elevatorId": ""
+  },
+  {
+   "id": "7F-door-261",
+   "floor": 7,
+   "type": "hinge",
+   "automatic": true,
    "x": 5.910000000000002,
    "z": 16.55,
    "openX": 0,
@@ -5185,7 +5308,7 @@
    "elevatorId": ""
   },
   {
-   "id": "7F-door-253",
+   "id": "7F-door-262",
    "floor": 7,
    "type": "hinge",
    "automatic": true,
@@ -5196,7 +5319,7 @@
    "elevatorId": ""
   },
   {
-   "id": "7F-door-254",
+   "id": "7F-door-263",
    "floor": 7,
    "type": "hinge",
    "automatic": true,
@@ -5207,7 +5330,7 @@
    "elevatorId": ""
   },
   {
-   "id": "7F-door-255",
+   "id": "7F-door-264",
    "floor": 7,
    "type": "hinge",
    "automatic": true,
@@ -5218,7 +5341,7 @@
    "elevatorId": ""
   },
   {
-   "id": "7F-door-256",
+   "id": "7F-door-265",
    "floor": 7,
    "type": "hinge",
    "automatic": true,
@@ -5229,7 +5352,7 @@
    "elevatorId": ""
   },
   {
-   "id": "7F-door-257",
+   "id": "7F-door-266",
    "floor": 7,
    "type": "hinge",
    "automatic": true,
@@ -5240,7 +5363,7 @@
    "elevatorId": ""
   },
   {
-   "id": "7F-door-258",
+   "id": "7F-door-267",
    "floor": 7,
    "type": "hinge",
    "automatic": true,
@@ -5251,7 +5374,7 @@
    "elevatorId": ""
   },
   {
-   "id": "7F-door-259",
+   "id": "7F-door-268",
    "floor": 7,
    "type": "hinge",
    "automatic": true,
@@ -5262,29 +5385,51 @@
    "elevatorId": ""
   },
   {
-   "id": "7F-door-260",
+   "id": "7F-door-269",
    "floor": 7,
    "type": "slide",
    "automatic": true,
-   "x": 31.5,
+   "x": 30.7668,
    "z": 15.2,
-   "openX": -0.53,
+   "openX": -0.42000000000000004,
    "openZ": 0,
    "elevatorId": "east"
   },
   {
-   "id": "7F-door-261",
+   "id": "7F-door-270",
    "floor": 7,
    "type": "slide",
    "automatic": true,
-   "x": 31.5,
+   "x": 30.7668,
    "z": 15.2,
-   "openX": 0.53,
+   "openX": 0.42000000000000004,
    "openZ": 0,
    "elevatorId": "east"
   },
   {
-   "id": "8F-door-262",
+   "id": "7F-door-271",
+   "floor": 7,
+   "type": "slide",
+   "automatic": true,
+   "x": 32.2332,
+   "z": 15.2,
+   "openX": -0.42000000000000004,
+   "openZ": 0,
+   "elevatorId": "east"
+  },
+  {
+   "id": "7F-door-272",
+   "floor": 7,
+   "type": "slide",
+   "automatic": true,
+   "x": 32.2332,
+   "z": 15.2,
+   "openX": 0.42000000000000004,
+   "openZ": 0,
+   "elevatorId": "east"
+  },
+  {
+   "id": "8F-door-273",
    "floor": 8,
    "type": "hinge",
    "automatic": true,
@@ -5295,7 +5440,7 @@
    "elevatorId": ""
   },
   {
-   "id": "8F-door-263",
+   "id": "8F-door-274",
    "floor": 8,
    "type": "hinge",
    "automatic": true,
@@ -5306,7 +5451,7 @@
    "elevatorId": ""
   },
   {
-   "id": "8F-door-264",
+   "id": "8F-door-275",
    "floor": 8,
    "type": "hinge",
    "automatic": true,
@@ -5317,7 +5462,7 @@
    "elevatorId": ""
   },
   {
-   "id": "8F-door-265",
+   "id": "8F-door-276",
    "floor": 8,
    "type": "hinge",
    "automatic": true,
@@ -5328,7 +5473,7 @@
    "elevatorId": ""
   },
   {
-   "id": "8F-door-266",
+   "id": "8F-door-277",
    "floor": 8,
    "type": "hinge",
    "automatic": true,
@@ -5339,7 +5484,7 @@
    "elevatorId": ""
   },
   {
-   "id": "8F-door-267",
+   "id": "8F-door-278",
    "floor": 8,
    "type": "hinge",
    "automatic": true,
@@ -5350,7 +5495,7 @@
    "elevatorId": ""
   },
   {
-   "id": "8F-door-268",
+   "id": "8F-door-279",
    "floor": 8,
    "type": "hinge",
    "automatic": true,
@@ -5361,7 +5506,7 @@
    "elevatorId": ""
   },
   {
-   "id": "8F-door-269",
+   "id": "8F-door-280",
    "floor": 8,
    "type": "hinge",
    "automatic": true,
@@ -5372,7 +5517,7 @@
    "elevatorId": ""
   },
   {
-   "id": "8F-door-270",
+   "id": "8F-door-281",
    "floor": 8,
    "type": "hinge",
    "automatic": true,
@@ -5383,7 +5528,7 @@
    "elevatorId": ""
   },
   {
-   "id": "8F-door-271",
+   "id": "8F-door-282",
    "floor": 8,
    "type": "hinge",
    "automatic": true,
@@ -5394,7 +5539,7 @@
    "elevatorId": ""
   },
   {
-   "id": "8F-door-272",
+   "id": "8F-door-283",
    "floor": 8,
    "type": "hinge",
    "automatic": true,
@@ -5405,7 +5550,7 @@
    "elevatorId": ""
   },
   {
-   "id": "8F-door-273",
+   "id": "8F-door-284",
    "floor": 8,
    "type": "hinge",
    "automatic": true,
@@ -5416,7 +5561,7 @@
    "elevatorId": ""
   },
   {
-   "id": "8F-door-274",
+   "id": "8F-door-285",
    "floor": 8,
    "type": "hinge",
    "automatic": true,
@@ -5427,7 +5572,7 @@
    "elevatorId": ""
   },
   {
-   "id": "8F-door-275",
+   "id": "8F-door-286",
    "floor": 8,
    "type": "hinge",
    "automatic": true,
@@ -5438,7 +5583,7 @@
    "elevatorId": ""
   },
   {
-   "id": "8F-door-276",
+   "id": "8F-door-287",
    "floor": 8,
    "type": "hinge",
    "automatic": true,
@@ -5449,7 +5594,7 @@
    "elevatorId": ""
   },
   {
-   "id": "8F-door-277",
+   "id": "8F-door-288",
    "floor": 8,
    "type": "hinge",
    "automatic": true,
@@ -5460,7 +5605,7 @@
    "elevatorId": ""
   },
   {
-   "id": "8F-door-278",
+   "id": "8F-door-289",
    "floor": 8,
    "type": "hinge",
    "automatic": true,
@@ -5471,7 +5616,7 @@
    "elevatorId": ""
   },
   {
-   "id": "8F-door-279",
+   "id": "8F-door-290",
    "floor": 8,
    "type": "hinge",
    "automatic": true,
@@ -5482,29 +5627,51 @@
    "elevatorId": ""
   },
   {
-   "id": "8F-door-280",
+   "id": "8F-door-291",
    "floor": 8,
    "type": "slide",
    "automatic": true,
-   "x": 31.5,
+   "x": 30.7668,
    "z": 15.2,
-   "openX": -0.53,
+   "openX": -0.42000000000000004,
    "openZ": 0,
    "elevatorId": "east"
   },
   {
-   "id": "8F-door-281",
+   "id": "8F-door-292",
    "floor": 8,
    "type": "slide",
    "automatic": true,
-   "x": 31.5,
+   "x": 30.7668,
    "z": 15.2,
-   "openX": 0.53,
+   "openX": 0.42000000000000004,
    "openZ": 0,
    "elevatorId": "east"
   },
   {
-   "id": "9F-door-282",
+   "id": "8F-door-293",
+   "floor": 8,
+   "type": "slide",
+   "automatic": true,
+   "x": 32.2332,
+   "z": 15.2,
+   "openX": -0.42000000000000004,
+   "openZ": 0,
+   "elevatorId": "east"
+  },
+  {
+   "id": "8F-door-294",
+   "floor": 8,
+   "type": "slide",
+   "automatic": true,
+   "x": 32.2332,
+   "z": 15.2,
+   "openX": 0.42000000000000004,
+   "openZ": 0,
+   "elevatorId": "east"
+  },
+  {
+   "id": "9F-door-295",
    "floor": 9,
    "type": "hinge",
    "automatic": true,
@@ -5515,7 +5682,7 @@
    "elevatorId": ""
   },
   {
-   "id": "9F-door-283",
+   "id": "9F-door-296",
    "floor": 9,
    "type": "hinge",
    "automatic": true,
@@ -5526,29 +5693,51 @@
    "elevatorId": ""
   },
   {
-   "id": "9F-door-284",
+   "id": "9F-door-297",
    "floor": 9,
    "type": "slide",
    "automatic": true,
-   "x": 31.5,
+   "x": 30.7668,
    "z": 15.2,
-   "openX": -0.53,
+   "openX": -0.42000000000000004,
    "openZ": 0,
    "elevatorId": "east"
   },
   {
-   "id": "9F-door-285",
+   "id": "9F-door-298",
    "floor": 9,
    "type": "slide",
    "automatic": true,
-   "x": 31.5,
+   "x": 30.7668,
    "z": 15.2,
-   "openX": 0.53,
+   "openX": 0.42000000000000004,
    "openZ": 0,
    "elevatorId": "east"
   },
   {
-   "id": "1F-door-286",
+   "id": "9F-door-299",
+   "floor": 9,
+   "type": "slide",
+   "automatic": true,
+   "x": 32.2332,
+   "z": 15.2,
+   "openX": -0.42000000000000004,
+   "openZ": 0,
+   "elevatorId": "east"
+  },
+  {
+   "id": "9F-door-300",
+   "floor": 9,
+   "type": "slide",
+   "automatic": true,
+   "x": 32.2332,
+   "z": 15.2,
+   "openX": 0.42000000000000004,
+   "openZ": 0,
+   "elevatorId": "east"
+  },
+  {
+   "id": "1F-door-301",
    "floor": 1,
    "type": "slide",
    "automatic": true,
@@ -5559,7 +5748,7 @@
    "elevatorId": ""
   },
   {
-   "id": "1F-door-287",
+   "id": "1F-door-302",
    "floor": 1,
    "type": "slide",
    "automatic": true,
@@ -5571,6 +5760,86 @@
   }
  ],
  "lamps": [
+  {
+   "floor": 1,
+   "x": -8,
+   "y": 2.359999895095825,
+   "z": 2.799999952316284,
+   "size": 1.600000023841858,
+   "color": "#ffe6bf"
+  },
+  {
+   "floor": 1,
+   "x": -4,
+   "y": 2.359999895095825,
+   "z": 2.799999952316284,
+   "size": 1.600000023841858,
+   "color": "#ffe6bf"
+  },
+  {
+   "floor": 1,
+   "x": 0,
+   "y": 2.359999895095825,
+   "z": 2.799999952316284,
+   "size": 1.600000023841858,
+   "color": "#ffe6bf"
+  },
+  {
+   "floor": 1,
+   "x": -5.25,
+   "y": 2.450000047683716,
+   "z": -4.980000019073486,
+   "size": 1.149999976158142,
+   "color": "#ffe2b0"
+  },
+  {
+   "floor": 1,
+   "x": -5.25,
+   "y": 2.619999885559082,
+   "z": -5.420000076293945,
+   "size": 1.059999942779541,
+   "color": "#ffe2b0"
+  },
+  {
+   "floor": 1,
+   "x": -4.53000020980835,
+   "y": 2.5199999809265137,
+   "z": -5.480000019073486,
+   "size": 1,
+   "color": "#ffe2b0"
+  },
+  {
+   "floor": 1,
+   "x": -4.449999809265137,
+   "y": 2.4000000953674316,
+   "z": -5.059999942779541,
+   "size": 1.090000033378601,
+   "color": "#ffe2b0"
+  },
+  {
+   "floor": 1,
+   "x": -3.869999885559082,
+   "y": 2.5799999237060547,
+   "z": -5.019999980926514,
+   "size": 1.0299999713897705,
+   "color": "#ffe2b0"
+  },
+  {
+   "floor": 1,
+   "x": -3.3299999237060547,
+   "y": 2.700000047683716,
+   "z": -4.900000095367432,
+   "size": 0.9700000286102295,
+   "color": "#ffe2b0"
+  },
+  {
+   "floor": 1,
+   "x": -2.75,
+   "y": 2.5,
+   "z": -5.159999847412109,
+   "size": 1.1200000047683716,
+   "color": "#ffe2b0"
+  },
   {
    "floor": 1,
    "x": -9.800000190734863,
@@ -5637,43 +5906,35 @@
   },
   {
    "floor": 1,
-   "x": -10.619999885559082,
-   "y": 0.5,
-   "z": 7.900000095367432,
-   "size": 0.800000011920929,
-   "color": "#ff9a4a"
+   "x": -11.25,
+   "y": 1.899999976158142,
+   "z": 8.600000381469727,
+   "size": 1.600000023841858,
+   "color": "#ffc27a"
   },
   {
    "floor": 1,
-   "x": -10.619999885559082,
-   "y": 0.5,
-   "z": 8.699999809265137,
-   "size": 0.800000011920929,
-   "color": "#ff9a4a"
+   "x": -11.25,
+   "y": 1.899999976158142,
+   "z": 11.199999809265137,
+   "size": 1.600000023841858,
+   "color": "#ffc27a"
   },
   {
    "floor": 1,
-   "x": -10.619999885559082,
-   "y": 0.5,
-   "z": 9.5,
-   "size": 0.800000011920929,
-   "color": "#ff9a4a"
+   "x": -10.119999885559082,
+   "y": 1.100000023841858,
+   "z": 12.675000190734863,
+   "size": 1,
+   "color": "#dff2ff"
   },
   {
    "floor": 1,
-   "x": -10.619999885559082,
-   "y": 0.5,
-   "z": 10.600000381469727,
-   "size": 0.800000011920929,
-   "color": "#ff9a4a"
-  },
-  {
-   "floor": 1,
-   "x": -10.619999885559082,
-   "y": 0.5,
-   "z": 11.399999618530273,
-   "size": 0.800000011920929,
-   "color": "#ff9a4a"
+   "x": -10.119999885559082,
+   "y": 1.100000023841858,
+   "z": 14.024999618530273,
+   "size": 1,
+   "color": "#dff2ff"
   },
   {
    "floor": 1,
@@ -5709,8 +5970,32 @@
   },
   {
    "floor": 1,
+   "x": -17.299999237060547,
+   "y": 2.5,
+   "z": 9.600000381469727,
+   "size": 1.5,
+   "color": "#ffd9a8"
+  },
+  {
+   "floor": 1,
    "x": -15.100000381469727,
-   "y": 1.4500000476837158,
+   "y": 1.649999976158142,
+   "z": 12.100000381469727,
+   "size": 1.7000000476837158,
+   "color": "#7fb2ff"
+  },
+  {
+   "floor": 1,
+   "x": -15.100000381469727,
+   "y": 2.5,
+   "z": 9.600000381469727,
+   "size": 1.5,
+   "color": "#ffd9a8"
+  },
+  {
+   "floor": 1,
+   "x": -12.899999618530273,
+   "y": 1.649999976158142,
    "z": 12.100000381469727,
    "size": 1.7000000476837158,
    "color": "#7fb2ff"
@@ -5718,50 +6003,18 @@
   {
    "floor": 1,
    "x": -12.899999618530273,
-   "y": 1.4500000476837158,
-   "z": 12.100000381469727,
-   "size": 1.7000000476837158,
-   "color": "#7fb2ff"
+   "y": 2.5,
+   "z": 9.600000381469727,
+   "size": 1.5,
+   "color": "#ffd9a8"
   },
   {
    "floor": 1,
-   "x": 11.399999618530273,
-   "y": 0.15000000596046448,
-   "z": 13.850000381469727,
-   "size": 1.2999999523162842,
+   "x": 16.100000381469727,
+   "y": 0.36000001430511475,
+   "z": 13.949999809265137,
+   "size": 1.7999999523162842,
    "color": "#ff9a4a"
-  },
-  {
-   "floor": 1,
-   "x": 10.5,
-   "y": 1,
-   "z": 13.800000190734863,
-   "size": 0.550000011920929,
-   "color": "#ffd9a0"
-  },
-  {
-   "floor": 1,
-   "x": 10.050000190734863,
-   "y": 0.6499999761581421,
-   "z": 13.949999809265137,
-   "size": 0.550000011920929,
-   "color": "#ffd9a0"
-  },
-  {
-   "floor": 1,
-   "x": 12.75,
-   "y": 1,
-   "z": 13.800000190734863,
-   "size": 0.550000011920929,
-   "color": "#ffd9a0"
-  },
-  {
-   "floor": 1,
-   "x": 12.300000190734863,
-   "y": 0.6499999761581421,
-   "z": 13.949999809265137,
-   "size": 0.550000011920929,
-   "color": "#ffd9a0"
   },
   {
    "floor": 1,

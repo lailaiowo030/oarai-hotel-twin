@@ -319,7 +319,7 @@ function hotelData() {
     sp('entrance', 1, 67.2, -9, 0, L4({ zh: '正門', ja: '正面玄関', en: 'Main entrance', ko: '정문 현관' })),
     sp('lobby', 1, 74.5, 19.5, 0, L4({ zh: '主大廳', ja: 'メインロビー', en: 'Main Lobby', ko: '메인 로비' })),
     sp('terrace', 1, 63, 28.5, 0, L4({ zh: '花園露台', ja: 'ガーデンテラス', en: 'Garden Terrace', ko: '가든 테라스' })),
-    sp('pool', 1, 30, 33, 0, L4({ zh: '泳池', ja: 'プール', en: 'Pool', ko: '수영장' })),
+    sp('pool', 1, 28.4, 31.6, 0, L4({ zh: '泳池', ja: 'プール', en: 'Pool', ko: '수영장' })),
     sp('beach', 1, 62, 47, 0, L4({ zh: '海・沙灘', ja: '海・砂浜', en: 'Sea & beach', ko: '바다・해변' })),
     sp('dining', 2, 19.5, 15.6, 0, L4({ zh: '餐廳', ja: 'ダイニング', en: 'Dining', ko: '다이닝' })),
     sp('bath', 9, 20, 16, 0, L4({ zh: '展望大浴場', ja: '展望大浴場', en: 'Panoramic Bath', ko: '전망 대욕장' })),

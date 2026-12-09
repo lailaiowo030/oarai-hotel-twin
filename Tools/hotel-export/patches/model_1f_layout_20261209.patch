@@ -1,0 +1,495 @@
+--- a/src/model.js	2026-12-09 07:57:28.382263089 +0000
++++ b/src/model.js	2026-12-09 07:57:28.384601005 +0000
+@@ -50,6 +50,8 @@
+   slate: texMat(256, 128, (c, w, h) => { const r = lcg(3), col = ['#8e9299', '#888c93', '#93979d', '#8b8f96']; c.fillStyle = '#74787f'; c.fillRect(0, 0, w, h); for (let row = 0; row < 2; row++) for (let i = 0; i < 2; i++) { c.fillStyle = col[Math.floor(r() * 4)]; const x = i * 128 + (row ? 64 : 0); for (const dx of [0, -256]) c.fillRect(x + dx + 1, row * 64 + 1, 126, 62); } c.globalAlpha = 0.08; for (let i = 0; i < 60; i++) { c.fillStyle = r() < 0.5 ? '#fff' : '#000'; c.fillRect(r() * w, r() * h, 20 + r() * 40, 1); } c.globalAlpha = 1; }, [1.7, 0.85], { roughness: 0.5 }),
+   // 木の床（ショップ・通路・本棚の前）：幅 15 cm の板
+   plank: texMat(256, 256, (c, w, h) => { const r = lcg(11), col = ['#b67c4e', '#aa7044', '#c08758', '#a2683c', '#b98152']; for (let j = 0; j < 8; j++) { const off = Math.floor(r() * 4) * 32; for (let i = 0; i < 2; i++) { const cc = col[Math.floor(r() * 5)], x0 = off + i * 128; for (const dx of [0, -256]) { c.fillStyle = cc; c.fillRect(x0 + dx, j * 32, 128, 32); c.fillStyle = 'rgba(60,30,10,.35)'; c.fillRect(x0 + dx, j * 32, 1.5, 32); } } c.fillStyle = 'rgba(60,30,10,.3)'; c.fillRect(0, j * 32, w, 1.3); } }, [2.4, 1.2], { roughness: 0.45 }),
++  // プレミアムラウンジの床：濃い色の木の床板（木目の筋つき）
++  darkPlank: texMat(256, 256, (c, w, h) => { const r = lcg(613), col = ['#4a3226', '#41291e', '#533a2b', '#3b261c', '#4d3528']; for (let j = 0; j < 8; j++) { const off = Math.floor(r() * 4) * 32; for (let i = 0; i < 2; i++) { const cc = col[Math.floor(r() * 5)], x0 = off + i * 128; for (const dx of [0, -256]) { c.fillStyle = cc; c.fillRect(x0 + dx, j * 32, 128, 32); c.globalAlpha = 0.16; for (let k = 0; k < 6; k++) { c.fillStyle = r() < 0.5 ? '#2a1a12' : '#6a4a36'; c.fillRect(x0 + dx, j * 32 + 3 + r() * 26, 128, 1); } c.globalAlpha = 1; c.fillStyle = 'rgba(15,8,4,.55)'; c.fillRect(x0 + dx, j * 32, 1.5, 32); } } c.fillStyle = 'rgba(15,8,4,.5)'; c.fillRect(0, j * 32, w, 1.3); } }, [2.4, 1.2], { roughness: 0.38 }),
+   // ダイニングの床：ヘリンボーンの木
+   herring: texMat(256, 256, (c, w, h) => { const col = ['#b9774a', '#ad6d42', '#c48354', '#a5673d'], q = 64; c.fillStyle = '#6f4326'; c.fillRect(0, 0, w, h); for (let y = -1; y < 6; y++) for (let x = -2; x < 6; x++) { const m = (((x - y) % 4) + 4) % 4; if (m === 0) { c.fillStyle = col[(((x * 7 + y * 13) % 4) + 4) % 4]; c.fillRect(x * q + 1, y * q + 1, q * 2 - 2, q - 2); } else if (m === 2) { c.fillStyle = col[(((x * 5 + y * 11 + 2) % 4) + 4) % 4]; c.fillRect(x * q + 1, (y - 1) * q + 1, q - 2, q * 2 - 2); } } }, [1.1, 1.1], { roughness: 0.5, rot: Math.PI / 4 }),
+   // 紺色の細長いタイル（ショップの角の柱・東館への通路の壁）
+@@ -106,7 +108,9 @@
+ /* ---------- 建物の形（実況：衛星写真・駐車場案内図・外観写真・公式館内図による） ----------
+  * 東館：9 階建て（9F に展望大浴場）。中央館：5 階建て。西館：8 階建てで、1〜2F は玄関側（駐車場側）へ張り出す。 */
+ const E = [2, 40, 0, 28], C = [40, 82, 0, 25], W = [82, 117, -8, 30], WU = [82, 117, 2, 30];
+-export const LOBBY_EXIT = [72.02, 73.64];   // メインロビーの海側のガラスのうち、テラスへ出る口（館内図の出入口）にあたる 1 枠（方立ての中心から中心まで）
++export const LOBBY_EXIT = [78.5, 80.12];
++/** ロビーの折り返し階段：zl＝踊り場の玄関側の縁、a＝1 段目（海側へ上がる）の X、b＝2 段目（玄関側へ上がる）の X */
++export const LOBBY_ST = { zl: 19.78, a: [65.2, 66.4], b: [63.8, 65.0] };   // メインロビーの海側のガラスのうち、テラスへ出る口（館内図の出入口）にあたる 1 枠（方立ての中心から中心まで）
+ export const HOLE = [61.4, 79.4, 16.4, 23.6];   // 2F の床の吹き抜け（ロビーの階段と、2 層吹き抜けのメインロビー）
+ export const PIT = [68.2, 81.4, 16.3, 24.6], PY = -0.3;   // 1F メインロビーの掘り込み（ホールより 2 段低い。地面より下げないため 0.3 m にとどめる）
+ export const WELL2 = [35.5, 39.2, 22.91, 25.94];   // 2F の床の吹き抜け（ダイニングの入口ロビーから 1F への折り返し階段）
+@@ -129,15 +133,15 @@
+ const FLT = { 1: [430, 0.22], 2: [256, 0.25], 5: [150, 0.25], 9: [105, 0.30] };
+ const POS = {
+   ev_e1: SHAFT.east, ev_e2: SHAFT.east, ev_eR: SHAFT.east, ev_e9: SHAFT.east, ev_w1: SHAFT.west, ev_w2: SHAFT.west, ev_wR: SHAFT.west,
+-  st1: [65.5, 15.8], st2: [65.5, 24.3], c1s: [65.5, 14.5], lb1: [67.6, 17.3], lb2: [72.6, 23.4], p_coffee: [77, 13.6], c1e: [83.2, 16.9], w1d: [85.9, 17.5], wc1: [97.3, 21.2], p_vendW: [83.1, 14.2],
++  st1: [65.8, 16.0], st2: [64.4, 15.9], c1s: [65.5, 14.5], lb1: [67.6, 17.3], lb2: [72.6, 23.4], p_coffee: [77, 13.6], c1e: [83.2, 16.9], w1d: [85.9, 17.5], wc1: [97.3, 21.2], p_vendW: [83.1, 14.2],
+   p_bar: [58, 16.1], p_karaoke: [44.1, 16.1],
+   p_dining: [28.3, 18.4], p_baby: [33.6, 18.1], p_relax: [55.1, 20.2], p_play: [48.3, 12.6], p_kids: [67.3, 12.6], p_smokeW: [81.5, 21.2],
+   p_craft: [98.8, 20.2], p_suna: [104.6, 25.2], p_horai: [98.4, 4.4], w2u: [94.2, 20.2], w2d: [93.6, 4.4], p_bath: [22.1, 17.7], wc9: [7.8, 16.4], e9h: [28, 13.5],
+-  roomE: [36.5, 13.4], roomW: [96, 15.5], p_vendE: [34.3, 16.9], p_smokeE: [34.4, 29.4], p_pool: [27.5, 30], e1q: [29, 27.4], p_terrace: [71.9, 26.4], ent: [67.2, -1.5],
+-  e1h: [34.8, 15.4], w1h: [87.6, 17.2], e2h: [34, 15], w2h: [87.2, 15.2],
++  roomE: [36.5, 13.4], roomW: [96, 15.5], p_vendE: [34.3, 16.9], p_smokeE: [36.6, 24.4], p_pool: [28.4, 31.6], e1q: [29, 27.4], p_terrace: [79.3, 26.4], ent: [67.2, -1.5],
++  e1h: [31.5, 19.1], w1h: [87.6, 17.2], e2h: [34, 15], w2h: [87.2, 15.2],
+ };
+ /* 道順の線が什器や吹き抜けを横切らないように、間に通す点 */
+-export const VIA = { 'e2h|p_dining': [[33.7, 18.7]], 'ev_w2|w2u': [[90.3, 20.2]], 'w2h|w2u': [[87.6, 20.2]], 'c2s|st2': [[60.3, 24.3]], 'c1q|lb1': [[67.6, 14.6]], 'c1c|c1e': [[82.2, 14.6]] };
++export const VIA = { 'e2h|p_dining': [[33.7, 18.7]], 'e1d|e1h': [[34.2, 18.7]], 'e1n|p_smokeE': [[36.6, 22.3]], 'ev_w2|w2u': [[90.3, 20.2]], 'w2h|w2u': [[87.6, 20.2]], 'c1q|lb1': [[67.6, 14.6]], 'c1c|c1e': [[82.2, 14.6]] };
+ export function nodeXZ(id) {
+   if (POS[id]) return POS[id];
+   const n = NAV.N[id], [yf, s] = FLT[n[2]], sc = 1 - 0.0009 * (yf - n[1]);
+@@ -154,7 +158,7 @@
+   { id: 'lobby', lvl: 1, rect: PIT, open: true, noFloor: true, places: ['coffee'], name: L('メインロビー', 'Main Lobby', '主大廳', '메인 로비') },
+   { id: 'terrace', lvl: 1, out: true, rect: [44.7, 81.6, 25.4, 31.2], open: true, places: ['garden', 'nagisa', 'welcome'], name: L('ガーデンテラス', 'Garden Terrace', '花園露台', '가든 테라스'), cat: 'meal' },
+   { id: 'pool', lvl: 1, out: true, rect: [20.5, 40, 28.5, 39.2], open: true, places: ['pool'] },
+-  { id: 'smokeE', lvl: 1, out: true, rect: [33.2, 35.8, 28.6, 30.8], open: true, places: ['smokingEast'], icon: 'smoke' },
++  { id: 'smokeE', lvl: 1, rect: [35.55, 37.65, 22.95, 25.9], open: true, noFloor: true, places: ['smokingEast'], icon: 'smoke' },   // 1F のダイニングへの階段（2 段目）の下（ご担当者の説明による）
+   { id: 'vendW', lvl: 1, rect: [81.5, 84.7, 12.2, 15], open: true, noFloor: true, places: ['vendW'], icon: 'vend', cat: 'drink' },
+   { id: 'wc1', lvl: 1, rect: [94.8, 100.2, 21.8, 27.4], wc: true, icon: 'wc', doors: ['wc1'] },
+   { id: 'dining', lvl: 2, rect: [2.6, 27.7, 2, 26.6], open: true, noFloor: true, places: ['breakfast', 'dinner', 'tea'], name: L('ダイニングルーム「HINODE」', 'Dining Room “HINODE”', '餐廳「HINODE」', '다이닝룸 “HINODE”') },
+@@ -286,7 +290,7 @@
+   panelWood: mat('#d2ae7e', { roughness: 0.7 }), softRed: mat('#c8392f', { roughness: 0.4 }), machG: mat('#9aa0a6', { roughness: 0.4, metalness: 0.3 }), machK: mat('#232325', { roughness: 0.4 }), cup: mat('#efe6d4'),
+   brownW: mat('#5b4335', { roughness: 0.7 }), tan: mat('#d9b98c', { roughness: 0.7 }), redBox: mat('#c63a2e', { roughness: 0.6 }), exitG: mat('#1f9d55', { emissive: '#1f9d55', emissiveIntensity: 0.8 }),
+   pipe: mat('#c9a36a', { roughness: 0.8 }), cubby: mat('#9cc7e2', { roughness: 0.6 }), cubbyW: mat('#f3f1ea', { roughness: 0.6 }), cubbyIn: mat('#1b2a40', { roughness: 0.8 }),
+-  corrBlue: mat('#3f86cf', { roughness: 0.85, emissive: '#2a66b0', emissiveIntensity: 0.42 }), wellBlue: mat('#3277c9', { roughness: 0.85 }), doorBlue: mat('#5d9be0', { roughness: 0.8 }),
++  corrBlue: mat('#3f86cf', { roughness: 0.85, emissive: '#2a66b0', emissiveIntensity: 0.42 }), wellBlue: mat('#9fd0ec', { roughness: 0.85 }), doorBlue: mat('#5d9be0', { roughness: 0.8 }),
+   slideW: mat('#f3d6a6', { roughness: 0.7 }), slideF: mat('#efcf9e', { roughness: 0.7 }), doorDark: mat('#4a443d', { roughness: 0.7 }),
+   babyBox: mat('#f6f1e8', { roughness: 0.9 }), babyDoor: mat('#a9d3e6', { roughness: 0.6 }), babyWin: mat('#e6f3f8', { roughness: 0.3 }), babySign: mat('#f2b7c4', { roughness: 0.7 }),
+   mcShell: mat('#ece5d8', { roughness: 0.38 }), mcPad: mat('#2f3447', { roughness: 0.8, side: THREE.DoubleSide }), mcBasket: mat('#7b5d4c', { roughness: 0.95 }), mcRim: mat('#9a7a66', { roughness: 0.9 }),
+@@ -361,6 +365,8 @@
+ // メインロビー（公式サイトの写真による）：青灰色のクッション、オレンジとサーモンの小さなクッション、サーモン色の角柱
+ Object.assign(M, { granite: mat('#6e3b36', { roughness: 0.18, metalness: 0.05 }) });
+ Object.assign(M, { lobbyBlue: mat('#7384b0', { roughness: 0.92 }), accentO: mat('#d77a45', { roughness: 0.9 }), accentP: mat('#d99a8c', { roughness: 0.9 }), peach: mat('#e7bb9b', { roughness: 0.85 }) });
++Object.assign(T, { ledge: texMat(128, 128, (c, w, h) => { const r = lcg(91); c.fillStyle = '#6f6a63'; c.fillRect(0, 0, w, h); for (let j = 0; j < 10; j++) { let x = -r() * 40; while (x < w) { const L = 18 + r() * 46, hh = 9 + Math.floor(r() * 5); c.fillStyle = ['#a39b8f', '#8f887e', '#b4ab9d', '#7f786f', '#9a9184', '#c0b6a6'][Math.floor(r() * 6)]; for (const dx of [0, -w, w]) c.fillRect(x + dx + 1, j * 12.8 + 1, L - 2, Math.min(hh, 11.8)); x += L; } } }, [0.9, 0.9], { roughness: 0.92 }) });
++Object.assign(M, { smokeSign: mat('#2d6fb8', { roughness: 0.5, emissive: '#2d6fb8', emissiveIntensity: 0.3 }) });
+ Object.assign(M, { anko: mat('#5d4c3f', { roughness: 0.55 }), ankoBelly: mat('#ece4d6', { roughness: 0.6 }) });
+ // フロント・クローク・アメニティバー（ご担当者の説明による）
+ Object.assign(M, { waveRib: mat('#f2ede4', { roughness: 0.8 }), lineLight: mat('#fff4df', { emissive: '#ffd9a0', emissiveIntensity: 1.6, roughness: 0.5 }), slabWood: mat('#b07a4a', { roughness: 0.5 }),
+@@ -757,8 +763,17 @@
+     b.sty(({ fl }) => fl.plant(74.1, 3.1, 0.035, 1.25, { pot: '#2c2d33', potR: 0.256, potH: 0.4, leaves: 44, len: 1.08, wide: 0.62, leaf: '#4f9a5c' }));   // Stylized：黒い鉢に、背の高い葉の鉢植え（高さは従来と同じくらい）
+     sign(b.g, 77.44, 9.6, 2.3, 2.62, 0.9, '-x', (c, w, h) => { c.fillStyle = '#ffffff'; c.fillRect(0, 0, w, h); c.fillStyle = '#b3242a'; c.fillRect(w * 0.03, h * 0.12, h * 0.76, h * 0.76); c.fillStyle = '#fff'; c.font = '700 ' + Math.round(h * 0.4) + 'px "Noto Sans JP","Noto Sans CJK JP",sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText('酒', w * 0.03 + h * 0.38, h * 0.52);
+       c.fillStyle = '#222'; c.font = '700 ' + Math.round(h * 0.34) + 'px "Noto Sans JP","Noto Sans CJK JP",sans-serif'; c.fillText('お酒コーナー', w * 0.58, h * 0.4); c.font = '400 ' + Math.round(h * 0.13) + 'px sans-serif'; c.fillText('20歳未満の方への酒類の販売はいたしません', w * 0.58, h * 0.76); }, 256, { name: 'shop_sake_sign' });   // お酒コーナーの札（公式サイトの写真による）
+-    tb.box(T.rib, 74.3, 76, 9.7, 10.5, 0.035, 0.95); b.soft(M.oak, 74.25, 76.05, 9.65, 10.55, 0.95, 1, 0.02).box(M.sky, 75, 75.5, 9.8, 9.85, 1, 1.25);
+-    b.box(M.wood, 74.9, 76.1, 11.52, 11.6, 0.9, 2.2).box(M.oak, 74.9, 76.1, 11.2, 11.6, 0.035, 0.9).box(M.white, 77.44, 77.5, 10.6, 11.4, 0.035, 2.05);
++    // 左上の服務台（ご担当者の説明による）：1 人分の正方形の机、左（ホール側）を向く。前板は木のリブ、奥に店員のいす
++    tb.box(T.rib, 73.55, 73.6, 9.75, 10.65, 0.035, 0.72); b.box(M.oak, 73.6, 74.45, 9.75, 9.8, 0.035, 0.72).box(M.oak, 73.6, 74.45, 10.6, 10.65, 0.035, 0.72).soft(M.oak, 73.5, 74.5, 9.7, 10.7, 0.72, 0.76, 0.012);
++    b.box(M.black, 73.95, 74.25, 9.95, 10.2, 0.76, 0.8).box(M.white, 73.7, 73.92, 10.3, 10.5, 0.76, 0.78).box(M.black, 73.75, 73.85, 9.85, 9.95, 0.76, 0.86);
++    b.cyl(M.black, 74.9, 10.2, 0.2, 0.05, 0.09).cyl(M.chrome, 74.9, 10.2, 0.025, 0.09, 0.44).soft(M.navy, 74.68, 75.12, 9.98, 10.42, 0.44, 0.5, 0.04).soft(M.navy, 75.06, 75.14, 10.0, 10.4, 0.5, 0.88, 0.03);
++    // 上（海側）の横長の小さな棚（カウンターのように資料を置く）
++    b.soft(M.oak, 74.8, 76.6, 11.15, 11.58, 0.035, 1.0, 0.015).box(M.woodD, 74.8, 76.6, 11.14, 11.15, 0.12, 0.92).box(M.white, 77.44, 77.5, 10.6, 11.4, 0.035, 2.05);
++    for (let i = 0; i < 5; i++) b.box([M.white, M.cream, M.sky, M.white, M.pink][i], 74.95 + i * 0.32, 75.17 + i * 0.32, 11.25, 11.48, 1.0, 1.012 + (i % 2) * 0.01);
++    b.box(M.woodD, 76.2, 76.5, 11.3, 11.5, 1.0, 1.25);
++    // 冷蔵ケースの中：瓶のお酒と缶
++    for (const y of [0.62, 1.08, 1.54]) { b.box(M.white, 75.75, 77.25, 2.55, 3.22, y - 0.02, y);
++      for (let i = 0; i < 8; i++) { const X = 75.85 + i * 0.18; if (y < 1) b.cyl([M.silver[0], M.cupRed, M.silver[1], M.tableBlue][i % 4], X, 3.08, 0.033, y, y + 0.12); else b.cyl(M.bottle[(i + (y > 1.3 ? 2 : 0)) % 4], X, 3.08, 0.038, y, y + 0.3).cyl(M.bottle[(i + 1) % 4], X, 3.08, 0.014, y + 0.3, y + 0.38); } }
+     tb.box(T.tileNavy, 73.2, 74.7, 11.6, 13.2, 0.03, 2.7); b.sph(M.lamp, 73.14, 11.95, 1.95, 0.07, 0.17, 0.17).sph(M.lamp, 73.14, 12.85, 1.95, 0.07, 0.17, 0.17);
+     b.box(M.white, 72.5, 72.56, 10.6, 11.3, 0.5, 1.4).box(M.oak, 72.44, 72.5, 10.6, 11.3, 0.03, 1.5);
+     // 売店の裏と玄関わき（関係者用）
+@@ -780,22 +795,57 @@
+     [[13.5, 1.8, 0.34, M.white], [14.25, 1.5, 0.26, M.grey], [14.2, 2.05, 0.2, M.chrome], [14.9, 1.82, 0.3, M.white], [15.45, 1.55, 0.2, M.chrome]].forEach(([Z, y, r, m]) => b.sph(m, 85.18, Z, y, 0.03, r, r));
+ 
+     // ===== プレミアムラウンジ（バー）：黒っぽい磨きタイルの床。東の壁＝光る模様の壁とドリンクの台・冷蔵ケース、西の壁＝コーヒーのカウンター =====
+-    tb.box(T.darkTile, 47.3, 60.3, 16.4, 24.8, 0.001, 0.035);
++    tb.box(T.darkPlank, 47.3, 60.3, 16.4, 24.8, 0.001, 0.035);
+     for (let X = 48; X < 57; X += 1.7) b.box(M.woodD, X - 0.14, X + 0.14, 16.3, 16.75, 0.03, 2.5);
+-    b.box(M.barWood, 47.2, 47.45, 17.2, 24.8, 0.03, 2.6); tb.box(T.barPanel, 47.45, 47.5, 17.5, 22.5, 1.3, 2.5);
+-    for (const Z of [18.5, 20, 21.5]) b.box(M.barWood, 47.45, 47.62, Z - 0.5, Z + 0.5, 1.62, 2.2);
+-    b.box(M.wood, 47.5, 47.62, 16.5, 17.1, 0.03, 1.75);
+-    { const drinkBar = (z0, z1) => b.box(M.barWood, 47.5, 48.3, z0, z1, 0.035, 1).box(M.glowO, 48.3, 48.32, z0 + 0.15, z1 - 0.15, 0.3, 0.72).box(M.white, 47.5, 48.34, z0 - 0.02, z1 + 0.02, 1, 1.04);
+-      drinkBar(17.3, 20.1); drinkBar(20.15, 21.8); for (const Z of [17.9, 18.7, 19.5, 20.6, 21.4]) b.glow(48.38, 0.5, Z, 0.8, '#ff9a4a'); }
+-    b.box(M.grey, 47.6, 48.15, 17.6, 18.2, 1.04, 1.85).box(M.black, 47.6, 48.17, 17.62, 18.18, 1.04, 1.3); for (let i = 0; i < 4; i++) b.cyl(M.glass, 47.9, 18.5 + i * 0.16, 0.06, 1.04, 1.3);
+-    b.box(M.black, 47.6, 48.1, 19.3, 19.85, 1.04, 1.85); for (let i = 0; i < 6; i++) b.cyl([M.green, M.white, M.dark, M.gold, M.red, M.white][i], 47.85, 20.4 + i * 0.22, 0.045, 1.04, 1.36);
+-    b.box(M.barWood, 47.5, 48.2, 21.9, 22.5, 0.035, 0.95).box(M.white, 47.5, 48.15, 22.56, 23.2, 0.035, 1.5).box(M.vendF, 48.15, 48.18, 22.62, 23.14, 0.5, 1.42);
+-    b.box(M.white, 47.5, 48.3, 23.26, 24.66, 0.035, 2).box(M.vendF, 48.3, 48.33, 23.32, 23.94, 0.5, 1.9).box(M.vendF, 48.3, 48.33, 23.98, 24.6, 0.5, 1.9);
++    // 西の壁：壁いっぱいの大きな飾り棚（濃い木の枠・背板の間接照明・棚ごとの細い灯り）。メダルとトロフィー、酒瓶を飾る（ご担当者の説明による）
++    b.box(M.barWood, 47.2, 47.45, 16.75, 24.8, 0.03, 2.6);
++    { const C0 = 47.45, C1 = 47.86, Z0 = 16.85, Z1 = 24.72, NB = 7, BW = (Z1 - Z0) / NB, rr = lcg(913);
++      tb.box(T.barPanel, C0, C0 + 0.03, Z0, Z1, 1.05, 2.66);
++      b.box(M.barWood, C0, C1 + 0.02, Z0 - 0.04, Z1 + 0.04, 2.66, 2.8).box(M.barWood, C0, C1, Z0, Z1, 0.03, 1.05);
++      for (let k = 0; k <= NB; k++) { const Z = Z0 + k * BW; b.box(M.barWood, C0, C1 + 0.02, Z - 0.03, Z + 0.03, 1.05, 2.66); }
++      for (const y of [1.48, 1.9, 2.3]) b.box(M.barWood, C0, C1, Z0, Z1, y - 0.03, y);
++      for (const y of [1.45, 1.87, 2.27, 2.66]) b.box(M.glowC, C1 - 0.07, C1 - 0.03, Z0 + 0.04, Z1 - 0.04, y - 0.022, y - 0.012);
++      const bottle = (X, Z, y, hh, rad, m) => { b.cyl(m, X, Z, rad, y, y + hh * 0.68).cone(m, X, Z, rad, y + hh * 0.68, y + hh * 0.8).cyl(m, X, Z, rad * 0.32, y + hh * 0.78, y + hh * 0.97).cyl(M.gold, X, Z, rad * 0.36, y + hh * 0.95, y + hh); };
++      const medal = (Z, y, m, rib) => { b.box(rib, C0 + 0.032, C0 + 0.036, Z - 0.012, Z + 0.012, y, y + 0.14).box(rib, C0 + 0.032, C0 + 0.036, Z - 0.035, Z - 0.012, y + 0.08, y + 0.14).box(rib, C0 + 0.032, C0 + 0.036, Z + 0.012, Z + 0.035, y + 0.08, y + 0.14).xcyl(m, C0 + 0.045, Z, y, 0.014, 0.042); };
++      const trophy = (Z, y, s) => { b.box(M.black, C0 + 0.12, C0 + 0.26, Z - 0.07, Z + 0.07, y, y + 0.05 * s).cyl(M.gold, C0 + 0.19, Z, 0.018, y + 0.05 * s, y + 0.15 * s).cyl(M.gold, C0 + 0.19, Z, 0.032 * s, y + 0.15 * s, y + 0.19 * s).cyl(M.gold, C0 + 0.19, Z, 0.058 * s, y + 0.19 * s, y + 0.29 * s).xcyl(M.gold, C0 + 0.19, Z - 0.07 * s, y + 0.24 * s, 0.012, 0.03 * s, Math.PI / 2).xcyl(M.gold, C0 + 0.19, Z + 0.07 * s, y + 0.24 * s, 0.012, 0.03 * s, Math.PI / 2); };
++      const bottleM = [M.green, M.glass, M.barWood, M.dark, M.kraft, M.green, M.glass];
++      for (let k = 0; k < NB; k++) { const za = Z0 + k * BW + 0.06, zb = Z0 + (k + 1) * BW - 0.06;
++        [1.05, 1.48, 1.9, 2.3].forEach((y, li) => {
++          const show = (k + li) % 3;
++          if (li >= 2 && show === 0) { for (let i = 0; i < 4; i++) medal(za + 0.12 + i * (zb - za - 0.24) / 3, y + 0.12, i % 3 === 1 ? M.chrome : M.gold, [M.red, M.navy, M.blue][(k + i) % 3]); }
++          else if (li >= 1 && show === 1) { trophy(za + (zb - za) * 0.3, y, 0.9 + rr() * 0.3); trophy(za + (zb - za) * 0.72, y, 0.75 + rr() * 0.2); b.box(M.gold, C0 + 0.033, C0 + 0.04, (za + zb) / 2 - 0.09, (za + zb) / 2 + 0.09, y + 0.14, y + 0.3); }
++          else { const n = 5 + Math.floor(rr() * 2), tall = li === 0 ? 0.36 : 0.3; for (let i = 0; i < n; i++) bottle(C0 + 0.17 + (i % 2) * 0.08, za + 0.07 + i * (zb - za - 0.14) / (n - 1), y, tall * (0.8 + rr() * 0.3), 0.034 + rr() * 0.012, bottleM[(k * 3 + li + i) % bottleM.length]); }
++        }); }
++      b.glow(C0 + 0.3, 1.9, 18.6, 1.6, '#ffc27a').glow(C0 + 0.3, 1.9, 21.2, 1.6, '#ffc27a'); }
++    // 飾り棚の手前：生ビールのサーバー・カクテルの台（濃い木の台・大理石の天板）
++    { const X0 = 47.9, X1 = 48.68;
++      const drinkBar = (z0, z1) => { b.box(M.barWood, X0, X1, z0, z1, 0.035, 1); for (let Z = z0 + 0.12; Z < z1 - 0.05; Z += 0.12) b.box(M.woodD, X1, X1 + 0.012, Z - 0.035, Z + 0.035, 0.1, 0.95); b.box(M.glowC, X1 - 0.02, X1 + 0.02, z0 + 0.05, z1 - 0.05, 0.05, 0.07); tb.box(T.marble, X0 - 0.02, X1 + 0.04, z0 - 0.02, z1 + 0.02, 1, 1.04); };
++      drinkBar(17.3, 20.1); drinkBar(20.15, 21.85);
++      // 生ビールのサーバー：ステンレスの箱、黒い受け皿、注ぎ口とレバー、上に銘柄の板
++      b.box(M.chrome, X0 + 0.05, X0 + 0.6, 17.6, 18.2, 1.04, 1.78).box(M.black, X0 + 0.05, X0 + 0.62, 17.62, 18.18, 1.04, 1.1).box(M.dark, X0 + 0.6, X0 + 0.62, 17.68, 18.12, 1.12, 1.4)
++        .box(M.black, X0 + 0.6, X0 + 0.64, 17.66, 18.14, 1.78, 1.96).box(M.gold, X0 + 0.64, X0 + 0.645, 17.72, 18.08, 1.82, 1.92);
++      for (const Z of [17.78, 18.02]) b.cyl(M.chrome, X0 + 0.66, Z, 0.012, 1.42, 1.5).box(M.black, X0 + 0.65, X0 + 0.69, Z - 0.012, Z + 0.012, 1.5, 1.62);
++      for (let i = 0; i < 4; i++) b.cyl(M.glass, X0 + 0.42, 18.45 + i * 0.15, 0.04, 1.04, 1.2);
++      // カクテルの台：ガラスのボトルと、シェーカー・メジャーカップ
++      b.box(M.black, X0 + 0.05, X0 + 0.55, 19.3, 19.85, 1.04, 1.7).box(M.screen, X0 + 0.55, X0 + 0.56, 19.42, 19.73, 1.42, 1.62);
++      for (let i = 0; i < 7; i++) { const X = X0 + 0.16 + (i % 2) * 0.12, Z = 20.3 + i * 0.2, m = [M.green, M.glass, M.dark, M.kraft, M.red, M.glass, M.gold][i]; b.cyl(m, X, Z, 0.04, 1.04, 1.3).cone(m, X, Z, 0.04, 1.3, 1.34).cyl(m, X, Z, 0.012, 1.33, 1.4); }
++      b.cyl(M.chrome, X0 + 0.52, 21.55, 0.035, 1.04, 1.24).cone(M.chrome, X0 + 0.52, 21.55, 0.035, 1.24, 1.29).cyl(M.chrome, X0 + 0.52, 21.75, 0.02, 1.04, 1.1);
++      // 飲み物の冷蔵庫 2 台：黒い枠のガラス戸、中は明るく、瓶と缶がならぶ
++      for (const [z0, z1] of [[22.05, 23.3], [23.4, 24.65]]) {
++        b.box(M.black, X0, X1 - 0.04, z0, z1, 0.035, 1.95).box(M.glowC, X0 + 0.06, X0 + 0.08, z0 + 0.08, z1 - 0.08, 0.2, 1.8);
++        for (const y of [0.55, 0.92, 1.29, 1.66]) { b.box(M.chrome, X0 + 0.08, X1 - 0.06, z0 + 0.06, z1 - 0.06, y - 0.015, y);
++          for (let i = 0; i < 8; i++) { const Z = z0 + 0.14 + i * (z1 - z0 - 0.28) / 7, m = [M.cupRed, M.green, M.navy, M.kraft, M.white, M.gold, M.glass, M.orange][(i + Math.round(y * 10)) % 8]; if (y < 1) b.cyl(m, X1 - 0.2, Z, 0.034, y, y + 0.24).cyl(m, X1 - 0.2, Z, 0.012, y + 0.24, y + 0.31); else b.cyl(m, X1 - 0.2, Z, 0.033, y, y + 0.12); } }
++        b.box(M.glass, X1 - 0.04, X1 - 0.02, z0 + 0.04, z1 - 0.04, 0.12, 1.88).box(M.black, X1 - 0.045, X1, z0, z1, 1.86, 1.95).box(M.black, X1 - 0.045, X1, z0, z1, 0.035, 0.14)
++          .box(M.black, X1 - 0.045, X1, z0, z0 + 0.05, 0.035, 1.95).box(M.black, X1 - 0.045, X1, z1 - 0.05, z1, 0.035, 1.95).box(M.chrome, X1, X1 + 0.03, z1 - 0.13, z1 - 0.1, 0.7, 1.5);
++        b.glow(X1 + 0.2, 1.1, (z0 + z1) / 2, 1.0, '#dff2ff'); } }
+     b.box(M.barWood, 60.05, 60.3, 17.5, 24.8, 0.03, 2.6); for (const y of [1.45, 1.95]) b.box(M.woodD, 59.8, 60.05, 18.7, 21.7, y, y + 0.04);
+     b.box(M.barWood, 58.3, 58.95, 17.9, 21.9, 0.035, 1.08).box(M.barWood, 58.95, 60.05, 17.9, 18.5, 0.035, 1.08).box(M.black, 58.2, 59.05, 17.8, 21.95, 1.08, 1.13).box(M.black, 59.05, 60.05, 17.8, 18.6, 1.08, 1.13);
+     for (const Z of [18.75, 19.9, 21.05]) b.box(M.glowC, 58.27, 58.3, Z - 0.22, Z + 0.22, 0.3, 0.82).glow(58.2, 0.56, Z, 0.85, '#ffe0b0');
+     for (let i = 0; i < 5; i++) b.cyl(M.cupRed, 58.62, 20.3 + i * 0.2, 0.07, 1.13, 1.45 + (i % 2) * 0.12);
+-    b.box(M.kraft, 58.45, 58.85, 19.4, 19.9, 1.13, 1.25).box(M.black, 58.4, 58.85, 18.3, 18.95, 1.13, 1.45).cyl(M.black, 58.62, 19.15, 0.14, 1.13, 1.4);
++    b.box(M.kraft, 58.45, 58.85, 19.4, 19.9, 1.13, 1.25).box(M.woodD, 58.4, 58.85, 18.35, 18.95, 1.13, 1.16).cyl(M.black, 58.62, 19.15, 0.14, 1.13, 1.4);
++    for (let i = 0; i < 6; i++) b.cyl(M.white, 58.5 + (i % 2) * 0.2, 18.45 + Math.floor(i / 2) * 0.2, 0.045, 1.16, 1.26);
++    // 電子レンジ：L 型カウンターの下（入口側）の短い辺に、入口のほうへ扉を向けて置く（ご担当者の説明による）
++    b.box(M.white, 59.1, 59.66, 17.96, 18.42, 1.13, 1.45).box(M.dark, 59.15, 59.47, 17.94, 17.96, 1.17, 1.41).box(M.black, 59.5, 59.62, 17.94, 17.96, 1.17, 1.41).box(M.chrome, 59.44, 59.46, 17.92, 17.94, 1.2, 1.38);
+     b.box(M.barWood, 58.7, 59.5, 22.1, 24.3, 0.035, 0.9); for (let i = 0; i < 3; i++) b.box(M.black, 58.85, 59.35, 22.25 + i * 0.68, 22.75 + i * 0.68, 0.9, 1.6).box(M.cupRed, 58.83, 58.85, 22.33 + i * 0.68, 22.67 + i * 0.68, 1.2, 1.5);
+     { const tbl = (x0, x1, z0, z1) => { b.soft(M.woodD, x0, x1, z0, z1, 0.72, 0.78, 0.022); for (const [i, j] of [[x0 + 0.1, z0 + 0.1], [x1 - 0.1, z0 + 0.1], [x0 + 0.1, z1 - 0.1], [x1 - 0.1, z1 - 0.1]]) b.box(M.woodD, i - 0.04, i + 0.04, j - 0.04, j + 0.04, 0.035, 0.72); };
+       tbl(53.1, 55.1, 19.9, 20.8); b.box(M.red, 53.5, 54.7, 20.05, 20.65, 0.78, 0.79);
+@@ -807,20 +857,49 @@
+     [[56.9, 24.0], [53.65, 24.05], [50.4, 23.9], [56.75, 18.75]].forEach(([X, Z]) => { b.rcyl(M.grey, X, Z, 0.36, 1.05, 1.09, 0.017).cyl(M.black, X, Z, 0.33, 1.0, 1.05); ring(b, M.black, X, Z, 0.24, 0.02, 0.32, 0.35, 16);
+       for (const [i, j] of [[1, 1], [1, -1], [-1, 1], [-1, -1]]) b.box(M.black, X + i * 0.17 - 0.015, X + i * 0.17 + 0.015, Z + j * 0.17 - 0.015, Z + j * 0.17 + 0.015, 0.035, 1.0); });
+     b.box(M.navy, 54.3, 55, 16.9, 16.96, 0.3, 1.3).box(M.oak, 54.3, 55, 16.96, 17, 0.035, 1.35);
++    // 入口から入って左手のテーブル（下側）にも小さなお菓子：ふたつきのガラス瓶と、木の盆に個包装（ご担当者の説明による）
++    { const X = 56.75, Z = 18.75; b.box(M.woodL, X - 0.22, X + 0.05, Z - 0.15, Z + 0.15, 1.09, 1.11);
++      for (let i = 0; i < 6; i++) b.box([M.orange, M.cupRed, M.yellow, M.white, M.green, M.kraft][i], X - 0.19 + (i % 3) * 0.08, X - 0.13 + (i % 3) * 0.08, Z - 0.12 + Math.floor(i / 3) * 0.13, Z - 0.03 + Math.floor(i / 3) * 0.13, 1.11, 1.14);
++      for (const [dx, dz, m] of [[0.15, -0.12, M.kraft], [0.17, 0.08, M.orange], [0.02, 0.22, M.cupRed]]) b.cyl(m, X + dx, Z + dz, 0.055, 1.09, 1.2).cyl(M.glass, X + dx, Z + dz, 0.06, 1.09, 1.26).cyl(M.woodD, X + dx, Z + dz, 0.062, 1.26, 1.29); }
+     b.box(M.glass, 47.4, 60.2, 24.86, 24.94, 0.05, 3).box(M.dark, 47.4, 60.2, 24.84, 24.96, 2.2, 2.3); for (const X of [47.5, 50.7, 53, 55.2, 57.4, 60.1]) b.box(M.dark, X - 0.04, X + 0.04, 24.83, 24.97, 0.05, 3);
+-    // ===== カラオケルーム A・B・C（予約制の個室 3 室）：木目の壁、両側のソファ、黒い天板の長いテーブル、奥の壁に大きな画面（公式サイトの写真による。広さは仮） =====
+-    { const xs = [40.6, 42.8, 45, 47.2];
+-      walls(b, M.wall, [[40.6, 47.2, 16.4, 22.6]], 0.05, 1.15, [0, 1, 2].map((k) => [xs[k] + 1.1, 16.4, 0.8]), 0.18);
++    // ===== カラオケルーム A・B・C（予約制の個室 3 室）：A はいす席、B・C は座布団を敷いた畳の和室で、テーブルの下は足を下ろせる掘りごたつ（ご担当者の説明による）。
++    //       どの部屋も木目の壁、奥の壁に大きな画面。廊下側に A・B・C の札 =====
++    { const xs = [40.6, 42.8, 45, 47.2], TY = 0.42;
++      walls(b, M.wall, [[40.6, 47.2, 16.4, 22.6]], 0.05, 1.15, [0, 1, 2].map((k) => [xs[k] + 1.1, 16.4, 0.5]), 0.18);
+       for (const X of [42.8, 45]) b.box(M.wall, X - 0.07, X + 0.07, 16.5, 22.5, 0.05, 1.15);
+-      tb.box(T.roomCarpet, 40.6, 47.2, 16.4, 22.6, 0.001, 0.05);
+-      [M.red, M.navy, M.barWood].forEach((sm, k) => { const a = xs[k] + 0.1, c = xs[k + 1] - 0.1, m = (a + c) / 2;
+-        tb.box(T.warmWood, a, a + 0.04, 16.6, 22.4, 0.05, 1.15).box(T.warmWood, c - 0.04, c, 16.6, 22.4, 0.05, 1.15).box(T.warmWood, a, c, 22.36, 22.42, 0.05, 2.4);
+-        b.box(M.black, a + 0.3, c - 0.3, 22.28, 22.36, 1.0, 1.9).box(M.screen, a + 0.37, c - 0.37, 22.26, 22.28, 1.06, 1.84);
+-        sofa(b, a + 0.04, a + 0.62, 17.7, 21.9, sm, 'w'); sofa(b, c - 0.62, c - 0.04, 17.7, 21.9, sm, 'e');
+-        b.box(M.black, m - 0.2, m + 0.2, 18.4, 21.1, 0.05, 0.62).soft(M.dark, m - 0.26, m + 0.26, 18.35, 21.15, 0.62, 0.66, 0.018).glow(m, 1.45, 22.1, 1.7, '#7fb2ff');
+-        b.box(M.white, m - 0.12, m + 0.12, 19.2, 19.55, 0.66, 0.69).box(M.screen, m - 0.1, m + 0.1, 19.24, 19.51, 0.69, 0.692);
+-        for (const Z of [20.1, 20.35]) b.cyl(M.chrome, m, Z, 0.035, 0.66, 0.9);
+-        b.box(M.dark, c - 0.3, c - 0.08, 21.95, 22.25, 1.9, 2.3).box(M.dark, a + 0.08, a + 0.3, 21.95, 22.25, 1.9, 2.3); }); }
++      tb.box(T.roomCarpet, 40.6, 42.8, 16.4, 22.6, 0.001, 0.05).box(T.slate, 42.8, 47.2, 16.4, 17.4, 0.001, 0.05);
++      ['A', 'B', 'C'].forEach((lab, k) => { const a = xs[k] + 0.1, c = xs[k + 1] - 0.1, m = (a + c) / 2, wa = k > 0, sm = [M.red, M.navy, M.teal][k];
++        sign(b.g, xs[k] + 1.1, 16.27, 2.12, 2.42, 0.3, '-z', (cc, w, h) => { cc.fillStyle = '#2b1d16'; cc.fillRect(0, 0, w, h); cc.strokeStyle = '#b89a5e'; cc.lineWidth = 3; cc.strokeRect(4, 4, w - 8, h - 8); cc.fillStyle = '#f3e6c8'; cc.font = '600 ' + Math.round(h * 0.62) + 'px Georgia,serif'; cc.textAlign = 'center'; cc.textBaseline = 'middle'; cc.fillText(lab, w / 2, h * 0.54); }, 128, { name: 'karaoke_sign' });
++        tb.box(T.warmWood, a, a + 0.04, 16.6, 22.4, 0.05, 2.5).box(T.warmWood, c - 0.04, c, 16.6, 22.4, 0.05, 2.5).box(T.warmWood, a, c, 22.36, 22.42, 0.05, 2.5);
++        const sy = wa ? 1.2 : 1.0, tY = wa ? 0.78 : 0.72;
++        b.box(M.black, a + 0.3, c - 0.3, 22.28, 22.36, sy, sy + 0.9).box(M.screen, a + 0.37, c - 0.37, 22.26, 22.28, sy + 0.06, sy + 0.84).glow(m, sy + 0.45, 22.1, 1.7, '#7fb2ff').glow(m, 2.5, 19.6, 1.5, '#ffd9a8');
++        b.box(M.dark, c - 0.3, c - 0.08, 21.95, 22.25, 2.0, 2.4).box(M.dark, a + 0.08, a + 0.3, 21.95, 22.25, 2.0, 2.4);
++        if (!wa) {
++          // A：いす席。黒い天板の長いテーブルを西の壁ぎわに寄せ、壁側に 4 脚・奥の東側に 2 脚。入口から東側を奥まで歩いて席に着ける
++          const t0 = a + 0.6, t1 = a + 1.14;
++          b.box(M.black, t0 + 0.08, t1 - 0.08, 18.3, 21.6, 0.05, 0.68).soft(M.dark, t0, t1, 18.2, 21.7, 0.68, 0.72, 0.018);
++          for (const [X, Z, sd] of [[a + 0.3, 18.55, -1], [a + 0.3, 19.45, -1], [a + 0.3, 20.35, -1], [a + 0.3, 21.25, -1], [t1 + 0.3, 20.45, 1], [t1 + 0.3, 21.3, 1]]) {
++            b.cls((cl) => cl.box(sm, X - 0.22, X + 0.22, Z - 0.22, Z + 0.22, 0.05, 0.46).box(sm, sd > 0 ? X + 0.16 : X - 0.22, sd > 0 ? X + 0.22 : X - 0.16, Z - 0.22, Z + 0.22, 0.46, 0.88));
++            b.sty((S) => chairS(S, X, Z, 0.22, sd, 0, sm, { top: 0.88, leg: M.black, pad: sm })); }
++        } else {
++          // B・C：畳の小上がり（高さ 0.42 m）、真ん中に掘りごたつ（深さ 0.37 m）。入口に沓脱ぎ石、上がり框は磨いた濃い木
++          const W0 = m - 0.42, W1 = m + 0.42, F0 = 17.4, F1 = 22.34, K0 = 18.05, K1 = 21.45;
++          const plat = (x0, x1, z0, z1) => { b.box(M.woodD, x0, x1, z0, z1, 0.05, TY - 0.03); tb.box(T.tatami, x0, x1, z0, z1, TY - 0.03, TY); };
++          plat(a + 0.04, W0, F0, F1); plat(W1, c - 0.04, F0, F1); plat(W0, W1, F0, K0); plat(W0, W1, K1, F1);
++          b.box(M.barWood, a + 0.04, c - 0.04, F0 - 0.06, F0, 0.05, TY + 0.006);
++          b.soft(M.stone, m - 0.34, m + 0.34, 16.98, F0 - 0.08, 0.05, 0.24, 0.03);
++          b.box(M.barWood, W0, W1, K0, K1, 0.05, 0.065);
++          for (const [i, j] of [[W0 + 0.08, K0 + 0.08], [W1 - 0.08, K0 + 0.08], [W0 + 0.08, K1 - 0.08], [W1 - 0.08, K1 - 0.08]]) b.box(M.barWood, i - 0.035, i + 0.035, j - 0.035, j + 0.035, 0.065, 0.74);
++          b.soft(M.barWood, W0 - 0.06, W1 + 0.06, K0 - 0.05, K1 + 0.05, 0.74, 0.78, 0.015);
++          // 座布団と座椅子（背もたれ）を両側に 3 つずつ
++          for (const Z of [18.6, 19.75, 20.9]) for (const sd of [-1, 1]) { const X = m + sd * 0.66, bk = m + sd * 0.92;
++            b.soft(sm, X - 0.24, X + 0.24, Z - 0.25, Z + 0.25, TY, TY + 0.075, 0.035);
++            b.box(M.barWood, Math.min(bk, bk + sd * 0.05), Math.max(bk, bk + sd * 0.05), Z - 0.22, Z + 0.22, TY, TY + 0.46).soft(sm, Math.min(bk, bk - sd * 0.04), Math.max(bk, bk - sd * 0.04), Z - 0.19, Z + 0.19, TY + 0.1, TY + 0.42, 0.02); }
++        }
++        const tm = wa ? m : a + 0.87;
++        b.box(M.white, tm - 0.12, tm + 0.12, 19.2, 19.55, tY, tY + 0.03).box(M.screen, tm - 0.1, tm + 0.1, 19.24, 19.51, tY + 0.03, tY + 0.032);
++        for (const Z of [20.1, 20.35]) b.cyl(M.chrome, tm, Z, 0.035, tY, tY + 0.24);
++        b.cyl(M.glass, tm - 0.1, 18.8, 0.04, tY, tY + 0.12).cyl(M.glass, tm + 0.1, 20.8, 0.04, tY, tY + 0.12); }); }
+ 
+     // ===== メインロビー：ホールより 2 段低い掘り込み。紺がかった青灰色のカーペット、黒に近い編み目の土台と肘に青灰色のクッション、ところどころにオレンジとサーモンの小さなクッション。
+     //       海側は 2 層分の全面ガラス（黒い細い枠）、サーモン色の角柱、窓ぎわに白い暖炉、台の上に黒い松明形の照明（公式サイトの写真による） =====
+@@ -893,15 +972,23 @@
+     [71.6, 75, 78.4].forEach((X) => cube(X, 17.95));
+     couch(70.6, 72.4, 18.75, 19.6, 's'); couch(77.6, 79.4, 18.75, 19.6, 's'); couch(73.4, 74.2, 18.4, 19.2); couch(75.8, 76.6, 18.4, 19.2);   // 横向きのソファは海を向く
+     b.box(M.peach, 74.6, 75.6, 20.3, 21.3, PY, 4.3);                                           // 中央のサーモン色の角柱
+-    couch(74.3, 75.9, 21.32, 22.1); couch(74, 76.2, 22.1, 22.95, 's'); both(null, () => { bC.cyl(M.oak, 75.1, 23.75, 0.24, PY, PY + 0.45); bS.cyl(MS.wickerD, 75.1, 23.75, 0.2, PY, PY + 0.05).cyl(MS.oak, 75.1, 23.75, 0.24, PY + 0.04, PY + 0.45); });
++    couch(74.3, 75.9, 21.32, 22.1); couch(74, 76.2, 22.1, 22.95, 's'); both(null, () => { bC.cyl(M.oak, 75.1, 23.42, 0.24, PY, PY + 0.45); bS.cyl(MS.wickerD, 75.1, 23.42, 0.2, PY, PY + 0.05).cyl(MS.oak, 75.1, 23.42, 0.24, PY + 0.04, PY + 0.45); });
+     couch(72.85, 74.55, 20.4, 21.2); couch(76, 77.6, 20.35, 21.2, 's'); cube(78.3, 20.8, 0.38); couch(79, 79.85, 20.1, 21.5, 'e');
+-    couch(76.9, 80.7, 22.55, 23.4, 's'); both(null, () => { bC.box(M.rattan, 77.9, 79.7, 23.72, 24.32, PY + 0.015, PY + 0.4); tbC.box(T.marble, 77.85, 79.75, 23.67, 24.37, PY + 0.4, PY + 0.44); if (sbS) lowTableS(77.9, 79.7, 23.72, 24.32, PY + 0.4); });   // 窓に向いたソファと低いテーブル
++    couch(76.45, 78.3, 22.55, 23.4, 's'); both(null, () => { bC.box(M.rattan, 76.6, 78.15, 23.72, 24.32, PY + 0.015, PY + 0.4); tbC.box(T.marble, 76.55, 78.2, 23.67, 24.37, PY + 0.4, PY + 0.44); if (sbS) lowTableS(76.6, 78.15, 23.72, 24.32, PY + 0.4); });   // 窓に向いたソファと低いテーブル
+     couch(68.3, 69.15, 19.2, 21.6, 'w'); cube(69.95, 20.4, 0.38); couch(70.6, 71.6, 20.25, 21.1, 's'); couch(69.4, 71.8, 21.9, 22.7);   // 柱の両わきのソファも海を向き、縦向きのソファは中央を向く
+     // 海側：ガラスの間の白い壁に額、その前に暖炉の飾りと植木
+-    b.box(M.white, 69.5, 71.3, 24.38, 24.56, PY, 2.7).box(M.white, 69.85, 70.95, 24, 24.38, PY, PY + 1).box(M.glowO, 70.1, 70.7, 23.97, 24, PY + 0.15, PY + 0.7).box(M.white, 69.78, 71.02, 23.94, 24.38, PY + 1, PY + 1.06).glow(70.4, PY + 0.45, 23.85, 1.3, '#ff9a4a');
+-    b.box(M.brass, 70, 70.8, 24.33, 24.38, 1.1, 2.2).box(M.cream, 70.07, 70.73, 24.31, 24.33, 1.17, 2.13);
+-    for (const X of [69.3, 71.55]) both(null, () => { bC.cyl(M.dark, X, 24.05, 0.3, PY, PY + 0.55).sph(M.leaf, X, 24.05, PY + 1.15, 0.5, 0.7, 0.45); b.sph(M.lamp, X + 0.2, 23.8, PY + 1.3, 0.05).sph(M.lamp, X - 0.25, 23.95, PY + 0.95, 0.05);
+-      if (flS) flS.plant(X, 24.05, PY, 1, { pot: '#33353d', potR: 0.3, potH: 0.6, leaves: 34, leaf: '#4f9a5c' }); });
++    // 海側の正面のまん中（ご担当者の説明による）：石積みの暖炉と、2 層の吹き抜けをまっすぐ上がる長方形の石の煙突。左右に小さな植木
++    { const FX = 75.1;
++      tb.box(T.ledge, FX - 1.0, FX + 1.0, 23.95, 24.84, PY, PY + 0.42).box(T.ledge, FX - 0.78, FX + 0.78, 24.2, 24.84, PY + 0.42, 7.98);
++      b.box(M.black, FX - 0.52, FX + 0.52, 24.13, 24.2, PY + 0.42, PY + 1.1).box(M.lava, FX - 0.45, FX + 0.45, 24.2, 24.7, PY + 0.42, PY + 1.03)
++        .box(M.flame, FX - 0.28, FX + 0.28, 24.42, 24.5, PY + 0.47, PY + 0.74).box(M.black, FX - 0.36, FX + 0.36, 24.36, 24.56, PY + 0.42, PY + 0.47).glow(FX, PY + 0.66, 23.95, 1.8, '#ff9a4a');
++      b.box(M.woodD, FX - 0.98, FX + 0.98, 23.98, 24.28, PY + 1.22, PY + 1.3);
++      for (const X of [FX - 1.42, FX + 1.42]) both(null, () => { bC.cyl(M.dark, X, 24.3, 0.19, PY, PY + 0.34).sph(M.leaf, X, 24.3, PY + 0.66, 0.28, 0.38, 0.26);
++        if (flS) flS.plant(X, 24.3, PY, 0.6, { pot: '#33353d', potR: 0.19, potH: 0.34, leaves: 24, leaf: '#4f9a5c' }); }); }
++    couch(69.6, 72.3, 23.3, 24.1, 's');                                                                  // 窓ぎわ（東）：海を向く
++    // 右上（西の端の海側）：迎賓の小部屋（西館）へ上がる段（手すりつき）
++    b.box(M.carpetC, 81.05, 81.4, 22.3, 23.9, PY, PY / 2);
++    b.box(M.chrome, 81.33, 81.37, 22.26, 22.3, 0, 0.85).box(M.chrome, 80.63, 80.67, 22.26, 22.3, PY, 0.42).box(M.chrome, 80.98, 81.37, 22.26, 22.3, 0.81, 0.85).box(M.chrome, 80.63, 81.02, 22.26, 22.3, 0.38, 0.42).box(M.chrome, 80.98, 81.02, 22.26, 22.3, 0.38, 0.85);
+     // テラスへ出る口の 1 枠は、ガラスと足もとの枠を別のまとまりにして、地図のときだけ見せる（探索モードでは、そこに自動ドアが付く：walkworld.js）。継ぎ目は方立ての中に隠れる。書き出しでは分けない
+     const gX = BUILD_OPT.stylized ? new THREE.Group() : null, bx = gX ? new Batch(gX, { norec: true }) : null, [e0, e1] = LOBBY_EXIT;
+     if (gX) { gX.name = 'lobby_exit_glass'; gX.userData.mapOnly = true; b.g.add(gX); b.box(M.glass, 61.5, e0, 24.86, 24.94, 0.05, 4.3).box(M.glass, e1, 81.8, 24.86, 24.94, 0.05, 4.3); bx.box(M.glass, e0, e1, 24.86, 24.94, 0.05, 4.3); }
+@@ -915,6 +1002,21 @@
+     // 東館 1F の裏方は外壁までひとかたまり（窓ぎわを一周するだけの行き止まりの通路をつくらない）。扉はエレベーター前の広間に向ける
+     boh(b, tb, 2.15, 26.5, 0.15, 27.85, 1.1, [26.5, 13.6]);
+     plant(b, 38.6, 26.6); plant(b, 28.8, 21);
++    // エレベーターと喫煙所の間の丸いソファ（一体式。外向きにぐるりと座る。まん中の背もたれの上に植栽）（ご担当者の説明による）
++    { const X = 34.2, Z = 20.8; b.begin('sofa');
++      try { b.rcyl(M.wicker, X, Z, 0.94, 0.05, 0.14, 0.02).rcyl(M.navy, X, Z, 1.05, 0.14, 0.45, 0.08).rcyl(M.navy, X, Z, 0.52, 0.45, 0.93, 0.07).rcyl(M.woodD, X, Z, 0.44, 0.93, 0.98, 0.015);
++        for (let k = 0; k < 6; k++) { const a = (k / 6) * Math.PI * 2 + 0.5; b.sph(k % 2 ? M.orange : M.cream, X + Math.cos(a) * 0.62, Z + Math.sin(a) * 0.62, 0.6, 0.16, 0.14, 0.16); } } finally { b.end(); }
++      b.cls((c) => c.sph(M.leaf, X, Z, 1.3, 0.32, 0.38, 0.32)); b.sty(({ fl }) => fl.plant(X, Z, 0.98, 0.55, { pot: '#3b2a20', leaves: 22, leaf: '#58a063' })); }
++    // ===== 迎賓の小部屋（西館 1F の海側、ロビーの右上から上がった所。ご担当者の説明による）：海側の窓ぎわに迎賓の飲み物とお菓子の台、
++    //       小さな丸いテーブルとスツール。外のテラスへ出る自動ドア（西館の東の壁） =====
++    { tb.box(T.plank, 81.4, 88.2, 26.75, 29.85, 0.001, 0.03);
++      b.soft(M.oak, 83.0, 87.8, 29.15, 29.75, 0.05, 0.92, 0.02).box(M.woodD, 83.0, 87.8, 29.7, 29.8, 0.92, 2.3).box(M.oak, 83.0, 87.8, 29.25, 29.7, 1.45, 1.5);
++      for (const X of [83.5, 84.1]) b.cyl(M.chrome, X, 29.45, 0.13, 0.92, 1.36).cyl(M.black, X, 29.45, 0.135, 1.36, 1.42).box(M.black, X - 0.03, X + 0.03, 29.15, 29.3, 1.0, 1.06);   // 冷たいお茶とジュースのディスペンサー
++      for (let i = 0; i < 8; i++) b.cyl(M.glass, 84.6 + (i % 4) * 0.13, 29.3 + Math.floor(i / 4) * 0.14, 0.035, 0.92, 1.03);
++      for (let i = 0; i < 3; i++) { const X = 85.5 + i * 0.7; b.cyl(M.white, X, 29.45, 0.2, 0.92, 0.95).cyl(M.glass, X, 29.45, 0.17, 0.95, 1.12); for (let k = 0; k < 5; k++) b.sph(M.food[(i * 2 + k) % 8], X - 0.08 + (k % 3) * 0.08, 29.42 + Math.floor(k / 3) * 0.08, 0.98, 0.035); }
++      sign(b.g, 85.4, 29.69, 1.65, 1.95, 1.6, '-z', (c, w, h) => { c.fillStyle = '#f5efe3'; c.fillRect(0, 0, w, h); c.fillStyle = '#7a5a36'; c.font = '600 ' + Math.round(h * 0.46) + 'px "Noto Serif CJK JP","Noto Sans JP",serif'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText('ウェルカムドリンク  Welcome', w / 2, h * 0.55); }, 256, { name: 'welcome_sign' });
++      for (const [X, Z] of [[84.4, 27.9], [86.6, 27.8]]) { table(b, X, Z, 0.36, M.oak); for (const a of [0.4, 2.5, 4.4]) { const sx = X + Math.cos(a) * 0.62, sz = Z + Math.sin(a) * 0.62; b.cyl(M.woodD, sx, sz, 0.17, 0.05, 0.42).cyl(M.cream, sx, sz, 0.18, 0.42, 0.47); } }
++      plant(b, 82.6, 29.3, 0.8); }
+     // 西館 1F：自動販売機・お手洗い
+     vending(b, 114, 19.9, M.vendB); vending(b, 115.4, 19.9, M.vendG); b.box(M.stone, 112.6, 113.2, 19.6, 20.3, 0.05, 0.9);
+     stalls(b, [94.8, 100.2, 21.8, 27.4]);
+@@ -1532,16 +1634,16 @@
+   if (b.dual && l.id >= 3 && l.id <= 8) b.S.sb.loBelow = 1;   // 客室階：家具の数が多いので、角の丸い箱はすべて分割の少ない形（108 面）で描く
+     // 1F はメインロビーの掘り込みの分だけ床をあける
+     for (const r of slabRects(l)) { const ex = l.id === 1 && r !== E && r !== W ? 0 : 0.12; tb.box(T.slabTile, r[0], r[1], r[2], r[3], -0.3, 0); b.box(M.edge, r[0] - ex, r[1] + ex, r[2] - ex, r[3] + ex, -0.42, -0.3); }
+-    const gaps = l.id === 1 ? [[67.2, 0, 3.2], [71.9, 25, 1.6], [28.4, 28, 1.3], [34.4, 28, 1], [60, 25, 1.4]] : [];
++    const gaps = l.id === 1 ? [[67.2, 0, 3.2], [79.31, 25, 1.6], [28.4, 28, 1.3], [60, 25, 1.4], [82, 27.4, 1.6]] : [];
+     // 2F の吹き抜けのまわりに立つ外壁色の壁は、地図のときだけ見せる（探索モードでは金とガラスの手すりだけにして、階段から 2F へ上がれるように）。書き出しでは分けない
+     let ring = null;
+     if (l.id === 2 && BUILD_OPT.stylized) { const gR = new THREE.Group(); gR.name = 'lv2_atrium_wall'; gR.userData.mapOnly = true; l.g.add(gR); ring = new Batch(gR, { norec: true }); }
+     const onHole = (s) => (s.ax === 'x' ? (Math.abs(s.c - HOLE[2]) < 0.01 || Math.abs(s.c - HOLE[3]) < 0.01) && s.a >= HOLE[0] - 0.01 && s.b <= HOLE[1] + 0.01 : (Math.abs(s.c - HOLE[0]) < 0.01 || Math.abs(s.c - HOLE[1]) < 0.01) && s.a >= HOLE[2] - 0.01 && s.b <= HOLE[3] + 0.01);
+     walls(b, M.ext, l.rects, 0, 1.3, gaps, 0.3, ring ? { test: onHole, batch: ring } : null);
+     if (ring) ring.flush();
+-    if (l.id === 2) { walls(b, M.gold, [HOLE], 0.05, 1, [[65.5, 23.6, 1]], 0.07); walls(b, M.glass, [HOLE], 0.05, 0.95, [[65.5, 23.6, 1]], 0.04); }
++    if (l.id === 2) { walls(b, M.gold, [HOLE], 0.05, 1, [[64.4, 16.4, 1.2]], 0.07); walls(b, M.glass, [HOLE], 0.05, 0.95, [[64.4, 16.4, 1.2]], 0.04); }
+     // 階段を上がった先の東は、吹き抜けと外壁にはさまれた幅 1.2 m の行き止まり。手すりで閉じて、通れる道を西（中央館の廊下）だけにする
+-    if (l.id === 2) { b.box(M.gold, 66.55, 66.62, HOLE[3], 24.85, 0.05, 1.0); b.box(M.glass, 66.565, 66.605, HOLE[3], 24.85, 0.05, 0.95); }
++    if (l.id === 2) for (const X of [HOLE[0] + 0.03, HOLE[1] - 0.03]) { b.box(M.gold, X - 0.035, X + 0.035, HOLE[3], 24.85, 0.05, 1.0); b.box(M.glass, X - 0.02, X + 0.02, HOLE[3], 24.85, 0.05, 0.95); }   // 吹き抜けと海側のガラスの間の細い床：両端を手すりで閉じる（階段は吹き抜けの南の縁に着く）
+     for (const r of ROOMS.filter((q) => q.lvl === l.id && !q.out)) {
+       if (!r.noFloor) b.box(M.cat[r.cat] || M.cat.service, r.rect[0], r.rect[1], r.rect[2], r.rect[3], 0, 0.05);
+       if (!r.open) {
+@@ -1568,25 +1670,45 @@
+ export function buildLevels(scene, lazy) {
+   for (const l of LV) { if (!lazy) buildLevelContent(l); scene.add(l.g); }
+   // ロビーの階段（1F → 2F）。階を離して表示するときは、段の高さを伸ばしてつなぐ。
+-  const st = new THREE.Group(), sb = new Batch(st), n = 20;   // 玄関のほぼ正面の奥。黒い踏み板で海側へ上がる。東側は青い壁、ロビー側は白い腰壁
+-  for (let i = 0; i < n; i++) { const Z = 16.5 + i * (7 / n); sb.box(M.black, 64.7, 66.3, Z, Z + 7 / n + 0.02, 0, ((i + 1) / n) * 4.4); }
+-  for (let i = 0; i < n; i += 4) { const Z = 16.5 + i * (7 / n); sb.box(M.paintBlue, 64.4, 64.7, Z, Z + 4 * (7 / n), 0, ((i + 4) / n) * 4.4 + 1.1); sb.box(M.white, 66.3, 66.45, Z, Z + 4 * (7 / n), 0, ((i + 4) / n) * 4.4 + 0.9); }
++  // ロビーの折り返し階段（ご担当者の説明による）：海側へ 1 段目を上がり、踊り場で折り返して玄関側へ 2 段目を上がる（2F の吹き抜けの南の縁に着く）。
++  // 黒い踏み板。東側は青い壁（案内図）、2 つの段の間と、ロビー側・踊り場の海側は白い腰壁
++  const st = new THREE.Group(), sb = new Batch(st), R = 4.4 / 26, TR = 0.26, ZL = LOBBY_ST.zl, [A0, A1] = LOBBY_ST.a, [B0, B1] = LOBBY_ST.b;
++  for (let k = 0; k < 12; k++) { const z0 = ZL - TR * (12 - k); sb.box(M.black, A0, A1, z0, z0 + TR + 0.01, 0, (k + 1) * R); sb.box(M.stone, A0, A1, z0 + TR - 0.03, z0 + TR + 0.01, (k + 1) * R - 0.005, (k + 1) * R + 0.004); }
++  sb.box(M.black, B0, A1, ZL, ZL + 1.22, 0, 13 * R);
++  for (let k = 0; k <= 12; k++) { const z1 = ZL - TR * k; sb.box(M.black, B0, B1, z1 - TR - 0.01, z1, 0, (14 + k) * R); if (k < 12) sb.box(M.stone, B0, B1, z1 - TR - 0.01, z1 - TR + 0.02, (14 + k) * R - 0.005, (14 + k) * R + 0.004); }
++  for (let k = 0; k < 12; k += 3) { const z0 = ZL - TR * (12 - k), z1 = z0 + TR * 3; sb.box(M.white, A1, A1 + 0.15, z0, z1, 0, (k + 3) * R + 0.9); sb.box(M.white, B1, A0, z0, z1, 0, (26 - k) * R + 0.9); sb.box(M.paintBlue, B0 - 0.2, B0, z0 - (k === 0 ? TR : 0), z1, 0, (26 - k) * R + 1.1); }
++  sb.box(M.white, A1, A1 + 0.15, ZL, ZL + 1.37, 0, 13 * R + 0.9).box(M.white, B0 - 0.2, A1 + 0.15, ZL + 1.22, ZL + 1.37, 0, 13 * R + 0.9).box(M.paintBlue, B0 - 0.2, B0, ZL, ZL + 1.22, 0, 13 * R + 1.1);
++  sign(st, B0 - 0.21, 17.7, 0.95, 2.05, 1.35, '-x', (c, w, h) => { c.fillStyle = '#1f2c4f'; c.fillRect(0, 0, w, h); c.fillStyle = '#fff'; c.font = '700 ' + Math.round(h * 0.09) + 'px "Noto Sans JP","Noto Sans CJK JP",sans-serif'; c.textAlign = 'left'; c.textBaseline = 'top'; c.fillText('館内案内図  Floor Guide', w * 0.06, h * 0.05);
++    const fl = [['9F', '展望大浴場'], ['5〜8F', '客室'], ['3〜4F', '客室'], ['2F', 'HINODE・KAZENAGI・sunahama・HORAI'], ['1F', 'フロント・ロビー・ラウンジ・ショップ']];
++    fl.forEach(([f, t], i) => { const y = h * (0.2 + i * 0.155); c.fillStyle = ['#7fa6d9', '#a9c4e6', '#a9c4e6', '#e8c27a', '#f0a37a'][i]; c.fillRect(w * 0.06, y, w * 0.16, h * 0.12); c.fillStyle = '#1f2c4f'; c.font = '700 ' + Math.round(h * 0.07) + 'px sans-serif'; c.fillText(f, w * 0.08, y + h * 0.025); c.fillStyle = '#fff'; c.font = '400 ' + Math.round(h * 0.06) + 'px "Noto Sans JP","Noto Sans CJK JP",sans-serif'; c.fillText(t, w * 0.26, y + h * 0.03); }); }, 256, { name: 'floor_guide_map' });
+   sb.flush(); lv(1).g.add(st); lv(1).stairs = st;
+   // ダイニングの入口ロビーから 1F への折り返し階段（夕食予約システムの 3D 座席図による）。海側の段を西へ下り、踊り場で折り返して北側の段を東へ下りる。
+   // 1F の中に置き、階を離して表示するときはロビーの階段と同じく段の高さを伸ばして 2F の床（吹き抜け WELL2）につなぐ。
+   {
+     const st2 = new THREE.Group(), s2 = new Batch(st2), H = 4.4, R = H / 18, RUN = 0.28, X0 = WELL2[0], Z0 = WELL2[2], Z1 = WELL2[3];
+-    const FW = (Z1 - Z0) / 2 - 0.05, LX0 = X0 + RUN * 8, LX1 = LX0 + 1.4, ZM = (Z0 + Z1) / 2;
++    // 1 段目は吹き抜けの西の端を海側へ上がり、角の踊り場で 90 度左（東）へ曲がって、海側の 2 段目で 2F（ダイニングの入口ロビー）へ（ご担当者の説明による）。
++    // 2 段目の下（1F）は喫煙所。吹き抜けの壁は水色
++    const FW = (Z1 - Z0) / 2 - 0.05, LX0 = X0 + RUN * 8, LX1 = LX0 + 1.18, ZM = (Z0 + Z1) / 2, ZU = Z1 - FW, ZA = ZU - RUN * 8;
+     for (let i = 0; i < 8; i++) {
+-      const tu = H - R * (i + 1), xu = X0 + RUN * i, tl = H / 2 - R * (i + 1), xl = LX0 - RUN * (i + 1), under = H / 2 - R * (8 - i);
+-      s2.box(M.oak, xu, xu + RUN, Z1 - FW, Z1, H / 2 - 0.2, tu).box(M.black, xu, xu + 0.045, Z1 - FW + 0.03, Z1 - 0.03, tu, tu + 0.01);   // 上の段（海側）と段鼻の黒い滑り止め
+-      s2.box(M.oak, xl, xl + RUN, Z0, Z0 + FW, 0, tl).box(M.black, xl + RUN - 0.045, xl + RUN, Z0 + 0.03, Z0 + FW - 0.03, tl, tl + 0.01);   // 下の段（北側）
+-      s2.box(M.glass, xu, xu + RUN, ZM - 0.01, ZM + 0.01, under, tu + 0.95).box(M.chrome, xu, xu + RUN, ZM - 0.03, ZM + 0.03, tu + 0.95, tu + 0.99);   // 2 つの段の間のガラスの手すりとステンレスの笠木
++      const tu = H - R * (i + 1), xu = X0 + RUN * i;
++      s2.box(M.oak, xu, xu + RUN, ZU, Z1, tu - 0.35, tu).box(M.black, xu, xu + 0.045, ZU + 0.03, Z1 - 0.03, tu, tu + 0.01);   // 2 段目（海側・東へ上がる）：下は喫煙所の天井
++      s2.box(M.glass, xu, xu + RUN, ZU - 0.01, ZU + 0.01, tu, tu + 0.95).box(M.chrome, xu, xu + RUN, ZU - 0.03, ZU + 0.03, tu + 0.95, tu + 0.99);   // 2 段目の吹き抜け側のガラスの手すり
++      const z0 = ZA + RUN * i, tl = R * (i + 1);
++      s2.box(M.oak, LX0, LX1, z0, z0 + RUN, 0, tl).box(M.black, LX0 + 0.03, LX1 - 0.03, z0 + RUN - 0.045, z0 + RUN, tl, tl + 0.01);   // 1 段目（西の端・海側へ上がる）
++      s2.box(M.glass, LX0 - 0.01, LX0 + 0.01, z0, z0 + RUN, tl, tl + 0.95).box(M.chrome, LX0 - 0.03, LX0 + 0.03, z0, z0 + RUN, tl + 0.95, tl + 0.99);   // 1 段目の東側のガラスの手すり
+     }
+-    s2.box(M.oak, LX0, LX1, Z0, Z1, H / 2 - 0.2, H / 2).box(M.wall, X0, LX1, Z1 - FW, Z1, 0, H / 2 - 0.2).box(M.wall, LX0, LX1, Z0, Z1 - FW, 0, H / 2 - 0.2);   // 踊り場と土台
+-    s2.box(M.wellBlue, LX1, LX1 + 0.15, Z0 - 0.15, Z1 + 0.15, 0, H).box(M.wellBlue, X0, LX1 + 0.15, Z0 - 0.15, Z0, 0, H).box(M.seaPlaster, X0, LX1 + 0.15, Z1, Z1 + 0.15, 0, H);   // 吹き抜けの壁
+-    s2.box(M.white, LX1 - 1.3, LX1 - 0.2, Z1 - 0.02, Z1, H / 2 + 0.14, H / 2 + 1.1).box(M.glass, LX1 - 1.24, LX1 - 0.26, Z1 - 0.03, Z1 - 0.02, H / 2 + 0.2, H / 2 + 1.04);   // 踊り場の高さの明かり取りの窓
+-    s2.box(M.brownW, X0 - 0.6, X0, Z0, Z0 + FW, 0, 0.02);   // 下の段の先（1F）の茶色のカーペット
++    s2.box(M.oak, LX0, LX1, ZU, Z1, 0, H / 2);   // 角の踊り場（下は詰めた土台）
++    s2.box(M.wellBlue, LX1, LX1 + 0.15, ZA - 0.15, Z1 + 0.15, 0, H).box(M.wellBlue, X0, LX1 + 0.15, Z0 - 0.15, Z0, 3.7, H).box(M.wellBlue, X0, LX1 + 0.15, Z1, Z1 + 0.15, 0, H);   // 吹き抜けの壁（水色）。玄関側は 2F の床の縁だけ（1F は通れる）
++    s2.box(M.white, LX1 - 1.1, LX1 - 0.1, Z1 - 0.02, Z1, H / 2 + 0.14, H / 2 + 1.1).box(M.glass, LX1 - 1.04, LX1 - 0.16, Z1 - 0.03, Z1 - 0.02, H / 2 + 0.2, H / 2 + 1.04);   // 踊り場の高さの明かり取りの窓
++    s2.box(M.brownW, LX0, LX1, ZA - 0.6, ZA, 0, 0.02);   // 1 段目の上り口（1F）の茶色のカーペット
++    // 2 段目の下の喫煙所：ガラスの間仕切り（西の上り口側に扉）、灰皿、排煙機、ベンチ
++    { const gx0 = X0 + 0.02, gx1 = LX0 - 0.05, gz0 = Z0 + 0.05, gz1 = Z1 - 0.02, top = 2.0, d0 = 36.15, d1 = 37.05;
++      s2.box(M.cat.neutral, gx0, gx1, gz0, gz1, 0.02, 0.04).box(M.glass, gx0 - 0.02, gx0 + 0.02, gz0, gz1, 0.04, top).box(M.glass, gx1 - 0.02, gx1 + 0.02, gz0, gz1, 0.04, top)
++        .box(M.glass, gx0, d0, gz0 - 0.02, gz0 + 0.02, 0.04, top).box(M.glass, d1, gx1, gz0 - 0.02, gz0 + 0.02, 0.04, top).box(M.dark, d0, d1, gz0 - 0.03, gz0 + 0.03, top - 0.1, top)
++        .box(M.white, gx0, gx1, gz0, gz1, top, top + 0.06);
++      s2.cyl(M.grey, gx0 + 0.45, gz1 - 0.4, 0.2, 0.04, 0.9).cyl(M.chrome, gx0 + 0.45, gz1 - 0.4, 0.22, 0.88, 0.92).box(M.white, gx0 + 1.0, gx0 + 1.6, gz1 - 0.3, gz1 - 0.02, 0.04, 1.8).box(M.dark, gx0 + 1.05, gx0 + 1.55, gz1 - 0.31, gz1 - 0.3, 1.2, 1.6)
++        .box(M.woodD, gx0 + 0.1, gx0 + 0.5, gz0 + 0.15, gz0 + 1.2, 0.04, 0.44);
++      s2.box(M.smokeSign, d1 + 0.1, d1 + 0.5, gz0 - 0.03, gz0 - 0.02, 1.5, 1.9); }
+     s2.flush(); lv(1).g.add(st2); lv(1).stairs2 = st2;
+   }
+   // 西館：sunahama の下（ロビー側）から 1F への直進階段。2F は東の端から西へ下り、1F の西の端に降りる（手描きの配置図による）。
+@@ -1765,26 +1887,36 @@
+   b.box(M.glass, 44.7, 81.6, 31.1, 31.18, 0.03, 1.1).box(M.black, 44.7, 81.6, 31.08, 31.2, 1.08, 1.14); for (let X = 44.8; X <= 81.6; X += 1.6) b.box(M.black, X - 0.03, X + 0.03, 31.08, 31.2, 0.03, 1.12);
+   for (const [a, c] of [[45.0, 51.6], [52.0, 58.6], [61.6, 70.8]]) { da.box(M.grey, a, c, 30.2, 30.95, 0.03, 0.4); da.cls((q) => q.box(M.awning, a + 0.04, c - 0.04, 30.24, 30.92, 0.4, 0.54).box(M.awning, a + 0.04, c - 0.04, 30.78, 30.95, 0.54, 0.86));
+     da.sty(({ sb }) => { const F = fabricOf(M.awning); sb.box(F, a + 0.04, c - 0.04, 30.24, 30.92, 0.385, 0.545, 0.07).box(F, a + 0.045, c - 0.045, 30.74, 30.95, 0.42, 0.86, 0.075); }); }   // Stylized：座と背は、ベンチの端から端まで 1 枚ずつ（一体式）
+-  // Sunrise Cafe NAGISA の台
+-  b.box(M.woodD, 78.4, 81.2, 25.8, 27, 0.03, 1.05).box(M.white, 78.2, 81.4, 25.6, 27.2, 2.3, 2.42); for (const [i, j] of [[78.4, 25.8], [81.2, 25.8], [78.4, 27], [81.2, 27]]) b.box(M.white, i - 0.06, i + 0.06, j - 0.06, j + 0.06, 1.05, 2.3);
+-  // ===== シーサイドプール（東館の海側）：プールサイドのタイル、白い縁の長方形のプールと丸い子ども用プール、白い柵、赤白青のパラソル（公式サイトの写真による） =====
+-  for (const [x0, x1, z0, z1] of [[20.5, 40, 28.3, 31.1], [20.5, 40, 37.9, 39.2], [20.5, 22.2, 31.1, 37.9], [32.8, 40, 31.1, 37.9]]) tb.box(T.poolDeck, x0, x1, z0, z1, -0.32, 0.03);
+-  tb.box(T.poolTile, 22.2, 32.8, 31.1, 37.9, -0.34, -0.3);
+-  for (const [x0, x1, z0, z1] of [[22.2, 32.8, 31.1, 31.4], [22.2, 32.8, 37.6, 37.9], [22.2, 22.5, 31.4, 37.6], [32.5, 32.8, 31.4, 37.6]]) tb.box(T.poolTile, x0, x1, z0, z1, -0.34, -0.04);
+-  b.box(M.poolWater, 22.5, 32.5, 31.4, 37.6, -0.3, -0.03);
+-  for (const [x0, x1, z0, z1] of [[22.1, 32.9, 31.0, 31.4], [22.1, 32.9, 37.6, 38.0], [22.1, 22.5, 31.4, 37.6], [32.5, 32.9, 31.4, 37.6]]) b.box(M.white, x0, x1, z0, z1, -0.04, 0.06);
+-  for (const X of [23.1, 31.6]) for (const o of [0, 0.5]) b.box(M.chrome, X + o - 0.025, X + o + 0.025, 31.42, 31.47, -0.3, 0.78).box(M.chrome, X + o - 0.025, X + o + 0.025, 31.1, 31.47, 0.74, 0.78).box(M.chrome, X + o - 0.025, X + o + 0.025, 31.08, 31.12, 0.03, 0.78);
+-  b.cyl(M.sky, 36.4, 34.6, 2.05, 0.03, 0.06).cyl(M.poolWater, 36.4, 34.6, 2.05, 0.06, 0.22); ring(b, M.white, 36.4, 34.6, 2.18, 0.26, 0.03, 0.3, 30);
+-  for (let i = 0; i < 5; i++) lounger(da, 23.4 + i * 2, 29.9, M.white, 'z');
+-  for (const [X, Z] of [[25.4, 29.9], [29.4, 29.9], [38.6, 37.9], [21.6, 36.6]]) { b.cyl(M.white, X, Z, 0.05, 0.03, 2.45).cone(T.parasol, X, Z, 1.5, 2.1, 2.75); da.sty(({ b: q, sb }) => { sb.cyl(M.white, X, Z, 0.3, 0.03, 0.12, 0.035); q.sph(M.white, X, Z, 2.79, 0.07); }); }   // Stylized：パラソルの重しと先の玉
+-  for (const [X, Z] of [[38.6, 37.9], [21.6, 36.6]]) { da.rcyl(M.white, X, Z, 0.4, 0.68, 0.72, 0.018); for (const [i, j] of [[0.75, 0], [-0.75, 0], [0, 0.7]]) { da.cls((c) => c.box(M.white, X + i - 0.22, X + i + 0.22, Z + j - 0.22, Z + j + 0.22, 0.03, 0.45).box(M.white, X + i - 0.22, X + i + 0.22, Z + j + (j >= 0 ? 0.16 : -0.22), Z + j + (j >= 0 ? 0.22 : -0.16), 0.45, 0.8));
++  // Sunrise Cafe NAGISA の台：ロビーからテラスへ出る自動ドア（x 78.5〜80.1）の正面をふさがないよう、ドアの東どなりに置く
++  { const x0 = 75.4, x1 = 78.2, z0 = 26.5, z1 = 27.7;
++    b.box(M.woodD, x0, x1, z0, z1, 0.03, 1.05).box(M.white, x0 - 0.2, x1 + 0.2, z0 - 0.2, z1 + 0.2, 2.3, 2.42); for (const [i, j] of [[x0, z0], [x1, z0], [x0, z1], [x1, z1]]) b.box(M.white, i - 0.06, i + 0.06, j - 0.06, j + 0.06, 1.05, 2.3); }
++  // ===== シーサイドプール（東館の海側）：1F から海側へ出ると、まず右手に丸い子ども用プール（縁の低い浅いプール）、その先に大人用の長方形のプール（ご担当者の説明による）。
++  //       プールサイドのタイル、白い縁、白い柵、赤白青のパラソル（公式サイトの写真による） =====
++  { const A = [22.9, 36.3, 33.5, 37.6], CP = 0.3, KX = 31.9, KZ = 30.65, KR = 1.3;   // 大人用の水面・縁の幅・子ども用の中心と半径
++    const D = [A[0] - CP, A[1] + CP, A[2] - CP, A[3] + CP];
++    for (const [x0, x1, z0, z1] of [[20.5, 40, 28.3, D[2]], [20.5, 40, D[3], 39.2], [20.5, D[0], D[2], D[3]], [D[1], 40, D[2], D[3]]]) tb.box(T.poolDeck, x0, x1, z0, z1, -0.32, 0.03);
++    tb.box(T.poolTile, D[0] + 0.1, D[1] - 0.1, D[2] + 0.1, D[3] - 0.1, -0.34, -0.3);
++    for (const [x0, x1, z0, z1] of [[D[0] + 0.1, D[1] - 0.1, D[2] + 0.1, A[2]], [D[0] + 0.1, D[1] - 0.1, A[3], D[3] - 0.1], [D[0] + 0.1, A[0], A[2], A[3]], [A[1], D[1] - 0.1, A[2], A[3]]]) tb.box(T.poolTile, x0, x1, z0, z1, -0.34, -0.04);
++    b.box(M.poolWater, A[0], A[1], A[2], A[3], -0.3, -0.03);
++    for (const [x0, x1, z0, z1] of [[D[0], D[1], D[2], A[2]], [D[0], D[1], A[3], D[3]], [D[0], A[0], A[2], A[3]], [A[1], D[1], A[2], A[3]]]) b.box(M.white, x0, x1, z0, z1, -0.04, 0.06);
++    for (let X = A[0] + 2; X < A[1] - 1; X += 2.2) b.box(M.navy, X - 0.06, X + 0.06, A[2] + 0.3, A[3] - 0.3, -0.3, -0.295);   // 底のコースの線
++    // はしご：手前（建物側）の縁の両端
++    for (const X of [A[0] + 0.9, A[1] - 1.4]) for (const o of [0, 0.5]) b.box(M.chrome, X + o - 0.025, X + o + 0.025, A[2] + 0.02, A[2] + 0.07, -0.3, 0.78).box(M.chrome, X + o - 0.025, X + o + 0.025, A[2] - 0.3, A[2] + 0.07, 0.74, 0.78).box(M.chrome, X + o - 0.025, X + o + 0.025, A[2] - 0.32, A[2] - 0.28, 0.03, 0.78);
++    // 子ども用：縁の低い丸いプール（深さ 0.2 m）
++    b.cyl(M.sky, KX, KZ, KR, 0.03, 0.06).cyl(M.poolWater, KX, KZ, KR, 0.06, 0.24); ring(b, M.white, KX, KZ, KR + 0.12, 0.24, 0.03, 0.3, 30);
++    for (const [X, Z] of [[KX - 0.5, KZ + 0.2], [KX + 0.45, KZ - 0.35]]) b.sph([M.yellow, M.orange][X > KX ? 1 : 0], X, Z, 0.26, 0.17, 0.07, 0.17);   // 浮き輪
++    // デッキチェア：建物側のデッキ、出入口の通り道（x 27〜30）を空けて左右に
++    for (const X of [21.4, 22.6, 23.8, 25.0]) lounger(da, X, 30.0, M.white, 'z');
++    for (const X of [34.9, 36.1, 37.3, 38.5]) lounger(da, X, 30.0, M.white, 'z');
++    for (const [X, Z] of [[23.2, 32.2], [36.7, 32.2], [21.5, 38.4], [38.9, 38.4]]) { b.cyl(M.white, X, Z, 0.05, 0.03, 2.45).cone(T.parasol, X, Z, 1.5, 2.1, 2.75); da.sty(({ b: q, sb }) => { sb.cyl(M.white, X, Z, 0.3, 0.03, 0.12, 0.035); q.sph(M.white, X, Z, 2.79, 0.07); }); }   // Stylized：パラソルの重しと先の玉
++    for (const [X, Z] of [[21.4, 35.6], [38.9, 35.6]]) { da.rcyl(M.white, X, Z, 0.4, 0.68, 0.72, 0.018); for (const [i, j] of [[0, 0.72], [0, -0.72]]) { da.cls((c) => c.box(M.white, X + i - 0.22, X + i + 0.22, Z + j - 0.22, Z + j + 0.22, 0.03, 0.45).box(M.white, X + i - 0.22, X + i + 0.22, Z + j + (j >= 0 ? 0.16 : -0.22), Z + j + (j >= 0 ? 0.22 : -0.16), 0.45, 0.85));
+       da.sty((S) => chairS(S, X + i, Z + j, 0.22, 0, j >= 0 ? 1 : -1, M.white, { y0: 0.03, leg: M.white })); } }   // Stylized：細い脚・角を丸めた座と背
+-  b.box(M.chrome, 21.25, 21.31, 28.95, 29.01, 0.03, 2.2).box(M.chrome, 21.25, 21.6, 28.95, 29.01, 2.15, 2.2).sph(M.chrome, 21.6, 28.98, 2.12, 0.07);
++    b.box(M.chrome, 21.25, 21.31, 28.95, 29.01, 0.03, 2.2).box(M.chrome, 21.25, 21.6, 28.95, 29.01, 2.15, 2.2).sph(M.chrome, 21.6, 28.98, 2.12, 0.07);   // シャワー
++  }
+   { const fence = (x0, x1, z0, z1) => { const alongX = Math.abs(x1 - x0) > Math.abs(z1 - z0), L = alongX ? x1 - x0 : z1 - z0, n = Math.round(L / 0.22);
+       for (let k = 0; k <= n; k++) { const t = k / n, X = x0 + (x1 - x0) * t, Z = z0 + (z1 - z0) * t; b.box(M.white, X - (alongX ? 0.035 : 0.02), X + (alongX ? 0.035 : 0.02), Z - (alongX ? 0.02 : 0.035), Z + (alongX ? 0.02 : 0.035), 0.03, 0.95); }
+       for (const y of [0.35, 0.78]) b.box(M.white, Math.min(x0, x1) - 0.02, Math.max(x0, x1) + 0.02, Math.min(z0, z1) - 0.03, Math.max(z0, z1) + 0.03, y, y + 0.06); };
+     fence(20.5, 40, 39.15, 39.15); fence(20.55, 20.55, 28.4, 39.15); fence(39.95, 39.95, 31.2, 39.15); }
+-  b.box(M.cat.neutral, 33.2, 35.8, 28.6, 30.8, 0.03, 0.05).cyl(M.grey, 34.5, 30.2, 0.22, 0.05, 0.9).box(M.glass, 33.2, 35.8, 30.7, 30.8, 0.05, 2.1).box(M.glass, 35.7, 35.8, 28.6, 30.8, 0.05, 2.1).box(M.glass, 33.2, 33.3, 28.6, 30.8, 0.05, 2.1).box(M.white, 33.1, 35.9, 28.5, 30.9, 2.1, 2.2);
+   // 磯の岩
+   const reef = [];   // 岩場の位置と大きさ（海の描画で、まわりの泡に使う）
+   [[-20, 62, 3, 1.2, 2], [-12, 66, 2, 0.9, 1.5], [18, 60, 2.6, 1, 2], [52, 68, 3.4, 1.3, 2.2], [60, 71, 1.8, 0.8, 1.4], [96, 63, 2.8, 1.1, 2.1], [104, 67, 1.6, 0.7, 1.2], [132, 61, 3.2, 1.2, 2.4], [140, 70, 2, 0.9, 1.5]].forEach(([X, Z, a, h, c], i) => { pb.sph(M.dark, X, Z, -0.2, a, h, c); reef.push(new THREE.Vector4(X, Z, a, c));
+--- a/src/walkworld.js	2026-12-09 07:57:28.382601154 +0000
++++ b/src/walkworld.js	2026-12-09 07:57:28.384756050 +0000
+@@ -3,7 +3,7 @@
+    どれも地図のときの形・座標は変えず、探索モードのときだけ見せるものとして足す。 */
+ import * as THREE from 'three';
+ import { Batch, wx, wz, mat } from './core.js';
+-import { M, LV, lv, ROOMS, SHAFT, HOLE, PIT, PY, WELL2, WELL3, LOBBY_EXIT, slabRects } from './model.js';
++import { M, LV, lv, ROOMS, SHAFT, HOLE, PIT, PY, WELL2, WELL3, LOBBY_EXIT, LOBBY_ST, slabRects } from './model.js';
+ import { styK, STYLE } from './style.js';
+ 
+ const clamp01 = (v) => Math.max(0, Math.min(1, v));
+@@ -12,7 +12,7 @@
+ /* ---------- 床 ---------- */
+ export const SITE = [-44, 152, -52, 55.2];   // 敷地の中で歩ける範囲（海側は波打ちぎわまで）
+ const DECKS = [[44.7, 81.6, 25.2, 31.2, 0.03, 25], [20.5, 40, 28.3, 39.2, 0.03, 28], [63.2, 71.5, -2.6, 0, 0, -2.6]];   // ガーデンテラス・プールサイド・玄関の段の上。6 つめ＝建物の外壁の線（そこからデッキの端までは、壁の厚みの分のすき間）
+-const PIT_STEPS = [[68.2, 68.55, 16.34, 18.05], [81.05, 81.4, 18.6, 20.2]];   // メインロビーの掘り込みの、東の端・西の端の段（高さは半分）
++const PIT_STEPS = [[68.2, 68.55, 16.34, 18.05], [81.05, 81.4, 18.6, 20.2], [81.05, 81.4, 22.3, 23.9]];   // メインロビーの掘り込みの、東の端・西の端の段（高さは半分）
+ /* メインロビーからテラスへ出る口（館内図の出入口）：海側のガラスの 1 枠を自動ドアにして、掘り込みから上がる段を 1 つ足す（どちらも探索モードのときだけ見せる）。
+    x0〜x1＝方立ての間、z＝ガラスの面、s0〜s1＝段の奥行き */
+ export const EXIT = { x0: LOBBY_EXIT[0] + 0.03, x1: LOBBY_EXIT[1] - 0.03, z: 24.9, s0: 24.21, s1: 24.56 };
+@@ -48,14 +48,16 @@
+ 
+ /* ---------- 階段（1F ⇄ 2F）：pieces＝歩ける範囲と高さ、portals＝階との出入り口 ---------- */
+ export const STAIRS = [
+-  { id: 'lobby', foot: [64.4, 66.45, 16.5, 23.55],
+-    pieces: [{ r: [64.92, 66.08, 16.25, 23.85], y: (X, Z) => 4.4 * clamp01((Z - 16.5) / 7) }],
+-    portals: [{ r: [64.75, 66.25, 15.7, 16.5], lvl: 1 }, { r: [64.6, 66.4, 23.6, 24.5], lvl: 2 }] },
+-  { id: 'dining', foot: [WELL2[0], WELL2[1] + 0.1, WELL2[2] - 0.15, WELL2[3] + 0.15],
+-    pieces: [{ r: [35.25, 37.74, 23.13, 24.16], y: (X) => 2.2 * clamp01((X - 35.5) / 2.24) },                 // 下の段（北側）：西へ上がる
+-      { r: [37.74, 38.92, 23.13, 25.72], y: () => 2.2 },                                                     // 踊り場
+-      { r: [35.25, 37.74, 24.7, 25.72], y: (X) => 2.2 + 2.2 * clamp01((37.74 - X) / 2.24) }],                 // 上の段（海側）：東へ上がる
+-    portals: [{ r: [34.6, 35.5, 22.95, 24.35], lvl: 1 }, { r: [34.6, 35.5, 24.5, 25.9], lvl: 2 }] },
++  { id: 'lobby', foot: [LOBBY_ST.b[0] - 0.2, LOBBY_ST.a[1] + 0.15, 16.4, LOBBY_ST.zl + 1.37],   // 折り返し階段：海側へ上がり、踊り場で折り返して玄関側へ
++    pieces: [{ r: [LOBBY_ST.a[0], LOBBY_ST.a[1], 16.2, LOBBY_ST.zl], y: (X, Z) => 2.2 * clamp01((Z - (LOBBY_ST.zl - 3.12)) / 3.12) },
++      { r: [LOBBY_ST.b[0], LOBBY_ST.a[1], LOBBY_ST.zl, LOBBY_ST.zl + 1.22], y: () => 2.2 },
++      { r: [LOBBY_ST.b[0], LOBBY_ST.b[1], 16.4, LOBBY_ST.zl], y: (X, Z) => 2.2 + 2.2 * clamp01((LOBBY_ST.zl - Z) / (LOBBY_ST.zl - 16.4)) }],
++    portals: [{ r: [LOBBY_ST.a[0], LOBBY_ST.a[1], 15.7, LOBBY_ST.zl - 3.12], lvl: 1 }, { r: [LOBBY_ST.b[0], LOBBY_ST.b[1], 15.5, 16.4], lvl: 2 }] },
++  { id: 'dining', foot: [WELL2[0], WELL2[1] + 0.1, WELL2[2] - 0.6, WELL2[3] + 0.15],   // 西の端を海側へ上がり、角の踊り場で東へ曲がる（下は喫煙所）
++    pieces: [{ r: [37.74, 38.92, 22.0, 24.475], y: (X, Z) => 2.2 * clamp01((Z - 22.235) / 2.24) },             // 1 段目（西の端）：海側へ上がる
++      { r: [37.74, 38.92, 24.475, 25.85], y: () => 2.2 },                                                   // 角の踊り場
++      { r: [35.25, 37.74, 24.55, 25.85], y: (X) => 2.2 + 2.2 * clamp01((37.74 - X) / 2.24) }],                // 2 段目（海側）：東へ上がる
++    portals: [{ r: [37.74, 38.92, 21.4, 22.235], lvl: 1 }, { r: [34.6, 35.5, 24.5, 25.9], lvl: 2 }] },
+   { id: 'west', foot: [WELL3[0], 95.9, WELL3[2], WELL3[3] + 0.1],
+     pieces: [{ r: [90.55, 96.15, 27.78, 29.18], y: (X) => 4.4 * clamp01((95.9 - X) / 5.1) }],
+     portals: [{ r: [89.9, 90.8, 27.6, 29.3], lvl: 2 }, { r: [95.9, 96.8, 27.6, 29.3], lvl: 1 }] },
+@@ -63,7 +65,8 @@
+ export const stairPiece = (st, X, Z) => st.pieces.find((p) => inR(p.r, X, Z)) || null;
+ 
+ /* ---------- エレベーター ---------- */
+-export const LIFTS = [{ id: 'east', X: SHAFT.east[0], Z: SHAFT.east[1], w: 1.5, d: 1.3, top: 9 }, { id: 'west', X: SHAFT.west[0], Z: SHAFT.west[1], w: 1.5, d: 1.3, top: 6 }, { id: 'west2', X: SHAFT.west2[0], Z: SHAFT.west2[1], w: 1.2, d: 1.1, top: 6 }];
++// 東館のエレベーターは 2 台ならび（twin）。1F では海側を向いて開く（ご担当者の説明による）。front＝階ごとの戸の向き（なければ通路に面した側）
++export const LIFTS = [{ id: 'east', X: SHAFT.east[0], Z: SHAFT.east[1], w: 1.5, d: 1.3, top: 9, twin: true, front: { 1: ['z', 1] } }, { id: 'west', X: SHAFT.west[0], Z: SHAFT.west[1], w: 1.5, d: 1.3, top: 6 }, { id: 'west2', X: SHAFT.west2[0], Z: SHAFT.west2[1], w: 1.2, d: 1.1, top: 6 }];
+ export function liftNear(lvl, X, Z, reach = 0.9) {
+   for (const s of LIFTS) { if (lvl > s.top) continue; const dx = Math.max(0, Math.abs(X - s.X) - s.w), dz = Math.max(0, Math.abs(Z - s.Z) - s.d); if (Math.hypot(dx, dz) < reach) return s; }
+   return null;
+@@ -326,21 +329,27 @@
+     if (l.id > s.top) continue;
+     const SIDES = [['z', -1], ['z', 1], ['x', -1], ['x', 1]];   // 面の向く軸と向き（z, -1＝玄関側の面）
+     const openness = ([ax, sg]) => { let n = 0; for (const t of [-0.6, -0.3, 0, 0.3, 0.6]) { const X = ax === 'z' ? s.X + t * s.w : s.X + sg * (s.w + 0.55), Z = ax === 'z' ? s.Z + sg * (s.d + 0.55) : s.Z + t * s.d; if (!grid || grid.at(X, Z) === FREE) n++; } return n; };
+-    const front = SIDES.reduce((a, q) => (openness(q) > openness(a) ? q : a));
++    const front = (s.front && s.front[l.id]) || SIDES.reduce((a, q) => (openness(q) > openness(a) ? q : a));
+     for (const [ax, sg] of SIDES) {
+       const f = ax === 'z' ? s.Z + sg * s.d : s.X + sg * s.w, cc = ax === 'z' ? s.X : s.Z, hl = (ax === 'z' ? s.w : s.d) - 0.09;
+       const F = (mm, u0, u1, e0, e1, ya, yc, bb = b) => (ax === 'z' ? bb.box(mm, cc + u0, cc + u1, f + sg * e0, f + sg * e1, ya, yc) : bb.box(mm, f + sg * e0, f + sg * e1, cc + u0, cc + u1, ya, yc));
+       if (ax !== front[0] || sg !== front[1]) { F(MW.liftWall, -hl, hl, 0.004, 0.04, 0, H); continue; }
+-      const ow = Math.min(0.56, hl - 0.22), yh = 2.1;   // 戸口の半幅と高さ
+-      F(MW.liftWall, -hl, -ow, 0.004, 0.05, 0, H); F(MW.liftWall, ow, hl, 0.004, 0.05, 0, H); F(MW.liftWall, -ow, ow, 0.004, 0.05, yh, H);
+-      F(MW.frame, -ow - 0.045, -ow, 0, 0.068, 0, yh + 0.045); F(MW.frame, ow, ow + 0.045, 0, 0.068, 0, yh + 0.045); F(MW.frame, -ow, ow, 0, 0.068, yh, yh + 0.045);
+-      F(M.lamp, -0.09, 0.09, 0.05, 0.062, yh + 0.14, yh + 0.2, nb);   // 戸の上の階数の灯り
+-      for (const sd of [-1, 1]) {
+-        const lg = new THREE.Group(), lb = new Batch(lg, { norec: true, cast: false }), u0 = sd < 0 ? -ow : 0, u1 = u0 + ow;
+-        F(MW.liftDoor, u0, u1, 0.012, 0.04, 0.02, yh, lb); lb.flush(); lg.userData.walkOnly = true; g.add(lg);
+-        const X = ax === 'z' ? cc : f, Z = ax === 'z' ? f : cc, slide = sd * (ow - 0.03);
+-        doors.push({ type: 'slide', lvl: l.id, X, Z, reach: 2.1, o: lg, k: 0, dx: ax === 'z' ? slide : 0, dz: ax === 'z' ? 0 : -slide, lift: s.id });
++      // 戸口：1 台なら面のまん中に 1 つ、2 台ならびなら左右に 1 つずつ（間に柱）
++      const yh = 2.1, cs = s.twin ? [-hl * 0.52, hl * 0.52] : [0], ow = s.twin ? Math.min(0.45, hl * 0.5 - 0.17) : Math.min(0.56, hl - 0.22);
++      const solid = []; let u = -hl; for (const c of cs) { solid.push([u, c - ow]); u = c + ow; } solid.push([u, hl]);
++      for (const [a0, a1] of solid) if (a1 - a0 > 0.01) F(MW.liftWall, a0, a1, 0.004, 0.05, 0, H);
++      for (const c of cs) {
++        F(MW.liftWall, c - ow, c + ow, 0.004, 0.05, yh, H);
++        F(MW.frame, c - ow - 0.045, c - ow, 0, 0.068, 0, yh + 0.045); F(MW.frame, c + ow, c + ow + 0.045, 0, 0.068, 0, yh + 0.045); F(MW.frame, c - ow, c + ow, 0, 0.068, yh, yh + 0.045);
++        F(M.lamp, c - 0.09, c + 0.09, 0.05, 0.062, yh + 0.14, yh + 0.2, nb);   // 戸の上の階数の灯り
++        for (const sd of [-1, 1]) {
++          const lg = new THREE.Group(), lb = new Batch(lg, { norec: true, cast: false }), u0 = sd < 0 ? c - ow : c, u1 = u0 + ow;
++          F(MW.liftDoor, u0, u1, 0.012, 0.04, 0.02, yh, lb); lb.flush(); lg.userData.walkOnly = true; g.add(lg);
++          const X = ax === 'z' ? cc + c : f, Z = ax === 'z' ? f : cc + c, slide = sd * (ow - 0.03);
++          doors.push({ type: 'slide', lvl: l.id, X, Z, reach: 2.1, o: lg, k: 0, dx: ax === 'z' ? slide : 0, dz: ax === 'z' ? 0 : -slide, lift: s.id });
++        }
+       }
++      if (s.twin) F(MW.frame, -0.06, 0.06, 0.05, 0.075, 1.0, 1.32);   // 2 台の戸の間の呼びボタン
+     }
+   }
+   b.flush(); nb.flush();

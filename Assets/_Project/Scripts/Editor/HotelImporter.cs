@@ -542,16 +542,16 @@ namespace Oarai.EditorTools
             foreach (var e in s_Data.elevators)
             {
                 if (e.floors == null || !e.floors.Contains(floor)) continue;
-                // The hall door of this lift on this floor (nearest lift door record), to put the call panel in front of it.
-                DoorData hall = null; float best = float.MaxValue;
+                // The hall doors of this lift on this floor. A twin lift has two doorways side by side, so the call panel goes
+                // in front of the middle of all of them (between the two cars), not in front of one.
+                var sum = Vector2.zero; int count = 0;
                 foreach (var d in s_Data.doors)
                 {
                     if (d.floor != floor || d.elevatorId != e.id) continue;
-                    float dist = (new Vector2(d.x, d.z) - new Vector2(e.x, e.z)).sqrMagnitude;
-                    if (dist < best) { best = dist; hall = d; }
+                    sum += new Vector2(d.x, d.z); count++;
                 }
                 var shaft = new Vector2(e.x, e.z);
-                var doorPos = hall != null ? new Vector2(hall.x, hall.z) : shaft + Vector2.down;
+                var doorPos = count > 0 ? sum / count : shaft + Vector2.down;
                 var outward = (doorPos - shaft).sqrMagnitude > 1e-4f ? (doorPos - shaft).normalized : Vector2.down;
                 var panelPlan = doorPos + outward * 0.45f;
                 float y = FloorElevation(floor);
