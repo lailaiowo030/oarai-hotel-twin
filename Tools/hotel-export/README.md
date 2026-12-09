@@ -16,7 +16,7 @@ node export_unity.mjs <OaraiHotelTwin 倉庫根目錄>
 | 路徑 | 內容 |
 |---|---|
 | `HotelSource/Site.bin.gz`、`Floor_1..9.bin.gz` | 各串流區塊的網格（格式 OHT1，見下） |
-| `HotelSource/materials.json` | 344 種材質的參數與 73 張貼圖清單 |
+| `HotelSource/materials.json` | 343 種材質的參數與 73 張貼圖清單 |
 | `HotelSource/textures/*.png` | 貼圖 |
 | `Assets/_Project/Data/Hotel/hotel_data.json` | 樓層、房間、設施、電梯、樓梯、出生點、家具、門、燈 |
 
@@ -32,3 +32,12 @@ node export_unity.mjs <OaraiHotelTwin 倉庫根目錄>
 位置 float32×3（相對 pivot，Unity 座標）、法線 int8×3、索引 uint32、UV float32×2、頂點色 u8×4（alpha = 植栽擺動權重）。
 
 座標：Unity 世界座標 = (平面 X − 59, 高度, 平面 Z − 10)。
+
+## 動線修正（2026-12-09）
+`patches/model_routes_20261209.patch` 是對 3D 館內圖 `src/model.js` 的修正，匯出前先套用（`patch -p1 < patches/model_routes_20261209.patch`）：
+- 1F 東館、西館的裏方區塊延伸到外牆，不再留下沿著窗邊繞一圈、或寬 0.7 m 的行死巷。
+- 2F 東館電梯前打開到中央館走廊的通道（對照介紹站樓層圖：2F 從東館電梯一路通到西館）。
+- 2F 遊戲室、兒童遊戲室背後與外牆之間的 0.8 m 縫隙封起；樓梯上到 2F 後往東的 1.2 m 寬死巷用扶手隔開。
+- 客房層：電梯後方（海側）的空間、走廊往停車場側突出的死巷改為有門的裏方（非常階段・布品室）。
+
+`export_unity.js` 也不再匯出只在地圖模式顯示的物件（大廳往花園露台出口那一格的玻璃、2F 挑空周圍的牆），探索模式裡這兩處原本就是開的。

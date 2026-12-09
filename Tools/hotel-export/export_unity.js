@@ -176,7 +176,7 @@ const chunkRoot = new Map();
 for (const l of LV) chunkRoot.set(l.g, 'Floor_' + l.id);
 chunkRoot.set(site, 'Site'); chunkRoot.set(shell, 'Site');
 function chunkFor(o) { for (let q = o; q; q = q.parent) if (chunkRoot.has(q)) return chunkRoot.get(q); return null; }
-function hidden(o) { for (let q = o; q; q = q.parent) { if (!q.visible || q.userData.skipExport || q.userData.classicOnly) return true; } return false; }
+function hidden(o) { for (let q = o; q; q = q.parent) { if (!q.visible || q.userData.skipExport || q.userData.classicOnly || q.userData.mapOnly) return true; } return false; }   // 地図だけの形（ロビーの出口のガラス・2F 吹き抜けの壁）は探索モードと同じく出さない
 // 扉の葉
 const doorOf = new Map();
 doorRecs.forEach((d, i) => doorOf.set(d.o, i));
@@ -321,7 +321,7 @@ function hotelData() {
     sp('terrace', 1, 63, 28.5, 0, L4({ zh: '花園露台', ja: 'ガーデンテラス', en: 'Garden Terrace', ko: '가든 테라스' })),
     sp('pool', 1, 30, 33, 0, L4({ zh: '泳池', ja: 'プール', en: 'Pool', ko: '수영장' })),
     sp('beach', 1, 62, 47, 0, L4({ zh: '海・沙灘', ja: '海・砂浜', en: 'Sea & beach', ko: '바다・해변' })),
-    sp('dining', 2, 20, 14, 0, L4({ zh: '餐廳', ja: 'ダイニング', en: 'Dining', ko: '다이닝' })),
+    sp('dining', 2, 19.5, 15.6, 0, L4({ zh: '餐廳', ja: 'ダイニング', en: 'Dining', ko: '다이닝' })),
     sp('bath', 9, 20, 16, 0, L4({ zh: '展望大浴場', ja: '展望大浴場', en: 'Panoramic Bath', ko: '전망 대욕장' })),
   ];
   for (let k = 3; k <= 8; k++) spawns.push(sp('floor' + k, k, 36.5, 13.4, 90, L4({ zh: `${k}F 電梯廳`, ja: `${k}F エレベーターホール`, en: `${k}F Lift hall`, ko: `${k}F 엘리베이터 홀` })));

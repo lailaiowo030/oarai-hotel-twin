@@ -20,7 +20,7 @@ const res = await p.evaluate('window.__exportUnity()');
 console.log('export', ((Date.now() - t0) / 1000).toFixed(1), 's', JSON.stringify(res.summary));
 const outDir = path.join(ROOT, 'HotelSource'), texDir = path.join(outDir, 'textures');
 fs.mkdirSync(texDir, { recursive: true });
-for (const f of fs.readdirSync(outDir)) if (f.endsWith('.bin.gz')) fs.unlinkSync(path.join(outDir, f));
+for (const f of fs.readdirSync(outDir)) if (f.endsWith('.bin.gz') && !f.startsWith('Guest')) fs.unlinkSync(path.join(outDir, f));
 for (const f of fs.readdirSync(texDir)) fs.unlinkSync(path.join(texDir, f));
 let total = 0;
 for (const [name, b64] of Object.entries(res.chunks)) {
