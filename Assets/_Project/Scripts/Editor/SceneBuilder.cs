@@ -290,8 +290,10 @@ namespace Oarai.EditorTools
             {
                 var prefab = AssetDatabase.LoadAssetAtPath<GameObject>(path);
                 if (prefab == null) continue;
-                var inst = (GameObject)PrefabUtility.InstantiatePrefab(prefab, temp.transform);
-                foreach (var b in inst.GetComponentsInChildren<Transform>(true).Where(t => t.name == "SiteBounds")) Object.DestroyImmediate(b.gameObject);
+                // A plain copy (not a prefab instance), so parts that must not shape the NavMesh can be removed.
+                var inst = Object.Instantiate(prefab, temp.transform);
+                var bounds = inst.transform.Find("SiteBounds");
+                if (bounds != null) Object.DestroyImmediate(bounds.gameObject);
                 n++;
             }
             if (n == 0) { Object.DestroyImmediate(temp); throw new InvalidOperationException("No hotel prefabs to bake (run the 'hotel' step first)."); }
