@@ -19,6 +19,8 @@ namespace Oarai.Interaction
             public int floor;
             public float elevation;
             public DoorController hallDoor;
+            [Tooltip("Object ID of the hall door when it lives in another streamed chunk (resolved at run time).")]
+            public string hallDoorId;
         }
 
         [SerializeField] string m_ElevatorId = "east";
@@ -51,7 +53,16 @@ namespace Oarai.Interaction
 
         Stop StopFor(int floor)
         {
-            foreach (var s in m_Stops) if (s.floor == floor) return s;
+            foreach (var s in m_Stops)
+                if (s.floor == floor)
+                {
+                    if (s.hallDoor == null && !string.IsNullOrEmpty(s.hallDoorId) && Services.TryGet<Oarai.Data.HotelObjectRegistry>(out var reg))
+                    {
+                        var tag = reg.Get(s.hallDoorId);
+                        if (tag != null) s.hallDoor = tag.GetComponentInParent<DoorController>();
+                    }
+                    return s;
+                }
             return null;
         }
 

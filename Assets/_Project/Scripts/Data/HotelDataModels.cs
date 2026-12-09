@@ -108,6 +108,16 @@ namespace Oarai.Data
         public string elevatorId;
     }
 
+    /// <summary>A light fitting from the 3D map (where the map drew a soft glow). Position in Unity world space.</summary>
+    [Serializable]
+    public class LampData
+    {
+        public int floor;
+        public float x, y, z;
+        public float size;
+        public string color;
+    }
+
     [Serializable]
     public class HotelData
     {
@@ -121,5 +131,8 @@ namespace Oarai.Data
         public SpawnData[] spawns = Array.Empty<SpawnData>();
         public FurnitureData[] furniture = Array.Empty<FurnitureData>();
         public DoorData[] doors = Array.Empty<DoorData>();
+        public LampData[] lamps = Array.Empty<LampData>();
+        /// <summary>Walkable site area in plan coordinates (the character cannot leave it).</summary>
+        public PlanRect site;
     }
 }

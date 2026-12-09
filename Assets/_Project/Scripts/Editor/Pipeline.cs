@@ -19,6 +19,7 @@ namespace Oarai.EditorTools
             ("settings", ProjectSetup.Run),
             ("textures", TextureBaker.BakeAll),
             ("materials", MaterialLibrary.BuildAll),
+            ("hotel", HotelImporter.ImportAll),
             ("shaderdebug", ShaderGraphDebug.DumpAll),
         };
 
