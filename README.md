@@ -32,6 +32,7 @@ Tools/        merge-manifest.mjs（套件清單）、shadergraph/make_graphs.py�
    | `textures` | 細節貼圖（木紋、石材、布紋…）與雨雪粒子 |
    | `materials` | 材質庫 35 種（全部用 Shader Graph） |
    | `hotel` | 從 `HotelSource/` 匯入飯店：網格、材質對應、碰撞、門、電梯、燈 → `Prefabs/Hotel/*.prefab` |
+   | `character` | 原創人物（浴衣住宿客）→ `Prefabs/Character/Guest.prefab` |
    | `ui` | UI Toolkit 主題與 Panel Settings |
    | `scenes` | 產生 Bootstrap、HotelWorld、DevTest 三個場景並加入建置清單 |
    | `navmesh` | 由飯店 prefab 烘焙 NavMesh |

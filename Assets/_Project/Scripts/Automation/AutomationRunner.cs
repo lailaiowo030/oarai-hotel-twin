@@ -86,16 +86,20 @@ namespace Oarai.Automation
             foreach (var shot in shots)
             {
                 i++;
-                Apply(shot);
-                await Awaitable.WaitForSecondsAsync(Mathf.Max(0.5f, shot.settle));
-                Services.Get<HotelEnvironmentManager>()?.Snap();
-                await Awaitable.WaitForSecondsAsync(0.5f);
-                await Awaitable.EndOfFrameAsync();
-                var tex = ScreenCapture.CaptureScreenshotAsTexture();
-                var path = Path.Combine(dir, $"{i:00}_{Sanitize(shot.name)}.png");
-                File.WriteAllBytes(path, tex.EncodeToPNG());
-                Destroy(tex);
-                Debug.Log($"[Oarai] Captured {path}");
+                try
+                {
+                    Apply(shot);
+                    await Awaitable.WaitForSecondsAsync(Mathf.Max(0.5f, shot.settle));
+                    Services.Get<HotelEnvironmentManager>()?.Snap();
+                    await Awaitable.WaitForSecondsAsync(0.5f);
+                    await Awaitable.EndOfFrameAsync();
+                    var tex = ScreenCapture.CaptureScreenshotAsTexture();
+                    var path = Path.Combine(dir, $"{i:00}_{Sanitize(shot.name)}.png");
+                    File.WriteAllBytes(path, tex.EncodeToPNG());
+                    Destroy(tex);
+                    Debug.Log($"[Oarai] Captured {path}");
+                }
+                catch (Exception e) { Debug.LogError($"[Oarai] Shot '{shot.name}' failed: {e}"); }
             }
             Services.Get<UIRoot>()?.SetVisible(true);
         }
@@ -164,6 +168,9 @@ namespace Oarai.Automation
         async Awaitable BenchmarkAsync(string file)
         {
             float seconds = CommandLine.GetFloat("-oaraiBenchmarkSeconds", 60f);
+            // Measure what the hardware can do: no vertical sync and no frame cap during the run.
+            QualitySettings.vSyncCount = 0;
+            Application.targetFrameRate = -1;
             var cams = Services.Get<CameraManager>();
             var env = Services.Get<HotelEnvironmentManager>();
             env?.SetManualTime(15.5f);

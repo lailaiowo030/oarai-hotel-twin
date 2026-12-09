@@ -39,13 +39,19 @@ namespace Oarai.EditorTools
         [Serializable] class DoorEntry { public int index, floor; public string type, lift; public float x, z, reach, slideIn, hingeDeg; public float[] slide; }
         [Serializable] class NodeEntry
         {
-            public string name, kind, id, roomId;
+            public string name, kind, id, roomId, parent;
             public int floor;
             public float[] pivot, size;
             public PartEntry[] parts;
             public DoorEntry door;
         }
         [Serializable] class ChunkHeader { public string chunk; public int floor; public NodeEntry[] nodes; }
+        [Serializable] class GuestMat { public string name, color; public float roughness = 0.8f; public bool doubleSided; }
+        [Serializable] class GuestHeader { public string chunk; public GuestMat[] materials; public NodeEntry[] nodes; }
+
+        public const string CharacterFile = "Guest.bin.gz";
+        public const string CharacterPrefab = OaraiPaths.Prefabs + "/Character/Guest.prefab";
+        public const string CharacterMaterials = OaraiPaths.Materials + "/Character";
 
         static HotelData s_Data;
         static Dictionary<string, Texture2D> s_Textures;
@@ -72,11 +78,89 @@ namespace Oarai.EditorTools
             int prefabs = 0, objects = 0;
             foreach (var file in Directory.GetFiles(SourceDir, "*.bin.gz").OrderBy(f => f))
             {
+                if (Path.GetFileName(file) == CharacterFile) continue;   // the guest character has its own step
                 objects += ImportChunk(file, mats, mf.materials);
                 prefabs++;
             }
             AssetDatabase.SaveAssets();
             Debug.Log($"[Oarai] Hotel imported: {prefabs} chunks, {objects} objects, {mats.Length} materials, {s_Data.furniture.Length} furniture IDs, {s_Data.doors.Length} door leaves, {s_Data.lamps?.Length ?? 0} lamps.");
+        }
+
+        // ---- the original guest character (yukata) ----------------------------------------------------------------
+        /// <summary>
+        /// Builds Prefabs/Character/Guest.prefab from HotelSource/Guest.bin.gz: the yukata guest designed for this map,
+        /// split at the joints the procedural animation moves (Up, Skirt, Head, Arm.L/R, Foot.L/R).
+        /// </summary>
+        [MenuItem("Oarai/Setup/4b Import Character", priority = 4)]
+        public static void ImportCharacter()
+        {
+            var file = Path.Combine(SourceDir, CharacterFile);
+            if (!File.Exists(file)) throw new FileNotFoundException(file + " not found (run Tools/hotel-export/export_guest.mjs).");
+            byte[] raw;
+            using (var fs = File.OpenRead(file))
+            using (var gz = new GZipStream(fs, CompressionMode.Decompress))
+            using (var ms = new MemoryStream()) { gz.CopyTo(ms); raw = ms.ToArray(); }
+            int headerLen = BitConverter.ToInt32(raw, 4);
+            var header = JsonUtility.FromJson<GuestHeader>(Encoding.UTF8.GetString(raw, 8, headerLen));
+            int blob = 8 + headerLen;
+
+            OaraiPaths.EnsureFolder(CharacterMaterials);
+            OaraiPaths.EnsureFolder(MeshFolder);
+            OaraiPaths.EnsureFolder(Path.GetDirectoryName(CharacterPrefab).Replace('\\', '/'));
+            var lit = Shader.Find("Universal Render Pipeline/Lit");
+            var mats = new Material[header.materials.Length];
+            for (int i = 0; i < mats.Length; i++)
+            {
+                var gm = header.materials[i];
+                string path = $"{CharacterMaterials}/M_{MaterialLibrary.Sanitize(gm.name)}.mat";
+                var m = AssetDatabase.LoadAssetAtPath<Material>(path);
+                if (m == null) { m = new Material(lit) { name = "M_" + gm.name }; AssetDatabase.CreateAsset(m, path); }
+                else if (m.shader != lit) m.shader = lit;
+                m.SetColor("_BaseColor", MaterialLibrary.Hex(gm.color));
+                m.SetFloat("_Smoothness", Mathf.Clamp01((1f - gm.roughness) * 0.7f));
+                m.SetFloat("_Metallic", 0f);
+                m.SetFloat("_EnvironmentReflections", 1f);
+                m.enableInstancing = true;
+                EditorUtility.SetDirty(m);
+                mats[i] = m;
+            }
+
+            var root = new GameObject("Guest");
+            var byName = new Dictionary<string, (Transform t, Vector3 pivot)>();
+            var meshes = new List<Mesh>();
+            foreach (var node in header.nodes)
+            {
+                var go = new GameObject(node.name);
+                var pivot = new Vector3(node.pivot[0], node.pivot[1], node.pivot[2]);
+                byName[node.name] = (go.transform, pivot);
+                if (node.parts != null && node.parts.Length > 0)
+                {
+                    var mesh = BuildMesh(raw, blob, node, null);
+                    mesh.name = "Guest_" + node.name;
+                    meshes.Add(mesh);
+                    go.AddComponent<MeshFilter>().sharedMesh = mesh;
+                    var mr = go.AddComponent<MeshRenderer>();
+                    mr.sharedMaterials = node.parts.Select(p => mats[p.mat]).ToArray();
+                    mr.shadowCastingMode = ShadowCastingMode.On;
+                    mr.receiveShadows = true;
+                    mr.lightProbeUsage = LightProbeUsage.BlendProbes;
+                }
+                go.layer = PhysicsLayerConfig.Character;
+            }
+            foreach (var node in header.nodes)
+            {
+                var (t, pivot) = byName[node.name];
+                Vector3 parentPivot = Vector3.zero;
+                if (!string.IsNullOrEmpty(node.parent) && byName.TryGetValue(node.parent, out var p)) { t.SetParent(p.t, false); parentPivot = p.pivot; }
+                else t.SetParent(root.transform, false);
+                t.localPosition = pivot - parentPivot;
+            }
+            root.layer = PhysicsLayerConfig.Character;
+            SaveMeshes($"{MeshFolder}/Guest_Meshes.asset", meshes);
+            PrefabUtility.SaveAsPrefabAsset(root, CharacterPrefab);
+            UnityEngine.Object.DestroyImmediate(root);
+            AssetDatabase.SaveAssets();
+            Debug.Log($"[Oarai] Guest character imported: {header.nodes.Length} parts, {meshes.Sum(m => m.vertexCount)} vertices, {mats.Length} materials.");
         }
 
         // ---- configuration asset -------------------------------------------------------------------------------
@@ -195,6 +279,9 @@ namespace Oarai.EditorTools
             if (m.emissiveIntensity > 0.05f && m.emissive != "#000000")
                 emission = MaterialLibrary.Hex(m.emissive) * Mathf.Min(m.emissiveIntensity, 3f) * (lib == "Lamp" ? 2.2f : 0.6f);
             if (m.name == "walk_ceil") { lib = "Plaster"; emission = MaterialLibrary.Hex("#fff1dc") * 0.12f; }
+            // The land around the site is drawn as one abstract surface (no invented buildings): an olive green reads as
+            // the pine woods and fields inland at a distance, where the map's sand colour looked like a desert.
+            if (m.name == "far_ground") tint = MaterialLibrary.Hex("#6e7f4e");
 
             var mat = MaterialLibrary.Variant(lib, m.name, tint, pattern, emission);
             var def = MaterialLibrary.Find(lib);

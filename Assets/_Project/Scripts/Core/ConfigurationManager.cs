@@ -11,6 +11,7 @@ namespace Oarai.Core
     /// Loads / saves the user settings and applies the graphics part (quality profile, render scale, HDR, frame rate).
     /// Also keeps the project's ScriptableObject configurations so every module can find them.
     /// </summary>
+    [DefaultExecutionOrder(-1100)]   // before GameBootstrap (-1000), which applies the loaded settings
     [AddComponentMenu("Oarai/Core/Configuration Manager")]
     public class ConfigurationManager : MonoBehaviour
     {
@@ -112,7 +113,9 @@ namespace Oarai.Core
                 if (!SystemInfo.SupportsRenderTextureFormat(RenderTextureFormat.DefaultHDR)) urp.supportsHDR = false;
             }
 
-            if (!Application.isEditor)
+            // A window mode given on the command line (-screen-fullscreen, -popupwindow, -window-mode) wins over the settings.
+            bool screenArg = CommandLine.Has("-screen-fullscreen") || CommandLine.Has("-popupwindow") || CommandLine.Has("-window-mode");
+            if (!Application.isEditor && !screenArg)
             {
                 var mode = (FullScreenMode)Mathf.Clamp(s.fullScreenMode, 0, 3);
                 if (Screen.fullScreenMode != mode) Screen.fullScreenMode = mode;

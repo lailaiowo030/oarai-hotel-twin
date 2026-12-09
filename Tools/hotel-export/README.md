@@ -20,6 +20,9 @@ node export_unity.mjs <OaraiHotelTwin 倉庫根目錄>
 | `HotelSource/textures/*.png` | 貼圖 |
 | `Assets/_Project/Data/Hotel/hotel_data.json` | 樓層、房間、設施、電梯、樓梯、出生點、家具、門、燈 |
 
+人物（浴衣的住宿客，本地圖的原創設計）另外匯出：`node export_guest.mjs <倉庫根目錄>` → `HotelSource/Guest.bin.gz`，
+依動畫關節分成 Up、Skirt、Head、Arm.L/R、Foot.L/R，Unity 步驟 `character` 會做成 `Prefabs/Character/Guest.prefab`。
+
 匯出後在 Unity 執行 **Oarai/Setup/4 Import Hotel**（或 `-oaraiSteps hotel`）產生網格、材質與 `Prefabs/Hotel/*.prefab`。
 
 ## OHT1 格式

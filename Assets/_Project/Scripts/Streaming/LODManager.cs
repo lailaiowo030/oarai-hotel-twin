@@ -71,7 +71,6 @@ namespace Oarai.Streaming
             d[PropsLayer] = m_PropsDistance[Mathf.Min(q, m_PropsDistance.Length - 1)];
             d[VegetationLayer] = m_VegetationDistance[Mathf.Min(q, m_VegetationDistance.Length - 1)];
             cam.layerCullDistances = d;
-            cam.layerCullSpherical = true;
         }
 
         /// <summary>Which floors are drawn: all of them outside or in the free camera, otherwise the current floor ±1.</summary>

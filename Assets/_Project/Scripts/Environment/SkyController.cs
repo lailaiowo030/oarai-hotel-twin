@@ -15,7 +15,8 @@ namespace Oarai.Environment
         [SerializeField] ReflectionProbe m_ReflectionProbe;
         [SerializeField] float m_AmbientIntensity = 1f;
         [SerializeField] float m_ProbeRefreshSeconds = 20f;
-        [SerializeField] float m_BaseFogDensity = 0.0009f;
+        [Tooltip("Clear-weather haze: distant land and sea fade into the horizon colour (aerial perspective).")]
+        [SerializeField] float m_BaseFogDensity = 0.0014f;
 
         // sRGB keys by sun elevation (degrees): night, deep twilight, sunrise, golden hour, day, high sun.
         static readonly float[] s_Elev = { -14f, -6f, 0f, 6f, 20f, 60f };
@@ -66,7 +67,7 @@ namespace Oarai.Environment
             top = Color.Lerp(top, overcastTop, grey * 0.85f);
             hor = Color.Lerp(hor, overcastHor, grey * 0.7f);
             hor = Color.Lerp(hor, overcastHor * 1.05f, w.fog * 0.6f);
-            var ground = Color.Lerp(new Color(0.02f, 0.025f, 0.03f), new Color(0.36f, 0.34f, 0.3f), daylight);
+            var ground = Color.Lerp(new Color(0.02f, 0.025f, 0.03f), new Color(0.44f, 0.37f, 0.28f), daylight);   // warm bounce from sand, wood and lawn
             if (lightning > 0f) { top += Color.white * lightning * 0.5f; hor += Color.white * lightning * 0.6f; }
             TopColor = top; HorizonColor = hor;
 
@@ -80,10 +81,11 @@ namespace Oarai.Environment
             Shader.SetGlobalVector(ShaderGlobals.Night, new Vector4(1f - daylight, stars, lightning, moonIllum));
 
             float amb = m_AmbientIntensity * Mathf.Lerp(0.12f, 1f, daylight);
-            RenderSettings.ambientSkyColor = top * amb;
-            RenderSettings.ambientEquatorColor = hor * amb * 0.85f;
-            RenderSettings.ambientGroundColor = ground * amb * 0.6f;
-            RenderSettings.fogColor = Color.Lerp(hor, top, 0.25f) * Mathf.Lerp(0.6f, 1f, daylight);
+            // Sky light is softened towards the horizon colour so shade is blue-ish but not cold; the ground bounce is warm.
+            RenderSettings.ambientSkyColor = Color.Lerp(top, hor, 0.4f) * amb;
+            RenderSettings.ambientEquatorColor = hor * amb * 0.9f;
+            RenderSettings.ambientGroundColor = ground * amb * 0.75f;
+            RenderSettings.fogColor = Color.Lerp(hor, top, 0.15f) * Mathf.Lerp(0.6f, 1f, daylight);
             RenderSettings.fogDensity = m_BaseFogDensity + w.fog * 0.018f + w.rain * 0.0025f + w.snow * 0.004f;
 
             RefreshReflection(sunElev, w.cloudCover);

@@ -224,7 +224,17 @@ namespace Oarai.EditorTools
             go.transform.SetPositionAndRotation(position, Quaternion.Euler(0f, yaw, 0f));
             go.AddComponent<Oarai.Character.CharacterController>();   // adds the Unity controller, movement and animation
             go.AddComponent<Oarai.Character.CharacterInteraction>();
-            go.layer = PhysicsLayerConfig.Character;   // the model is created at run time (CharacterAnimation)
+            go.layer = PhysicsLayerConfig.Character;
+            // The original yukata guest (step "character"); without it CharacterAnimation builds a stand-in at run time.
+            var guest = AssetDatabase.LoadAssetAtPath<GameObject>(HotelImporter.CharacterPrefab);
+            if (guest != null)
+            {
+                var model = (GameObject)PrefabUtility.InstantiatePrefab(guest, go.transform);
+                model.name = "Model";
+                model.transform.localPosition = Vector3.zero;
+                model.transform.localRotation = Quaternion.identity;
+            }
+            else Debug.LogWarning("[Oarai] Guest character prefab not found; run the 'character' step.");
         }
 
         static void BuildCameras(Vector3 lookAt)

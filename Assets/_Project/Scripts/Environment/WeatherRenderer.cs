@@ -47,7 +47,13 @@ namespace Oarai.Environment
             if (!m_HasState || instant)
             {
                 m_Shown = s; m_HasState = true;
-                if (instant) { m_Wetness = s.rain > 0.05f ? 0.85f : 0f; m_SnowCover = s.snow > 0.05f ? 0.8f : 0f; }
+                if (instant)
+                {
+                    m_Wetness = s.rain > 0.05f ? 0.85f : 0f; m_SnowCover = s.snow > 0.05f ? 0.8f : 0f;
+                    // Drops and flakes already in the air would keep falling for a few seconds after a jump to clear weather.
+                    if (s.rain < 0.01f && m_Rain != null) m_Rain.Clear(true);
+                    if (s.snow < 0.01f && m_Snow != null) m_Snow.Clear(true);
+                }
             }
         }
 

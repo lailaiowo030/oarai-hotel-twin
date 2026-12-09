@@ -62,7 +62,7 @@ namespace Oarai.Environment
                 if (sunUp)
                 {
                     intensity = m_SunIntensity * Mathf.SmoothStep(0f, 1f, Mathf.InverseLerp(-3f, 12f, sunElev)) * (1f - 0.78f * cloud) * (1f - 0.3f * w.fog);
-                    m_Sun.colorTemperature = Mathf.Lerp(2100f, 5700f, Mathf.SmoothStep(0f, 1f, Mathf.InverseLerp(0f, 35f, sunElev)));
+                    m_Sun.colorTemperature = Mathf.Lerp(2100f, 5300f, Mathf.SmoothStep(0f, 1f, Mathf.InverseLerp(0f, 40f, sunElev)));
                 }
                 else
                 {
@@ -86,13 +86,14 @@ namespace Oarai.Environment
             if (m_Color != null)
             {
                 m_Color.postExposure.value = Mathf.Lerp(0.15f, 0.55f, night) + lightning * 0.6f;
-                m_Color.saturation.value = Mathf.Lerp(12f, -4f, night) - 18f * Mathf.Clamp01(w.rain + w.fog * 0.5f);
+                m_Color.saturation.value = Mathf.Lerp(16f, -4f, night) - 18f * Mathf.Clamp01(w.rain + w.fog * 0.5f);
                 m_Color.contrast.value = Mathf.Lerp(10f, 4f, cloud);
             }
             if (m_White != null)
             {
                 float golden = Mathf.Clamp01(1f - Mathf.Abs(sunElev - 4f) / 10f) * (1f - cloud);
-                m_White.temperature.value = golden * 14f - night * 10f - w.rain * 6f;
+                // A slightly warm day (sunlit Japanese timber and stone), golden around sunrise and sunset, cool at night.
+                m_White.temperature.value = 6f * (1f - night) * (1f - 0.6f * cloud) + golden * 12f - night * 10f - w.rain * 6f;
             }
             if (m_Bloom != null) m_Bloom.intensity.value = Mathf.Lerp(0.45f, 1.1f, night);
             if (m_Vignette != null) m_Vignette.intensity.value = Mathf.Lerp(0.16f, 0.26f, night);

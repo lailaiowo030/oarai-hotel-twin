@@ -20,6 +20,7 @@ namespace Oarai.EditorTools
             ("textures", TextureBaker.BakeAll),
             ("materials", MaterialLibrary.BuildAll),
             ("hotel", HotelImporter.ImportAll),
+            ("character", HotelImporter.ImportCharacter),
             ("ui", UiAssets.CreateAll),
             ("scenes", SceneBuilder.BuildAll),
             ("navmesh", SceneBuilder.BakeNavMesh),

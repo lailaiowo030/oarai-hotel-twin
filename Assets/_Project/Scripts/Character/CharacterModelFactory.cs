@@ -52,7 +52,8 @@ namespace Oarai.Character
 
         static Material MakeMaterial(Color c)
         {
-            var shader = Shader.Find("Universal Render Pipeline/Lit") ?? Shader.Find("Standard");
+            var shader = Shader.Find("Universal Render Pipeline/Lit") ?? Shader.Find("Universal Render Pipeline/Simple Lit") ?? Shader.Find("Standard");
+            if (shader == null) { Debug.LogWarning("[Oarai] No lit shader for the stand-in character (assign the Guest model)."); return null; }
             var m = new Material(shader) { color = c };
             if (m.HasProperty("_Smoothness")) m.SetFloat("_Smoothness", 0.25f);
             return m;
