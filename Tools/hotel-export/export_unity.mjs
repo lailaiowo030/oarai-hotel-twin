@@ -7,7 +7,7 @@ const data = fs.readFileSync(IN + 'data.pinned.js', 'utf8'), nav = fs.readFileSy
 const r = await build({ entryPoints: [SRC + 'export_unity.js'], bundle: true, minify: false, format: 'iife', write: false, target: 'es2020', legalComments: 'none' });
 const safe = (s) => s.replace(/<\/script/gi, '<\\/script');
 fs.mkdirSync('/tmp/m3d/dist', { recursive: true });
-fs.writeFileSync('/tmp/m3d/dist/export_unity.html', `<!doctype html><meta charset="utf-8"><body><script>${safe(data)}</script><script>${safe(nav)}</script><script>${safe(r.outputFiles[0].text)}</script>`);
+fs.writeFileSync('/tmp/m3d/dist/export_unity.html', `<!doctype html><meta charset="utf-8"><body><script>window.__TEX_HI = 4;</script><script>${safe(data)}</script><script>${safe(nav)}</script><script>${safe(r.outputFiles[0].text)}</script>`);
 const exe = '/usr/bin/google-chrome';
 const b = await chromium.launch({ executablePath: exe, args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--no-sandbox', '--js-flags=--max-old-space-size=8192'] });
 const p = await b.newPage();

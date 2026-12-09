@@ -52,3 +52,6 @@ node export_unity.mjs <OaraiHotelTwin 倉庫根目錄>
 - 東側：兩台並排、朝海開門的電梯（`walkworld.js` 的 `LIFTS` 加 `twin`、`front`），電梯與吸菸區之間的圓形沙發，折返樓梯（先向海、再 90 度向左）下方的吸菸區，水藍色牆。
 - 泳池：出門先到右手邊的兒童圓池，再往前是大人用長方形池。
 
+
+## 圖案解析度（2026-12-09）
+`patches/core_texture_hires_20261209.patch`：`canvasTex` 依 `window.__TEX_HI` 放大畫布（最大 1024 px），圖案的畫法不變，只是線條與文字更清楚。`export_unity.mjs` 匯出時設為 4，所以 `HotelSource/textures` 的牆面、地板、標示圖案是原本的 4 倍解析度。

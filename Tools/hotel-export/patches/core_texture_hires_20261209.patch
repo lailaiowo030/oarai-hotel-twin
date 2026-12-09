@@ -1,0 +1,15 @@
+--- a/src/core.js	2026-12-09 08:04:09.160754759 +0000
++++ b/src/core.js	2026-12-09 08:04:09.161977358 +0000
+@@ -146,8 +146,11 @@
+ 
+ export const mat = (color, o = {}) => new THREE.MeshStandardMaterial({ color, roughness: 0.85, metalness: 0, ...o });
+ 
++/** 模様の解像度の倍率（Unity への書き出しでは window.__TEX_HI＝4 などで細かく描く。描き方は同じで、線と文字がくっきりする）。最大 1024 px。 */
++const TEX_HI = typeof window !== 'undefined' && window.__TEX_HI > 1 ? window.__TEX_HI : 1;
+ export function canvasTex(w, h, draw, o = {}) {
+-  const c = document.createElement('canvas'); c.width = w; c.height = h; draw(c.getContext('2d'), w, h);
++  const k = Math.max(1, Math.min(TEX_HI, Math.floor(1024 / Math.max(w, h))));
++  const c = document.createElement('canvas'); c.width = w * k; c.height = h * k; const g = c.getContext('2d'); if (k > 1) g.scale(k, k); draw(g, w, h);
+   const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.wrapS = t.wrapT = THREE.RepeatWrapping; t.anisotropy = 8; Object.assign(t, o); return t;
+ }
+ 

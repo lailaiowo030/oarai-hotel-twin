@@ -448,7 +448,7 @@
    "alphaTest": 0,
    "fabric": false,
    "map": "tex_cloak_sign",
-   "avg": "#3c4565"
+   "avg": "#3c4564"
   },
   {
    "name": "amenity_sign",
@@ -482,7 +482,7 @@
    "alphaTest": 0,
    "fabric": false,
    "map": "tex_samue_sign",
-   "avg": "#3c4564"
+   "avg": "#3b4564"
   },
   {
    "name": "shop_sake_sign",
@@ -533,7 +533,7 @@
    "alphaTest": 0,
    "fabric": false,
    "map": "tex_karaoke_sign_2",
-   "avg": "#493a2c"
+   "avg": "#49392c"
   },
   {
    "name": "karaoke_sign_3",
@@ -1544,7 +1544,7 @@
    "alphaTest": 0,
    "fabric": false,
    "map": "tex_slabTile",
-   "avg": "#ebe6db"
+   "avg": "#ebe6dc"
   },
   {
    "name": "tex_slate",
@@ -1595,7 +1595,7 @@
    "alphaTest": 0,
    "fabric": false,
    "map": "tex_carpet",
-   "avg": "#5a657f"
+   "avg": "#5a667f"
   },
   {
    "name": "tex_navyCarpet",
@@ -1697,7 +1697,7 @@
    "alphaTest": 0,
    "fabric": false,
    "map": "tex_barPanel",
-   "avg": "#ddb581"
+   "avg": "#ddb682"
   },
   {
    "name": "tex_roomCarpet",
@@ -1731,7 +1731,7 @@
    "alphaTest": 0,
    "fabric": false,
    "map": "tex_warmWood",
-   "avg": "#c9893f"
+   "avg": "#c98940"
   },
   {
    "name": "tex_tatami",
@@ -1765,7 +1765,7 @@
    "alphaTest": 0,
    "fabric": false,
    "map": "tex_ledge",
-   "avg": "#989085"
+   "avg": "#989084"
   },
   {
    "name": "floor_guide_map",
@@ -1782,7 +1782,7 @@
    "alphaTest": 0,
    "fabric": false,
    "map": "tex_floor_guide_map",
-   "avg": "#384261"
+   "avg": "#374260"
   },
   {
    "name": "paintBlue",
@@ -2424,7 +2424,7 @@
    "alphaTest": 0,
    "fabric": false,
    "map": "tex_hinodeSign",
-   "avg": "#b08250"
+   "avg": "#ac7f4e"
   },
   {
    "name": "teaPoster",
@@ -2490,7 +2490,7 @@
    "alphaTest": 0,
    "fabric": false,
    "map": "tex_neon_letsplay",
-   "avg": "#dbf054"
+   "avg": "#daef4f"
   },
   {
    "name": "dartboard",
@@ -2507,7 +2507,7 @@
    "alphaTest": 0,
    "fabric": false,
    "map": "tex_dartboard",
-   "avg": "#5b554b"
+   "avg": "#5c564c"
   },
   {
    "name": "dartboard_2",
@@ -2524,7 +2524,7 @@
    "alphaTest": 0,
    "fabric": false,
    "map": "tex_dartboard_2",
-   "avg": "#5b554b"
+   "avg": "#5c564c"
   },
   {
    "name": "dartboard_3",
@@ -2541,7 +2541,7 @@
    "alphaTest": 0,
    "fabric": false,
    "map": "tex_dartboard_3",
-   "avg": "#5b554b"
+   "avg": "#5c564c"
   },
   {
    "name": "dartboard_4",
@@ -2558,7 +2558,7 @@
    "alphaTest": 0,
    "fabric": false,
    "map": "tex_dartboard_4",
-   "avg": "#5b554b"
+   "avg": "#5c564c"
   },
   {
    "name": "coral",
@@ -2575,7 +2575,7 @@
    "alphaTest": 0,
    "fabric": false,
    "map": "tex_coral",
-   "avg": "#333332"
+   "avg": "#302f2e"
   },
   {
    "name": "sunahama_sign",
@@ -2592,7 +2592,7 @@
    "alphaTest": 0,
    "fabric": false,
    "map": "tex_sunahama_sign",
-   "avg": "#4ebdc8"
+   "avg": "#4dbdc8"
   },
   {
    "name": "horai_sign",
@@ -3948,7 +3948,7 @@
    "alphaTest": 0,
    "fabric": false,
    "map": "tex_turqWall",
-   "avg": "#3fb2be"
+   "avg": "#40b2be"
   },
   {
    "name": "tex_rattan",
@@ -3965,7 +3965,7 @@
    "alphaTest": 0,
    "fabric": false,
    "map": "tex_rattan",
-   "avg": "#73533a"
+   "avg": "#74553b"
   },
   {
    "name": "tex_hallCarpet",
@@ -4272,7 +4272,7 @@
    "alphaTest": 0,
    "fabric": false,
    "map": "tex_corridor",
-   "avg": "#2e365f"
+   "avg": "#2d365f"
   },
   {
    "name": "tex_roomWood",
@@ -4489,7 +4489,7 @@
    "alphaTest": 0,
    "fabric": false,
    "map": "tex_tufted",
-   "avg": "#718c99"
+   "avg": "#718b99"
   },
   {
    "name": "chairYG_fabric",
@@ -4602,7 +4602,7 @@
    "alphaTest": 0,
    "fabric": false,
    "map": "tex_copperArt",
-   "avg": "#7e5336"
+   "avg": "#7e5436"
   },
   {
    "name": "tex_tealGlass",
@@ -4619,7 +4619,7 @@
    "alphaTest": 0,
    "fabric": false,
    "map": "tex_tealGlass",
-   "avg": "#318f8c"
+   "avg": "#31908d"
   },
   {
    "name": "tex_checker",
@@ -4718,7 +4718,7 @@
    "alphaTest": 0,
    "fabric": false,
    "map": "tex_noren_men",
-   "avg": "#2a3e6e"
+   "avg": "#2a3e6d"
   },
   {
    "name": "mirror",
@@ -5220,7 +5220,7 @@
    "alphaTest": 0.5,
    "fabric": false,
    "map": "tex_wicker_dome",
-   "avg": "#d0d0d0"
+   "avg": "#9f9f9f"
   },
   {
    "name": "road",
@@ -5367,7 +5367,7 @@
    "alphaTest": 0,
    "fabric": false,
    "map": "tex_beach",
-   "avg": "#e4d4b2"
+   "avg": "#e4d4b3"
   },
   {
    "name": "tex_lawn",
@@ -5384,7 +5384,7 @@
    "alphaTest": 0,
    "fabric": false,
    "map": "tex_lawn",
-   "avg": "#9dbf86"
+   "avg": "#9ebf86"
   },
   {
    "name": "tex_poolDeck",
@@ -5910,656 +5910,656 @@
    "file": "tex_marble.png",
    "avg": "#f1efea",
    "alpha": 1,
-   "w": 256,
-   "h": 256
+   "w": 1024,
+   "h": 1024
   },
   {
    "name": "tex_cloak_sign",
    "file": "tex_cloak_sign.png",
-   "avg": "#3c4565",
+   "avg": "#3c4564",
    "alpha": 1,
-   "w": 256,
-   "h": 77
+   "w": 1024,
+   "h": 308
   },
   {
    "name": "tex_amenity_sign",
    "file": "tex_amenity_sign.png",
    "avg": "#e7e0d5",
    "alpha": 1,
-   "w": 256,
-   "h": 32
+   "w": 1024,
+   "h": 128
   },
   {
    "name": "tex_samue_sign",
    "file": "tex_samue_sign.png",
-   "avg": "#3c4564",
+   "avg": "#3b4564",
    "alpha": 1,
-   "w": 256,
-   "h": 32
+   "w": 1024,
+   "h": 128
   },
   {
    "name": "tex_shop_sake_sign",
    "file": "tex_shop_sake_sign.png",
    "avg": "#e0c9ca",
    "alpha": 1,
-   "w": 256,
-   "h": 91
+   "w": 1024,
+   "h": 364
   },
   {
    "name": "tex_karaoke_sign",
    "file": "tex_karaoke_sign.png",
    "avg": "#443528",
    "alpha": 1,
-   "w": 128,
-   "h": 128
+   "w": 512,
+   "h": 512
   },
   {
    "name": "tex_karaoke_sign_2",
    "file": "tex_karaoke_sign_2.png",
-   "avg": "#493a2c",
+   "avg": "#49392c",
    "alpha": 1,
-   "w": 128,
-   "h": 128
+   "w": 512,
+   "h": 512
   },
   {
    "name": "tex_karaoke_sign_3",
    "file": "tex_karaoke_sign_3.png",
    "avg": "#423326",
    "alpha": 1,
-   "w": 128,
-   "h": 128
+   "w": 512,
+   "h": 512
   },
   {
    "name": "tex_welcome_sign",
    "file": "tex_welcome_sign.png",
    "avg": "#eae2d4",
    "alpha": 1,
-   "w": 256,
-   "h": 48
+   "w": 1024,
+   "h": 192
   },
   {
    "name": "tex_slabTile",
    "file": "tex_slabTile.png",
-   "avg": "#ebe6db",
+   "avg": "#ebe6dc",
    "alpha": 1,
-   "w": 256,
-   "h": 256
+   "w": 1024,
+   "h": 1024
   },
   {
    "name": "tex_slate",
    "file": "tex_slate.png",
    "avg": "#888c93",
    "alpha": 1,
-   "w": 256,
-   "h": 128
+   "w": 1024,
+   "h": 512
   },
   {
    "name": "tex_plank",
    "file": "tex_plank.png",
    "avg": "#b2794c",
    "alpha": 1,
-   "w": 256,
-   "h": 256
+   "w": 1024,
+   "h": 1024
   },
   {
    "name": "tex_carpet",
    "file": "tex_carpet.png",
-   "avg": "#5a657f",
+   "avg": "#5a667f",
    "alpha": 1,
-   "w": 256,
-   "h": 256
+   "w": 1024,
+   "h": 1024
   },
   {
    "name": "tex_navyCarpet",
    "file": "tex_navyCarpet.png",
    "avg": "#242c52",
    "alpha": 1,
-   "w": 128,
-   "h": 128
+   "w": 512,
+   "h": 512
   },
   {
    "name": "tex_boh",
    "file": "tex_boh.png",
    "avg": "#dbd3c7",
    "alpha": 1,
-   "w": 128,
-   "h": 128
+   "w": 512,
+   "h": 512
   },
   {
    "name": "tex_tileNavy",
    "file": "tex_tileNavy.png",
    "avg": "#2f4682",
    "alpha": 1,
-   "w": 128,
-   "h": 128
+   "w": 512,
+   "h": 512
   },
   {
    "name": "tex_rib",
    "file": "tex_rib.png",
    "avg": "#a88763",
    "alpha": 1,
-   "w": 64,
-   "h": 16
+   "w": 256,
+   "h": 64
   },
   {
    "name": "tex_darkPlank",
    "file": "tex_darkPlank.png",
    "avg": "#432c21",
    "alpha": 1,
-   "w": 256,
-   "h": 256
+   "w": 1024,
+   "h": 1024
   },
   {
    "name": "tex_barPanel",
    "file": "tex_barPanel.png",
-   "avg": "#ddb581",
+   "avg": "#ddb682",
    "alpha": 1,
-   "w": 128,
-   "h": 128
+   "w": 512,
+   "h": 512
   },
   {
    "name": "tex_roomCarpet",
    "file": "tex_roomCarpet.png",
    "avg": "#5c5149",
    "alpha": 1,
-   "w": 128,
-   "h": 128
+   "w": 512,
+   "h": 512
   },
   {
    "name": "tex_warmWood",
    "file": "tex_warmWood.png",
-   "avg": "#c9893f",
+   "avg": "#c98940",
    "alpha": 1,
-   "w": 128,
-   "h": 128
+   "w": 512,
+   "h": 512
   },
   {
    "name": "tex_tatami",
    "file": "tex_tatami.png",
    "avg": "#cabf8e",
    "alpha": 1,
-   "w": 64,
-   "h": 128
+   "w": 256,
+   "h": 512
   },
   {
    "name": "tex_ledge",
    "file": "tex_ledge.png",
-   "avg": "#989085",
+   "avg": "#989084",
    "alpha": 1,
-   "w": 128,
-   "h": 128
+   "w": 512,
+   "h": 512
   },
   {
    "name": "tex_floor_guide_map",
    "file": "tex_floor_guide_map.png",
-   "avg": "#384261",
+   "avg": "#374260",
    "alpha": 1,
-   "w": 256,
-   "h": 209
+   "w": 1024,
+   "h": 836
   },
   {
    "name": "tex_sign",
    "file": "tex_sign.png",
    "avg": "#abaddc",
    "alpha": 1,
-   "w": 128,
-   "h": 55
+   "w": 512,
+   "h": 220
   },
   {
    "name": "tex_hinodeSign",
    "file": "tex_hinodeSign.png",
-   "avg": "#b08250",
-   "alpha": 0.7739468443627451,
-   "w": 256,
-   "h": 256
+   "avg": "#ac7f4e",
+   "alpha": 0.7754293927959367,
+   "w": 1024,
+   "h": 1024
   },
   {
    "name": "tex_teaPoster",
    "file": "tex_teaPoster.png",
    "avg": "#d3d2c9",
    "alpha": 1,
-   "w": 128,
-   "h": 185
+   "w": 512,
+   "h": 740
   },
   {
    "name": "tex_neon_letsplay",
    "file": "tex_neon_letsplay.png",
-   "avg": "#dbf054",
+   "avg": "#daef4f",
    "alpha": 1,
-   "w": 256,
-   "h": 64
+   "w": 1024,
+   "h": 256
   },
   {
    "name": "tex_dartboard",
    "file": "tex_dartboard.png",
-   "avg": "#5b554b",
+   "avg": "#5c564c",
    "alpha": 1,
-   "w": 128,
-   "h": 128
+   "w": 512,
+   "h": 512
   },
   {
    "name": "tex_dartboard_2",
    "file": "tex_dartboard_2.png",
-   "avg": "#5b554b",
+   "avg": "#5c564c",
    "alpha": 1,
-   "w": 128,
-   "h": 128
+   "w": 512,
+   "h": 512
   },
   {
    "name": "tex_dartboard_3",
    "file": "tex_dartboard_3.png",
-   "avg": "#5b554b",
+   "avg": "#5c564c",
    "alpha": 1,
-   "w": 128,
-   "h": 128
+   "w": 512,
+   "h": 512
   },
   {
    "name": "tex_dartboard_4",
    "file": "tex_dartboard_4.png",
-   "avg": "#5b554b",
+   "avg": "#5c564c",
    "alpha": 1,
-   "w": 128,
-   "h": 128
+   "w": 512,
+   "h": 512
   },
   {
    "name": "tex_coral",
    "file": "tex_coral.png",
-   "avg": "#333332",
-   "alpha": 0.19075400868178596,
-   "w": 256,
-   "h": 249
+   "avg": "#302f2e",
+   "alpha": 0.19046866464017836,
+   "w": 1024,
+   "h": 996
   },
   {
    "name": "tex_sunahama_sign",
    "file": "tex_sunahama_sign.png",
-   "avg": "#4ebdc8",
+   "avg": "#4dbdc8",
    "alpha": 1,
-   "w": 256,
-   "h": 53
+   "w": 1024,
+   "h": 212
   },
   {
    "name": "tex_horai_sign",
    "file": "tex_horai_sign.png",
    "avg": "#574332",
    "alpha": 1,
-   "w": 256,
-   "h": 59
+   "w": 1024,
+   "h": 236
   },
   {
    "name": "tex_herring",
    "file": "tex_herring.png",
    "avg": "#b67548",
    "alpha": 1,
-   "w": 256,
-   "h": 256
+   "w": 1024,
+   "h": 1024
   },
   {
    "name": "tex_seaPlank",
    "file": "tex_seaPlank.png",
    "avg": "#5c4332",
    "alpha": 1,
-   "w": 256,
-   "h": 256
+   "w": 1024,
+   "h": 1024
   },
   {
    "name": "tex_counterNavy",
    "file": "tex_counterNavy.png",
    "avg": "#3a4b69",
    "alpha": 1,
-   "w": 128,
-   "h": 128
+   "w": 512,
+   "h": 512
   },
   {
    "name": "tex_brickGrey",
    "file": "tex_brickGrey.png",
    "avg": "#93928f",
    "alpha": 1,
-   "w": 128,
-   "h": 64
+   "w": 512,
+   "h": 256
   },
   {
    "name": "tex_flutedBlue",
    "file": "tex_flutedBlue.png",
    "avg": "#4274ab",
    "alpha": 1,
-   "w": 64,
-   "h": 16
+   "w": 256,
+   "h": 64
   },
   {
    "name": "tex_marbleGrey",
    "file": "tex_marbleGrey.png",
    "avg": "#cfd1d4",
    "alpha": 1,
-   "w": 256,
-   "h": 256
+   "w": 1024,
+   "h": 1024
   },
   {
    "name": "tex_tealCarpet",
    "file": "tex_tealCarpet.png",
    "avg": "#22647e",
    "alpha": 1,
-   "w": 256,
-   "h": 256
+   "w": 1024,
+   "h": 1024
   },
   {
    "name": "tex_greyCarpet",
    "file": "tex_greyCarpet.png",
    "avg": "#a7a9a8",
    "alpha": 1,
-   "w": 128,
-   "h": 128
+   "w": 512,
+   "h": 512
   },
   {
    "name": "tex_darkTile",
    "file": "tex_darkTile.png",
    "avg": "#4b4641",
    "alpha": 1,
-   "w": 128,
-   "h": 128
+   "w": 512,
+   "h": 512
   },
   {
    "name": "tex_sand",
    "file": "tex_sand.png",
    "avg": "#f0e9dd",
    "alpha": 1,
-   "w": 128,
-   "h": 128
+   "w": 512,
+   "h": 512
   },
   {
    "name": "tex_turqWall",
    "file": "tex_turqWall.png",
-   "avg": "#3fb2be",
+   "avg": "#40b2be",
    "alpha": 1,
-   "w": 64,
-   "h": 64
+   "w": 256,
+   "h": 256
   },
   {
    "name": "tex_rattan",
    "file": "tex_rattan.png",
-   "avg": "#73533a",
+   "avg": "#74553b",
    "alpha": 1,
-   "w": 64,
-   "h": 64
+   "w": 256,
+   "h": 256
   },
   {
    "name": "tex_hallCarpet",
    "file": "tex_hallCarpet.png",
    "avg": "#623338",
    "alpha": 1,
-   "w": 128,
-   "h": 128
+   "w": 512,
+   "h": 512
   },
   {
    "name": "tex_wallpaper",
    "file": "tex_wallpaper.png",
    "avg": "#d6d1ca",
    "alpha": 1,
-   "w": 64,
-   "h": 64
+   "w": 256,
+   "h": 256
   },
   {
    "name": "tex_corridor",
    "file": "tex_corridor.png",
-   "avg": "#2e365f",
+   "avg": "#2d365f",
    "alpha": 1,
-   "w": 128,
-   "h": 128
+   "w": 512,
+   "h": 512
   },
   {
    "name": "tex_roomWood",
    "file": "tex_roomWood.png",
    "avg": "#d2b790",
    "alpha": 1,
-   "w": 256,
-   "h": 256
+   "w": 1024,
+   "h": 1024
   },
   {
    "name": "tex_blueWave",
    "file": "tex_blueWave.png",
    "avg": "#5d98bf",
    "alpha": 1,
-   "w": 256,
-   "h": 64
+   "w": 1024,
+   "h": 256
   },
   {
    "name": "tex_roomTatami",
    "file": "tex_roomTatami.png",
    "avg": "#cfc694",
    "alpha": 1,
-   "w": 64,
-   "h": 128
+   "w": 256,
+   "h": 512
   },
   {
    "name": "tex_deck",
    "file": "tex_deck.png",
    "avg": "#775f4c",
    "alpha": 1,
-   "w": 64,
-   "h": 256
+   "w": 256,
+   "h": 1024
   },
   {
    "name": "tex_roomDark",
    "file": "tex_roomDark.png",
    "avg": "#4d3727",
    "alpha": 1,
-   "w": 128,
-   "h": 128
+   "w": 512,
+   "h": 512
   },
   {
    "name": "tex_shibori",
    "file": "tex_shibori.png",
    "avg": "#a3bad4",
    "alpha": 1,
-   "w": 128,
-   "h": 128
+   "w": 512,
+   "h": 512
   },
   {
    "name": "tex_pebble",
    "file": "tex_pebble.png",
    "avg": "#dedad1",
    "alpha": 1,
-   "w": 64,
-   "h": 64
+   "w": 256,
+   "h": 256
   },
   {
    "name": "tex_deepBlue",
    "file": "tex_deepBlue.png",
    "avg": "#285492",
    "alpha": 1,
-   "w": 64,
-   "h": 64
+   "w": 256,
+   "h": 256
   },
   {
    "name": "tex_tufted",
    "file": "tex_tufted.png",
-   "avg": "#718c99",
+   "avg": "#718b99",
    "alpha": 1,
-   "w": 64,
-   "h": 64
+   "w": 256,
+   "h": 256
   },
   {
    "name": "tex_copperArt",
    "file": "tex_copperArt.png",
-   "avg": "#7e5336",
+   "avg": "#7e5436",
    "alpha": 1,
-   "w": 128,
-   "h": 64
+   "w": 512,
+   "h": 256
   },
   {
    "name": "tex_tealGlass",
    "file": "tex_tealGlass.png",
-   "avg": "#318f8c",
+   "avg": "#31908d",
    "alpha": 1,
-   "w": 64,
-   "h": 64
+   "w": 256,
+   "h": 256
   },
   {
    "name": "tex_checker",
    "file": "tex_checker.png",
    "avg": "#dec9c0",
    "alpha": 1,
-   "w": 64,
-   "h": 64
+   "w": 256,
+   "h": 256
   },
   {
    "name": "tex_noren_women",
    "file": "tex_noren_women.png",
    "avg": "#93323e",
    "alpha": 1,
-   "w": 128,
-   "h": 116
+   "w": 512,
+   "h": 464
   },
   {
    "name": "tex_noren_men",
    "file": "tex_noren_men.png",
-   "avg": "#2a3e6e",
+   "avg": "#2a3e6d",
    "alpha": 1,
-   "w": 128,
-   "h": 116
+   "w": 512,
+   "h": 464
   },
   {
    "name": "tex_brick",
    "file": "tex_brick.png",
    "avg": "#dacfad",
    "alpha": 1,
-   "w": 128,
-   "h": 64
+   "w": 512,
+   "h": 256
   },
   {
    "name": "tex_locker",
    "file": "tex_locker.png",
    "avg": "#cdad81",
    "alpha": 1,
-   "w": 64,
-   "h": 64
+   "w": 256,
+   "h": 256
   },
   {
    "name": "tex_bathFloor",
    "file": "tex_bathFloor.png",
    "avg": "#543d31",
    "alpha": 1,
-   "w": 128,
-   "h": 128
+   "w": 512,
+   "h": 512
   },
   {
    "name": "tex_bathTile",
    "file": "tex_bathTile.png",
    "avg": "#733b31",
    "alpha": 1,
-   "w": 128,
-   "h": 128
+   "w": 512,
+   "h": 512
   },
   {
    "name": "tex_archWood",
    "file": "tex_archWood.png",
    "avg": "#cca66b",
    "alpha": 1,
-   "w": 8,
-   "h": 64
+   "w": 32,
+   "h": 256
   },
   {
    "name": "tex_wicker_dome",
    "file": "tex_wicker_dome.png",
-   "avg": "#d0d0d0",
-   "alpha": 0.6075884650735294,
-   "w": 64,
-   "h": 64
+   "avg": "#9f9f9f",
+   "alpha": 0.6001024433210784,
+   "w": 256,
+   "h": 256
   },
   {
    "name": "tex_parasol",
    "file": "tex_parasol.png",
    "avg": "#bda9bc",
    "alpha": 1,
-   "w": 192,
-   "h": 8
+   "w": 768,
+   "h": 32
   },
   {
    "name": "tex_pave",
    "file": "tex_pave.png",
    "avg": "#dad3c3",
    "alpha": 1,
-   "w": 256,
-   "h": 256
+   "w": 1024,
+   "h": 1024
   },
   {
    "name": "tex_beach",
    "file": "tex_beach.png",
-   "avg": "#e4d4b2",
+   "avg": "#e4d4b3",
    "alpha": 1,
-   "w": 256,
-   "h": 256
+   "w": 1024,
+   "h": 1024
   },
   {
    "name": "tex_lawn",
    "file": "tex_lawn.png",
-   "avg": "#9dbf86",
+   "avg": "#9ebf86",
    "alpha": 1,
-   "w": 256,
-   "h": 256
+   "w": 1024,
+   "h": 1024
   },
   {
    "name": "tex_poolDeck",
    "file": "tex_poolDeck.png",
    "avg": "#bcb3a5",
    "alpha": 1,
-   "w": 128,
-   "h": 128
+   "w": 512,
+   "h": 512
   },
   {
    "name": "tex_poolTile",
    "file": "tex_poolTile.png",
    "avg": "#99d5e5",
    "alpha": 1,
-   "w": 64,
-   "h": 64
+   "w": 256,
+   "h": 256
   },
   {
    "name": "tex_m_ffffff",
    "file": "tex_m_ffffff.png",
    "avg": "#c5cace",
    "alpha": 1,
-   "w": 256,
-   "h": 256
+   "w": 1024,
+   "h": 1024
   },
   {
    "name": "tex_m_ffffff_2",
    "file": "tex_m_ffffff_2.png",
    "avg": "#b1bbc1",
    "alpha": 1,
-   "w": 256,
-   "h": 256
+   "w": 1024,
+   "h": 1024
   },
   {
    "name": "tex_m_ffffff_3",
    "file": "tex_m_ffffff_3.png",
    "avg": "#95a5af",
    "alpha": 1,
-   "w": 256,
-   "h": 256
+   "w": 1024,
+   "h": 1024
   },
   {
    "name": "tex_m_ffffff_4",
    "file": "tex_m_ffffff_4.png",
    "avg": "#d9dee3",
    "alpha": 1,
-   "w": 512,
-   "h": 128
+   "w": 1024,
+   "h": 256
   },
   {
    "name": "tex_lattice",
    "file": "tex_lattice.png",
    "avg": "#b9bdbd",
    "alpha": 1,
-   "w": 64,
-   "h": 64
+   "w": 256,
+   "h": 256
   },
   {
    "name": "tex_louver",
    "file": "tex_louver.png",
    "avg": "#b9b9b5",
    "alpha": 1,
-   "w": 16,
-   "h": 64
+   "w": 64,
+   "h": 256
   }
  ]
 }

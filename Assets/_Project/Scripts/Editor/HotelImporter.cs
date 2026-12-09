@@ -191,13 +191,13 @@ namespace Oarai.EditorTools
                 bool changed = !File.Exists(dst) || !SameBytes(File.ReadAllBytes(dst), File.ReadAllBytes(src));
                 if (changed) { File.Copy(src, dst, true); AssetDatabase.ImportAsset(dst, ImportAssetOptions.ForceUpdate); }
                 var imp = (TextureImporter)AssetImporter.GetAtPath(dst);
-                if (imp != null && (imp.wrapMode != TextureWrapMode.Repeat || imp.anisoLevel != 4 || changed))
+                if (imp != null && (imp.wrapMode != TextureWrapMode.Repeat || imp.anisoLevel != 8 || changed))
                 {
                     imp.textureType = TextureImporterType.Default;
                     imp.sRGBTexture = true;
                     imp.wrapMode = TextureWrapMode.Repeat;
                     imp.filterMode = FilterMode.Trilinear;
-                    imp.anisoLevel = 4;
+                    imp.anisoLevel = 8;   // floors and long walls are seen at grazing angles: keep their pattern sharp
                     imp.mipmapEnabled = true;
                     imp.alphaIsTransparency = t.alpha < 0.99f;
                     imp.textureCompression = TextureImporterCompression.CompressedHQ;
@@ -255,8 +255,10 @@ namespace Oarai.EditorTools
             }
 
             if (m.metalness >= 0.5f || n == "gold" || n == "brass" || n == "chrome" || n == "alu" || l.StartsWith("steel") || l.StartsWith("silver") || n == "walk_handle" || n == "walk_lift_door" || n == "pole")
-                return n == "gold" || n == "brass" || n == "walk_handle" ? "Metal" : (n == "steelD" || n == "metalB" || n == "walk_frame") ? "MetalDark" : "Chrome";
+                return n == "gold" || n == "goldRod" || n == "brass" || n == "walk_handle" ? "Metal" : (n == "steelD" || n == "metalB" || n == "walk_frame") ? "MetalDark" : "Chrome";
             if (n == "tatami") return "Tatami";
+            if (n == "rattanN" || n.StartsWith("samue")) return "Fabric";      // woven rattan seats and folded samue robes read as weave, not plaster
+            if (n == "lockerW") return "WoodLight";
             if (m.fabric || l.EndsWith("_fabric") || l.Contains("carpet") || l.StartsWith("runner") || l.StartsWith("cush") || l.StartsWith("woven") || n == "linen" || n == "rope" || n == "denim" || n == "stitch" || l.StartsWith("curtain") || n == "blind")
                 return l.Contains("carpet") || l.StartsWith("runner") ? "Carpet" : "Fabric";
             if (l.Contains("wood") || n == "oak" || n == "hinoki" || n == "walk_door" || n == "walk_doorTrim" || n == "kraft" || n == "cubby" || n == "cubbyW" || n == "tableW" || n == "rattan" || n == "rattanM" || n == "wicker" || n == "sash")
@@ -374,6 +376,7 @@ namespace Oarai.EditorTools
             BuildDoors(root.transform, doorLeaves);
             if (chunk.StartsWith("Floor_")) BuildElevatorPanels(root.transform, header.floor);
             BuildLights(root.transform, chunk, header.floor);
+            if (chunk.StartsWith("Floor_")) BuildReflectionProbes(root.transform, header.floor);
             if (chunk == "Site") BuildSiteBounds(root.transform);
 
             SaveMeshes(meshAssetPath, meshes);
@@ -611,6 +614,60 @@ namespace Oarai.EditorTools
                 il.nightIntensity = site ? 1.6f : 1.2f;
                 il.dayFactor = site ? 0f : 0.35f;
             }
+        }
+
+        // ---- interior reflection probes -------------------------------------------------------------------------------
+        /// <summary>
+        /// Box-projected probes over the floor's outline, in cells of at most ~13 m, so indoor surfaces reflect the
+        /// room around them (lamps, wood, windows) instead of the sky probe. Rendered at run time by InteriorProbeSet.
+        /// Public floors (lobby, dining, bath) get sharper probes than the guest-room floors.
+        /// </summary>
+        static void BuildReflectionProbes(Transform root, int floor)
+        {
+            FloorData f = null;
+            if (s_Data?.floors != null) foreach (var x in s_Data.floors) if (x.id == floor) f = x;
+            if (f == null || f.rects == null) return;
+            var parent = new GameObject("ReflectionProbes").transform;
+            parent.SetParent(root, false);
+            int res = floor == 1 || floor == 2 || floor == 9 ? 128 : 64;
+            int mask = ~((1 << PhysicsLayerConfig.Character) | (1 << PhysicsLayerConfig.Trigger) | (1 << PhysicsLayerConfig.Interactable) | (1 << 5));
+            float h = Mathf.Max(2.6f, f.height), eye = Mathf.Min(1.5f, h * 0.45f);
+            var probes = new List<ReflectionProbe>();
+            foreach (var r in f.rects)
+            {
+                float w = r.x1 - r.x0, d = r.z1 - r.z0;
+                if (w < 1f || d < 1f) continue;
+                int nx = Mathf.Max(1, Mathf.CeilToInt(w / 13f)), nz = Mathf.Max(1, Mathf.CeilToInt(d / 13f));
+                for (int i = 0; i < nx; i++)
+                for (int j = 0; j < nz; j++)
+                {
+                    float x0 = r.x0 + w * i / nx, x1 = r.x0 + w * (i + 1) / nx, z0 = r.z0 + d * j / nz, z1 = r.z0 + d * (j + 1) / nz;
+                    var go = new GameObject($"Probe_{floor}F_{probes.Count:00}");
+                    go.transform.SetParent(parent, false);
+                    go.transform.position = new Vector3((x0 + x1) / 2f - 59f, f.elevation + eye, (z0 + z1) / 2f - 10f);
+                    var p = go.AddComponent<ReflectionProbe>();
+                    p.mode = UnityEngine.Rendering.ReflectionProbeMode.Realtime;
+                    p.refreshMode = UnityEngine.Rendering.ReflectionProbeRefreshMode.ViaScripting;
+                    p.timeSlicingMode = UnityEngine.Rendering.ReflectionProbeTimeSlicingMode.NoTimeSlicing;
+                    p.resolution = res;
+                    p.hdr = true;
+                    p.boxProjection = true;
+                    p.size = new Vector3(x1 - x0, h - 0.05f, z1 - z0);
+                    p.center = new Vector3(0f, h / 2f - eye, 0f);
+                    p.blendDistance = 0.8f;
+                    p.importance = 1;
+                    p.nearClipPlane = 0.05f;
+                    p.farClipPlane = 80f;
+                    p.shadowDistance = 25f;
+                    p.cullingMask = mask;
+                    p.clearFlags = UnityEngine.Rendering.ReflectionProbeClearFlags.Skybox;
+                    p.intensity = 1f;
+                    probes.Add(p);
+                }
+            }
+            var set = parent.gameObject.AddComponent<InteriorProbeSet>();
+            set.floor = floor;
+            set.probes = probes.ToArray();
         }
 
         // ---- site bounds ----------------------------------------------------------------------------------------------
