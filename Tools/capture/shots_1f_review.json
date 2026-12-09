@@ -1,0 +1,16 @@
+{
+  "shots": [
+    { "name": "front_desk", "spawn": "lobby", "plan": [55.0, 2.6], "yaw": 0, "pitch": 6, "mode": "FirstPerson", "hour": 13, "weather": "Clear" },
+    { "name": "lobby_hearth", "spawn": "lobby", "plan": [72.9, 19.0], "yaw": 25, "pitch": 2, "mode": "FirstPerson", "hour": 15, "weather": "Clear" },
+    { "name": "lounge_cabinet", "spawn": "lobby", "plan": [51.8, 19.6], "yaw": 270, "pitch": 4, "mode": "FirstPerson", "hour": 19, "weather": "Clear" },
+    { "name": "lounge_bar", "spawn": "lobby", "plan": [53.5, 18.3], "yaw": 75, "pitch": 8, "mode": "FirstPerson", "hour": 13, "weather": "Clear" },
+    { "name": "karaoke_A", "spawn": "lobby", "plan": [42.3, 17.2], "yaw": 0, "pitch": 12, "mode": "FirstPerson", "hour": 20, "weather": "Clear" },
+    { "name": "karaoke_B", "spawn": "lobby", "plan": [43.9, 16.9], "yaw": 0, "pitch": 18, "mode": "FirstPerson", "hour": 20, "weather": "Clear" },
+    { "name": "east_lifts_sofa", "spawn": "lobby", "plan": [37.0, 20.6], "yaw": 235, "pitch": 6, "mode": "FirstPerson", "hour": 14, "weather": "Clear" },
+    { "name": "east_stair_smoking", "spawn": "lobby", "plan": [38.3, 19.6], "yaw": 0, "pitch": -4, "mode": "FirstPerson", "hour": 14, "weather": "Clear" },
+    { "name": "pool_kids_first", "spawn": "pool", "plan": [28.4, 28.8], "yaw": 0, "pitch": 12, "mode": "FirstPerson", "hour": 11, "weather": "Clear" },
+    { "name": "char_back", "spawn": "entrance", "mode": "ThirdPerson", "hour": 10, "weather": "Clear" },
+    { "name": "char_face", "mode": "Free", "pose": [8.2, 1.3, -17.2, 180, 4], "hour": 10, "weather": "Clear" },
+    { "name": "char_side", "mode": "Free", "pose": [10.0, 1.15, -19.0, 270, 3], "hour": 10, "weather": "Clear" }
+  ]
+}
