@@ -1,0 +1,14 @@
+{
+    "name": "Oarai.Interaction",
+    "rootNamespace": "Oarai.Interaction",
+    "references": [ "Oarai.Core", "Oarai.Data", "Oarai.Physics", "Oarai.World" ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

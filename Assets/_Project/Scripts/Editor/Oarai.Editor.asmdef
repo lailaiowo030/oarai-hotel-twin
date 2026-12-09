@@ -1,0 +1,20 @@
+{
+    "name": "Oarai.Editor",
+    "rootNamespace": "Oarai.EditorTools",
+    "references": [
+        "Oarai.Core", "Oarai.Data", "Oarai.Physics", "Oarai.Streaming", "Oarai.World", "Oarai.Interaction",
+        "Oarai.Character", "Oarai.Camera", "Oarai.Environment", "Oarai.UI", "Oarai.Automation",
+        "Unity.RenderPipelines.Universal.Runtime", "Unity.RenderPipelines.Core.Runtime", "Unity.RenderPipelines.Universal.Editor",
+        "Unity.Cinemachine", "Unity.InputSystem", "Unity.AI.Navigation", "Unity.AI.Navigation.Editor",
+        "Unity.Addressables", "Unity.Addressables.Editor", "Unity.ResourceManager", "Unity.ProBuilder"
+    ],
+    "includePlatforms": [ "Editor" ],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

@@ -1,0 +1,247 @@
+{
+    "name": "OaraiControls",
+    "maps": [
+        {
+            "name": "Player",
+            "actions": [
+                {
+                    "name": "Move",
+                    "type": "Value",
+                    "expectedControlType": "Vector2"
+                },
+                {
+                    "name": "Look",
+                    "type": "Value",
+                    "expectedControlType": "Vector2"
+                },
+                {
+                    "name": "Jump",
+                    "type": "Button"
+                },
+                {
+                    "name": "Sprint",
+                    "type": "Button"
+                },
+                {
+                    "name": "Interact",
+                    "type": "Button"
+                },
+                {
+                    "name": "CycleCamera",
+                    "type": "Button"
+                },
+                {
+                    "name": "Zoom",
+                    "type": "Value",
+                    "expectedControlType": "Axis"
+                },
+                {
+                    "name": "FlyUp",
+                    "type": "Button"
+                },
+                {
+                    "name": "FlyDown",
+                    "type": "Button"
+                }
+            ],
+            "bindings": [
+                {
+                    "name": "WASD",
+                    "path": "2DVector",
+                    "action": "Move",
+                    "isComposite": true
+                },
+                {
+                    "name": "up",
+                    "path": "<Keyboard>/w",
+                    "action": "Move",
+                    "isPartOfComposite": true
+                },
+                {
+                    "name": "down",
+                    "path": "<Keyboard>/s",
+                    "action": "Move",
+                    "isPartOfComposite": true
+                },
+                {
+                    "name": "left",
+                    "path": "<Keyboard>/a",
+                    "action": "Move",
+                    "isPartOfComposite": true
+                },
+                {
+                    "name": "right",
+                    "path": "<Keyboard>/d",
+                    "action": "Move",
+                    "isPartOfComposite": true
+                },
+                {
+                    "name": "Arrows",
+                    "path": "2DVector",
+                    "action": "Move",
+                    "isComposite": true
+                },
+                {
+                    "name": "up",
+                    "path": "<Keyboard>/upArrow",
+                    "action": "Move",
+                    "isPartOfComposite": true
+                },
+                {
+                    "name": "down",
+                    "path": "<Keyboard>/downArrow",
+                    "action": "Move",
+                    "isPartOfComposite": true
+                },
+                {
+                    "name": "left",
+                    "path": "<Keyboard>/leftArrow",
+                    "action": "Move",
+                    "isPartOfComposite": true
+                },
+                {
+                    "name": "right",
+                    "path": "<Keyboard>/rightArrow",
+                    "action": "Move",
+                    "isPartOfComposite": true
+                },
+                {
+                    "path": "<Gamepad>/leftStick",
+                    "action": "Move"
+                },
+                {
+                    "path": "<Mouse>/delta",
+                    "action": "Look",
+                    "processors": "ScaleVector2(x=0.05,y=0.05)"
+                },
+                {
+                    "path": "<Gamepad>/rightStick",
+                    "action": "Look",
+                    "processors": "ScaleVector2(x=2.2,y=2.2)"
+                },
+                {
+                    "path": "<Keyboard>/space",
+                    "action": "Jump"
+                },
+                {
+                    "path": "<Gamepad>/buttonSouth",
+                    "action": "Jump"
+                },
+                {
+                    "path": "<Keyboard>/leftShift",
+                    "action": "Sprint"
+                },
+                {
+                    "path": "<Gamepad>/leftStickPress",
+                    "action": "Sprint"
+                },
+                {
+                    "path": "<Keyboard>/e",
+                    "action": "Interact"
+                },
+                {
+                    "path": "<Mouse>/leftButton",
+                    "action": "Interact"
+                },
+                {
+                    "path": "<Gamepad>/buttonWest",
+                    "action": "Interact"
+                },
+                {
+                    "path": "<Keyboard>/v",
+                    "action": "CycleCamera"
+                },
+                {
+                    "path": "<Gamepad>/buttonNorth",
+                    "action": "CycleCamera"
+                },
+                {
+                    "path": "<Mouse>/scroll/y",
+                    "action": "Zoom",
+                    "processors": "Scale(factor=0.01)"
+                },
+                {
+                    "name": "Shoulders",
+                    "path": "1DAxis",
+                    "action": "Zoom",
+                    "isComposite": true
+                },
+                {
+                    "name": "negative",
+                    "path": "<Gamepad>/rightShoulder",
+                    "action": "Zoom",
+                    "isPartOfComposite": true
+                },
+                {
+                    "name": "positive",
+                    "path": "<Gamepad>/leftShoulder",
+                    "action": "Zoom",
+                    "isPartOfComposite": true
+                },
+                {
+                    "path": "<Keyboard>/e",
+                    "action": "FlyUp"
+                },
+                {
+                    "path": "<Keyboard>/space",
+                    "action": "FlyUp"
+                },
+                {
+                    "path": "<Gamepad>/rightTrigger",
+                    "action": "FlyUp"
+                },
+                {
+                    "path": "<Keyboard>/q",
+                    "action": "FlyDown"
+                },
+                {
+                    "path": "<Keyboard>/leftCtrl",
+                    "action": "FlyDown"
+                },
+                {
+                    "path": "<Gamepad>/leftTrigger",
+                    "action": "FlyDown"
+                }
+            ]
+        },
+        {
+            "name": "Global",
+            "actions": [
+                {
+                    "name": "Pause",
+                    "type": "Button"
+                },
+                {
+                    "name": "Map",
+                    "type": "Button"
+                },
+                {
+                    "name": "Environment",
+                    "type": "Button"
+                }
+            ],
+            "bindings": [
+                {
+                    "path": "<Keyboard>/escape",
+                    "action": "Pause"
+                },
+                {
+                    "path": "<Gamepad>/start",
+                    "action": "Pause"
+                },
+                {
+                    "path": "<Keyboard>/m",
+                    "action": "Map"
+                },
+                {
+                    "path": "<Gamepad>/select",
+                    "action": "Map"
+                },
+                {
+                    "path": "<Keyboard>/t",
+                    "action": "Environment"
+                }
+            ]
+        }
+    ]
+}

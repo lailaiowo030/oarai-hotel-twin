@@ -1,0 +1,14 @@
+{
+    "name": "Oarai.Automation",
+    "rootNamespace": "Oarai.Automation",
+    "references": [ "Oarai.Core", "Oarai.Data", "Oarai.World", "Oarai.Environment", "Oarai.Camera", "Oarai.Character", "Oarai.UI" ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

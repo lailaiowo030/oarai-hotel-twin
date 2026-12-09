@@ -1,0 +1,14 @@
+{
+    "name": "Oarai.Physics",
+    "rootNamespace": "Oarai.PhysicsSystem",
+    "references": [ "Oarai.Core", "Oarai.Data" ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

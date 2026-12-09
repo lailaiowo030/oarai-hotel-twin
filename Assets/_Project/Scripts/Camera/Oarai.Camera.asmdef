@@ -1,0 +1,14 @@
+{
+    "name": "Oarai.Camera",
+    "rootNamespace": "Oarai.CameraSystem",
+    "references": [ "Oarai.Core", "Oarai.Physics", "Oarai.Character", "Unity.Cinemachine", "Unity.InputSystem" ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

@@ -1,0 +1,24 @@
+{
+    "name": "Oarai.UI",
+    "rootNamespace": "Oarai.UI",
+    "references": [
+        "Oarai.Core",
+        "Oarai.Data",
+        "Oarai.World",
+        "Oarai.Physics",
+        "Oarai.Environment",
+        "Oarai.Camera",
+        "Oarai.Interaction",
+        "Oarai.Character",
+        "Unity.InputSystem"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}
