@@ -261,7 +261,7 @@ namespace Oarai.EditorTools
             Set(manager, "m_MainCamera", cam);
             Set(manager, "m_FirstPerson", Rig<FirstPersonCamera>("CM First Person"));
             Set(manager, "m_ThirdPerson", Rig<ThirdPersonCamera>("CM Third Person"));
-            Set(manager, "m_Free", Rig<FreeCamera>("CM Free"));
+            Set(manager, "m_Free", Rig<Oarai.CameraSystem.FreeCamera>("CM Free"));
         }
 
         // ---- NavMesh --------------------------------------------------------------------------------------------------
