@@ -18,11 +18,17 @@ namespace Oarai.EditorTools
         {
             var outDir = Path.Combine("Logs", "ShaderGraph");
             Directory.CreateDirectory(outDir);
-            var importer = Type.GetType("UnityEditor.ShaderGraph.ShaderGraphImporter, Unity.ShaderGraph.Editor");
+            Type importer = null;
+            foreach (var asm in AppDomain.CurrentDomain.GetAssemblies())
+            {
+                importer = asm.GetType("UnityEditor.ShaderGraph.ShaderGraphImporter", false);
+                if (importer != null) break;
+            }
             MethodInfo getText = null;
             if (importer != null)
                 foreach (var m in importer.GetMethods(BindingFlags.Static | BindingFlags.NonPublic | BindingFlags.Public))
                     if (m.Name == "GetShaderText" && m.GetParameters().Length == 2) { getText = m; break; }
+            if (getText == null) Debug.LogWarning($"[Oarai] ShaderGraphImporter.GetShaderText not found (type {(importer == null ? "missing" : "found")}).");
 
             foreach (var guid in AssetDatabase.FindAssets("t:Shader", new[] { OaraiPaths.ShaderGraphs }))
             {
