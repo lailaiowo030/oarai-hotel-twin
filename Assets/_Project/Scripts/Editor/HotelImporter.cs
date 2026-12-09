@@ -88,12 +88,15 @@ namespace Oarai.EditorTools
 
         // ---- the original guest character (yukata) ----------------------------------------------------------------
         /// <summary>
-        /// Builds Prefabs/Character/Guest.prefab from HotelSource/Guest.bin.gz: the yukata guest designed for this map,
-        /// split at the joints the procedural animation moves (Up, Skirt, Head, Arm.L/R, Foot.L/R).
+        /// Builds Prefabs/Character/Guest.prefab: the skinned, animated yukata guest (Art/Models/Character/Guest.fbx, see
+        /// CharacterImporter). Without that file it falls back to the older jointed guest from HotelSource/Guest.bin.gz.
         /// </summary>
         [MenuItem("Oarai/Setup/4b Import Character", priority = 4)]
         public static void ImportCharacter()
         {
+            // The redesigned guest (skinned FBX with animations, Tools/character) replaces the jointed one from the 3D map.
+            if (CharacterImporter.Available) { CharacterImporter.Import(); return; }
+            Debug.LogWarning("[Oarai] " + CharacterImporter.Fbx + " not found; importing the older jointed guest from " + CharacterFile + ".");
             var file = Path.Combine(SourceDir, CharacterFile);
             if (!File.Exists(file)) throw new FileNotFoundException(file + " not found (run Tools/hotel-export/export_guest.mjs).");
             byte[] raw;

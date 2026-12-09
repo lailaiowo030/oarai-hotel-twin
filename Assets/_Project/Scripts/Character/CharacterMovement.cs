@@ -12,8 +12,8 @@ namespace Oarai.Character
     public class CharacterMovement : MonoBehaviour
     {
         [Header("Speed (m/s)")]
-        [SerializeField] float m_WalkSpeed = 2.0f;
-        [SerializeField] float m_RunSpeed = 4.6f;
+        [SerializeField] float m_WalkSpeed = 1.3f;     // a yukata and geta walk (the guest's walk clip is made for 1.26 m/s)
+        [SerializeField] float m_RunSpeed = 2.8f;      // a light jog (run clip: 2.75 m/s)
         [SerializeField] float m_Acceleration = 14f;
         [SerializeField] float m_Deceleration = 20f;
         [SerializeField, Range(0f, 1f)] float m_AirControl = 0.35f;
