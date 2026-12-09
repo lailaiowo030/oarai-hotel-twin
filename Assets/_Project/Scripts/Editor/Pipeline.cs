@@ -20,8 +20,16 @@ namespace Oarai.EditorTools
             ("textures", TextureBaker.BakeAll),
             ("materials", MaterialLibrary.BuildAll),
             ("hotel", HotelImporter.ImportAll),
+            ("ui", UiAssets.CreateAll),
+            ("scenes", SceneBuilder.BuildAll),
+            ("navmesh", SceneBuilder.BakeNavMesh),
+            ("addressables", AddressablesSetup.Configure),
             ("shaderdebug", ShaderGraphDebug.DumpAll),
+            ("build", BuildScript.BuildWindows),
         };
+
+        /// <summary>Steps that run only when named in -oaraiSteps (not part of "Run All").</summary>
+        static readonly HashSet<string> k_ExplicitOnly = new HashSet<string> { "shaderdebug", "build" };
 
         public static IEnumerable<string> StepNames { get { foreach (var s in k_Steps) yield return s.name; } }
 
@@ -54,7 +62,8 @@ namespace Oarai.EditorTools
             var total = Stopwatch.StartNew();
             foreach (var (name, run) in k_Steps)
             {
-                if (only != null && !only.Contains(name)) continue;
+                if (only != null ? !only.Contains(name) : k_ExplicitOnly.Contains(name)) continue;
+                if (!ok && name == "build") { Debug.LogError("[Oarai] Build skipped because an earlier step failed."); continue; }
                 var sw = Stopwatch.StartNew();
                 try
                 {

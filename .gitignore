@@ -43,3 +43,14 @@ crashlytics-build.properties
 /TestResults*/
 /[Aa]utomation/
 *.log
+# Generated from HotelSource by Oarai/Setup/4 Import Hotel (rebuilt on each machine)
+/Assets/_Project/Art/Models/Hotel/Generated/
+/Assets/_Project/Art/Models/Hotel/Generated.meta
+/Assets/_Project/Prefabs/Hotel/
+/Assets/_Project/Prefabs/Hotel.meta
+/Assets/_Project/Art/Materials/Hotel/
+/Assets/_Project/Art/Materials/Hotel.meta
+/Assets/_Project/Art/Textures/Hotel/
+/Assets/_Project/Art/Textures/Hotel.meta
+/Assets/_Project/Settings/Navigation/
+/Assets/_Project/Settings/Navigation.meta

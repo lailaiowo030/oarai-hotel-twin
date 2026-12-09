@@ -1,0 +1,16 @@
+{
+ "shots": [
+  { "name": "aerial_morning", "mode": "Free", "pose": [-70, 55, -75, 40, 25], "hour": 10.5, "weather": "Clear", "settle": 4 },
+  { "name": "aerial_from_sea", "mode": "Free", "pose": [20, 30, 85, 190, 14], "hour": 15, "weather": "PartlyCloudy", "settle": 4 },
+  { "name": "entrance", "spawn": "entrance", "mode": "ThirdPerson", "hour": 9.5, "weather": "Clear" },
+  { "name": "lobby", "spawn": "lobby", "mode": "FirstPerson", "hour": 13, "weather": "Clear" },
+  { "name": "dining_2F", "spawn": "dining", "mode": "FirstPerson", "hour": 12, "weather": "Clear" },
+  { "name": "corridor_3F_night", "spawn": "floor3", "mode": "FirstPerson", "hour": 20, "weather": "Clear" },
+  { "name": "bath_9F", "spawn": "bath", "mode": "FirstPerson", "hour": 16, "weather": "Clear" },
+  { "name": "terrace_rain", "spawn": "terrace", "mode": "ThirdPerson", "hour": 15, "weather": "Rain", "settle": 5 },
+  { "name": "pool_sunset", "spawn": "pool", "mode": "ThirdPerson", "hour": 16.3, "weather": "PartlyCloudy" },
+  { "name": "beach", "spawn": "beach", "mode": "ThirdPerson", "yaw": 180, "pitch": 6, "hour": 11, "weather": "Clear" },
+  { "name": "entrance_snow", "spawn": "entrance", "mode": "ThirdPerson", "hour": 11, "weather": "Snow", "settle": 6 },
+  { "name": "aerial_night", "mode": "Free", "pose": [0, 25, 70, 180, 10], "hour": 21, "weather": "Clear", "settle": 4 }
+ ]
+}

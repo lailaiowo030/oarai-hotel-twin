@@ -25,6 +25,10 @@ namespace Oarai.Character
         CharacterAnimation m_Animation;
         UnityEngine.CharacterController m_Unity;
         bool m_ControlEnabled = true;
+        bool m_WorldReady;
+
+        /// <summary>Holds the character in place (no gravity) until the world has streamed in and placed it.</summary>
+        public static bool HoldUntilWorldReady = true;
 
         public Transform EyeTarget => m_EyeTarget;
         public Transform CameraTarget => m_CameraTarget;
@@ -55,6 +59,10 @@ namespace Oarai.Character
 
         void OnDestroy() => Services.Unregister<IPlayerAvatar>(this);
 
+        void OnEnable() => EventBus.Subscribe<WorldReady>(OnWorldReady);
+        void OnDisable() => EventBus.Unsubscribe<WorldReady>(OnWorldReady);
+        void OnWorldReady(WorldReady e) => m_WorldReady = true;
+
         public static void ConfigureCollider(UnityEngine.CharacterController c)
         {
             c.height = 1.7f; c.radius = 0.25f; c.center = new Vector3(0f, 0.85f, 0f);
@@ -72,6 +80,7 @@ namespace Oarai.Character
         void Update()
         {
             var input = Services.Get<InputService>();
+            if (HoldUntilWorldReady && !m_WorldReady) return;
             var state = Services.Get<GameStateManager>();
             var view = Services.Get<IViewProvider>();
             bool canMove = m_ControlEnabled && input != null && (state == null || state.AcceptsGameplayInput) &&
