@@ -195,7 +195,7 @@ class Graph:
             ids[name] = k
             k += 1
         nid, _ = self.node_base('UnityEditor.ShaderGraph.CustomFunctionNode', function + ' (Custom Function)', slots, x, y, sg=1,
-                                extra={'synonyms': ['code', 'HLSL'], 'm_SourceType': 1, 'm_FunctionName': function,
+                                extra={'synonyms': ['code', 'HLSL'], 'm_SourceType': 0, 'm_FunctionName': function,
                                        'm_FunctionSource': HLSL_GUIDS['OaraiSurfaces.hlsl'], 'm_FunctionSourceUsePragmas': True,
                                        'm_FunctionBody': ''})
         return nid, ids
@@ -332,14 +332,16 @@ def make_stylized_surface():
     props = surface_props(g)
     props += [('EmissionColor', g.prop('color', 'Emission Color', '_EmissionColor', (0, 0, 0, 1), hdr=True)),
               ('Highlight', g.prop('float', 'Highlight', '_HighlightStrength', 0.0, hidden=False, rng=(0, 1))),
-              ('UseUV', g.prop('float', 'Pattern On Mesh UV', '_UseUV', 0.0, rng=(0, 1)))]
+              ('UseUV', g.prop('float', 'Pattern On Mesh UV', '_UseUV', 0.0, rng=(0, 1))),
+              ('UseVertexColor', g.prop('float', 'Use Vertex Colour', '_UseVertexColor', 0.0, rng=(0, 1)))]
     pn = wire_props(g, props)
     pos, nrm, uv = g.position_node(2, -900, -400), g.normal_node(2, -900, -320), g.uv_node(-900, -260)
-    inputs = [('PositionWS', 'v3'), ('NormalWS', 'v3'), ('UV', 'v4'), ('UseUV', 'v1'), ('BaseMap', 'tex'), ('NormalMap', 'tex'), ('BaseColor', 'v4'), ('Tiling', 'v1'),
+    vcol = g.vertex_color_node(-900, -200)
+    inputs = [('PositionWS', 'v3'), ('NormalWS', 'v3'), ('UV', 'v4'), ('UseUV', 'v1'), ('VertexColor', 'v4'), ('UseVertexColor', 'v1'), ('BaseMap', 'tex'), ('NormalMap', 'tex'), ('BaseColor', 'v4'), ('Tiling', 'v1'),
               ('NormalStrength', 'v1'), ('Smoothness', 'v1'), ('Metallic', 'v1'), ('Variation', 'v1'), ('WeatherExposure', 'v1'),
               ('Porosity', 'v1'), ('EmissionColor', 'v4'), ('Highlight', 'v1')]
     cf, ids = g.custom_function('OaraiStylizedSurface', inputs, SURFACE_OUTPUTS, 0, 0, stage=2)
-    g.edge(pos, 0, cf, ids['PositionWS']); g.edge(nrm, 0, cf, ids['NormalWS']); g.edge(uv, 0, cf, ids['UV'])
+    g.edge(pos, 0, cf, ids['PositionWS']); g.edge(nrm, 0, cf, ids['NormalWS']); g.edge(uv, 0, cf, ids['UV']); g.edge(vcol, 0, cf, ids['VertexColor'])
     for name, _ in props:
         g.edge(pn[name], 0, cf, ids[name])
     b = lit_blocks(g)
@@ -391,22 +393,26 @@ def make_foliage():
         ('Cutoff', g.prop('float', 'Alpha Cutoff', '_Cutoff', 0.0, rng=(0, 1))),
         ('Sway', g.prop('float', 'Wind Sway', '_Sway', 1.0, rng=(0, 3))),
         ('Stiffness', g.prop('float', 'Stiffness Height', '_Stiffness', 4.0)),
+        ('UseVertexColor', g.prop('float', 'Use Vertex Colour', '_UseVertexColor', 0.0, rng=(0, 1))),
+        ('SwayFromVertex', g.prop('float', 'Sway From Vertex Alpha', '_SwayFromVertex', 0.0, rng=(0, 1))),
     ]
     pn = wire_props(g, props, y0=-500)
     pos, nrm, uv = g.position_node(2, -900, -700), g.normal_node(2, -900, -640), g.uv_node(-900, -580)
     pos_os, vcol = g.position_node(0, -500, -700), g.vertex_color_node(-500, -640)
-    vin = [('PositionOS', 'v3'), ('VertexColor', 'v4'), ('Sway', 'v1'), ('Stiffness', 'v1')]
+    vin = [('PositionOS', 'v3'), ('VertexColor', 'v4'), ('Sway', 'v1'), ('Stiffness', 'v1'), ('SwayFromVertex', 'v1')]
     vf, vids = g.custom_function('OaraiFoliageVertex', vin, [('PositionOut', 'v3')], 0, -500, stage=1)
     g.edge(pos_os, 0, vf, vids['PositionOS']); g.edge(vcol, 0, vf, vids['VertexColor'])
-    g.edge(pn['Sway'], 0, vf, vids['Sway']); g.edge(pn['Stiffness'], 0, vf, vids['Stiffness'])
+    g.edge(pn['Sway'], 0, vf, vids['Sway']); g.edge(pn['Stiffness'], 0, vf, vids['Stiffness']); g.edge(pn['SwayFromVertex'], 0, vf, vids['SwayFromVertex'])
     inputs = [('PositionWS', 'v3'), ('NormalWS', 'v3'), ('UV', 'v4'), ('BaseMap', 'tex'), ('NormalMap', 'tex'), ('BaseColor', 'v4'),
               ('TipColor', 'v4'), ('Tiling', 'v1'), ('NormalStrength', 'v1'), ('Smoothness', 'v1'), ('Translucency', 'v1'),
-              ('Variation', 'v1'), ('UseUV', 'v1')]
+              ('Variation', 'v1'), ('UseUV', 'v1'), ('VertexColor', 'v4'), ('UseVertexColor', 'v1')]
     outputs = [('Albedo', 'v3'), ('NormalOut', 'v3'), ('SmoothnessOut', 'v1'), ('Occlusion', 'v1'), ('Emission', 'v3'), ('Alpha', 'v1')]
     cf, ids = g.custom_function('OaraiFoliage', inputs, outputs, 0, 0, stage=2)
     g.edge(pos, 0, cf, ids['PositionWS']); g.edge(nrm, 0, cf, ids['NormalWS']); g.edge(uv, 0, cf, ids['UV'])
-    for name in ('BaseMap', 'NormalMap', 'BaseColor', 'TipColor', 'Tiling', 'NormalStrength', 'Smoothness', 'Translucency', 'Variation', 'UseUV'):
+    for name in ('BaseMap', 'NormalMap', 'BaseColor', 'TipColor', 'Tiling', 'NormalStrength', 'Smoothness', 'Translucency', 'Variation', 'UseUV', 'UseVertexColor'):
         g.edge(pn[name], 0, cf, ids[name])
+    fvcol = g.vertex_color_node(-500, -100)
+    g.edge(fvcol, 0, cf, ids['VertexColor'])
     b = lit_blocks(g, clip=True)
     g.edge(vf, vids['PositionOut'], b['VertexDescription.Position'], 0)
     g.edge(cf, ids['Albedo'], b['SurfaceDescription.BaseColor'], 0)

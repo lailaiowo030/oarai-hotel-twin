@@ -26,7 +26,7 @@ void OaraiApplyWeather(float3 positionWS, float3 n, float exposure, float porosi
 
 // ---- Stylized Surface ---------------------------------------------------------------------------------------------
 void OaraiStylizedSurface_float(
-    float3 PositionWS, float3 NormalWS, float4 UV, float UseUV,
+    float3 PositionWS, float3 NormalWS, float4 UV, float UseUV, float4 VertexColor, float UseVertexColor,
     UnityTexture2D BaseMap, UnityTexture2D NormalMap,
     float4 BaseColor, float Tiling, float NormalStrength, float Smoothness, float Metallic,
     float Variation, float WeatherExposure, float Porosity, float4 EmissionColor, float Highlight,
@@ -53,6 +53,8 @@ void OaraiStylizedSurface_float(
         // stays the average colour, the texture only adds grain, weave or veins.
         albedo = BaseColor.rgb * detail.rgb * 2.0;
     }
+    // Imported plants, pots and stones carry their own colour per vertex (one material for many colours).
+    albedo *= lerp(float3(1, 1, 1), VertexColor.rgb, saturate(UseVertexColor));
 
     // Large-scale colour variation (a few metres), like natural material and light ageing.
     float macro = OaraiValueNoise3(PositionWS * 0.23) * 0.65 + OaraiValueNoise3(PositionWS * 1.1) * 0.35;
@@ -83,7 +85,7 @@ void OaraiWetSurface_float(
     out float3 Albedo, out float3 NormalOut, out float MetallicOut, out float SmoothnessOut,
     out float Occlusion, out float3 Emission)
 {
-    OaraiStylizedSurface_float(PositionWS, NormalWS, float4(0, 0, 0, 0), 0.0, BaseMap, NormalMap, BaseColor, Tiling, NormalStrength, Smoothness,
+    OaraiStylizedSurface_float(PositionWS, NormalWS, float4(0, 0, 0, 0), 0.0, float4(1, 1, 1, 1), 0.0, BaseMap, NormalMap, BaseColor, Tiling, NormalStrength, Smoothness,
         Metallic, Variation, WeatherExposure, Porosity, float4(0, 0, 0, 0), 0.0,
         Albedo, NormalOut, MetallicOut, SmoothnessOut, Occlusion, Emission);
 
@@ -103,7 +105,7 @@ void OaraiWetSurface_float(
 
 // ---- Foliage ------------------------------------------------------------------------------------------------------
 // Vertex: sway with the real wind (direction and strength from the weather), stronger towards the top.
-void OaraiFoliageVertex_float(float3 PositionOS, float4 VertexColor, float Sway, float Stiffness, out float3 PositionOut)
+void OaraiFoliageVertex_float(float3 PositionOS, float4 VertexColor, float Sway, float Stiffness, float SwayFromVertex, out float3 PositionOut)
 {
     #if defined(SHADERGRAPH_PREVIEW)
         PositionOut = PositionOS;
@@ -112,6 +114,8 @@ void OaraiFoliageVertex_float(float3 PositionOS, float4 VertexColor, float Sway,
         float3 pivotWS = TransformObjectToWorld(float3(0, 0, 0));
         float height = max(0.0, positionWS.y - pivotWS.y);
         float bend = pow(saturate(height / max(Stiffness, 0.1)), 1.6);
+        // Imported plants store how far each vertex may move in the vertex alpha (0 at the stem, 1 at the tip).
+        bend = lerp(bend, VertexColor.a * VertexColor.a, saturate(SwayFromVertex));
         float t = _TimeParameters.x;
         float3 wind = _OaraiWind.xyz;
         float strength = length(wind) + 0.15;
@@ -129,7 +133,7 @@ void OaraiFoliage_float(
     float3 PositionWS, float3 NormalWS, float4 UV,
     UnityTexture2D BaseMap, UnityTexture2D NormalMap,
     float4 BaseColor, float4 TipColor, float Tiling, float NormalStrength, float Smoothness,
-    float Translucency, float Variation, float UseUV,
+    float Translucency, float Variation, float UseUV, float4 VertexColor, float UseVertexColor,
     out float3 Albedo, out float3 NormalOut, out float SmoothnessOut, out float Occlusion, out float3 Emission, out float Alpha)
 {
     float3 n = normalize(NormalWS);
@@ -148,7 +152,9 @@ void OaraiFoliage_float(
     }
     // Lighter, warmer leaf tips on the sunny side; darker inside the crown.
     float tip = saturate(n.y * 0.5 + 0.5) * 0.7 + OaraiValueNoise3(PositionWS * 0.9) * 0.3;
-    float3 albedo = lerp(BaseColor.rgb, TipColor.rgb, tip) * detail.rgb * 2.0;
+    float3 tint = lerp(BaseColor.rgb, TipColor.rgb, tip);
+    tint = lerp(tint, VertexColor.rgb * lerp(0.92, 1.08, tip), saturate(UseVertexColor));
+    float3 albedo = tint * detail.rgb * 2.0;
     float patch = OaraiValueNoise3(PositionWS * 0.15);
     albedo *= lerp(1.0, lerp(0.82, 1.12, patch), Variation);
     float smooth = Smoothness;
