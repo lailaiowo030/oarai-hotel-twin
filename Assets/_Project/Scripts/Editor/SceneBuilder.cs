@@ -465,10 +465,16 @@ namespace Oarai.EditorTools
             return Finish(pb, parent, name, center, mat, layer, collider);
         }
 
+        /// <summary>Smooth spheres use Unity's built-in mesh (a ProBuilder icosahedron is faceted and much larger in the scene file).</summary>
         static GameObject Sphere(Transform parent, string name, Vector3 center, float radius, Material mat)
         {
-            var pb = ShapeGenerator.GenerateIcosahedron(PivotLocation.Center, radius, 2);
-            return Finish(pb, parent, name, center, mat, 0, Col.None);
+            var go = new GameObject(name);
+            go.transform.SetParent(parent, false);
+            go.transform.position = center;
+            go.transform.localScale = Vector3.one * (radius * 2f);
+            go.AddComponent<MeshFilter>().sharedMesh = Resources.GetBuiltinResource<Mesh>("New-Sphere.fbx");
+            go.AddComponent<MeshRenderer>().sharedMaterial = mat;
+            return go;
         }
 
         static GameObject Cylinder(Transform parent, string name, Vector3 center, float radius, float height, Material mat)
